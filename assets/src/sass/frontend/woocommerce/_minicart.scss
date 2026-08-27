@@ -2,12 +2,12 @@
   background: #fff;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
   display: block;
-  height: 100%;
   position: fixed;
   z-index: 100;
   overflow: auto;
   transition: transform .3s;
-  top: 0;
+  top: var(--wp-admin--admin-bar--height, 0px);
+  bottom: 0;
   right: 0;
   transform: translate(100%, 0);
   width: 100%;
@@ -21,12 +21,13 @@
   &-overlay {
     background: rgba(255, 255, 255, 0.8);
     display: none;
-    height: 100%;
+    top: var(--wp-admin--admin-bar--height, 0px);
+    bottom: 0;
     left: 0;
     position: fixed;
-    top: 0;
     width: 100%;
-    z-index: 99;
+    pointer-events: none;
+    //z-index: 99;
   }
   &-no-scroll {
     overflow: hidden !important;
@@ -58,35 +59,49 @@
   margin: 0;
 
   li {
-    padding: 0 20px 10px 0;
+    padding: 0 44px 10px 0;
     margin: 0 0 10px;
     border-bottom: 1px solid $colorGreyLight;
     position: relative;
     overflow: auto;
+
     img {
       float: left;
       width: 60px;
       background-color: $colorGreyLight;
       margin-right: 15px;
     }
+
     .quantity {
       display: block;
       width: 100%;
       margin-top: 5px;
       font-size: .9em;
     }
+
     .remove_from_cart_button {
       position: absolute;
       right: 0;
       top: 0;
-      background-color: #000;
-      border-radius: 50%;
-      color: #fff;
-      font-size: .8em;
-      line-height: 15px;
-      width: 15px;
-      display: block;
-      text-align: center;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: $colorGreyDark;
+      font-size: 1.1em;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: rgba($colorWarning, 0.08);
+        color: $colorWarning;
+      }
+
+      &:focus-visible {
+        @include focus-ring();
+      }
     }
   }
 
@@ -113,18 +128,29 @@
   }
 }
 
-a[data-minicart-close] {
+.minicart__close {
+  appearance: none;
+  background: transparent;
+  border: 0;
   position: absolute;
-  right: 0;
-  top: 0;
-  padding: $gridGutter/2 $gridGutter 0 0 !important;
+  right: calc(#{$gridGutter} / 2);
+  top: calc(#{$gridGutter} / 2);
   z-index: 20;
-  font-size: 1.5em;
-  cursor: pointer;
-  line-height: 1em;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   display: flex;
   align-items: center;
-  justify-content: flex-end !important;
+  justify-content: center;
+  color: $colorText;
+  font-size: 1.4em;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: rgba($colorPrimary, 0.08);
+    color: $colorPrimary;
+  }
 }

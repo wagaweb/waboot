@@ -6,8 +6,19 @@
   padding: 40px !important;
   margin: 0 !important;
 }
+
 .vbox-container img {
   max-width: 100%;
   height: auto;
   max-height: 100%;
+}
+
+// Keyboard focus styles for venobox controls
+.vbox-close,
+.vbox-next,
+.vbox-prev {
+  &:focus-visible {
+    @include focus-ring($colorWhite, 3px);
+    outline-offset: 4px;
+  }
 }

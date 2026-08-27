@@ -50,7 +50,7 @@
   .woocommerce-additional-fields {
 
     .form-row {
-      margin-bottom: $gridGutter/3*2;
+      margin-bottom: calc(#{$gridGutter} / 3 * 2);
     }
 
     label {

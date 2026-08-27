@@ -5,10 +5,13 @@ Author: Waga team
 Author URI: https://www.waga.it
 Description: A WordPress general-purpose theme with a modular structure.
 Version: 4.1.0
+Requires at least: 6.2
+Tested up to: 7.0
+Requires PHP: 7.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 Details URI: https://github.com/wagaweb/waboot
-Tags: modular, guntenberg, editor-style, featured-images, microformats, post-formats, rtl-language-support, sticky-post, translation-ready
+Tags: modular, gutenberg, editor-style, featured-images, microformats, post-formats, rtl-language-support, sticky-post, translation-ready
 Text Domain: waboot
 
 Use it to make something cool, have fun, and share what you've learned with others.

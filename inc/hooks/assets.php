@@ -4,9 +4,6 @@ namespace Waboot\inc\hooks;
 
 use function Waboot\inc\core\AssetsManager;
 
-/**
- * Loads assets
- */
 function assets()
 {
     $assets = [];
@@ -14,7 +11,7 @@ function assets()
         'uri' => defined('WP_DEBUG') && WP_DEBUG ? get_template_directory_uri() . '/assets/dist/js/main.pkg.js' : get_template_directory_uri() . '/assets/dist/js/main.min.js',
         'path' => defined('WP_DEBUG') && WP_DEBUG ? get_template_directory() . '/assets/dist/js/main.pkg.js' : get_template_directory() . '/assets/dist/js/main.min.js',
         'type' => 'js',
-        'i10n' => apply_filters('waboot/assets/js/main/i10n', [
+        'i18n' => apply_filters('waboot/assets/js/main/i18n', [
             'name' => 'backendData',
             'params' => [
                 'ajax_url' => admin_url('admin-ajax.php')
@@ -47,11 +44,6 @@ function assets()
         'uri' => get_template_directory_uri() . '/assets/dist/css/main.min.css',
         'path' => get_template_directory() . '/assets/dist/css/main.min.css',
         'type' => 'css',
-        'deps' => ['google-font']
-    ];
-    $assets['google-font'] = [
-        'uri' => 'https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i&display=swap',
-        'type' => 'css'
     ];
     // $assets['owlcarousel-css'] = [
     //     'uri' => get_template_directory_uri() . '/assets/vendor/owlcarousel/owl.carousel.min.css',
@@ -81,11 +73,22 @@ function assets()
         trigger_error($e->getMessage(), E_USER_WARNING);
     }
 }
-add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\assets');
+add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\assets', 11);
 
-/**
- * Loads Admin Assets
- */
+function localizeAssets()
+{
+    wp_localize_script('main-js', 'wabootI18n', [
+        'openSubmenu'   => __('apri sottomenu', LANG_TEXTDOMAIN),
+        'backLevel'     => __('Torna al livello precedente', LANG_TEXTDOMAIN),
+        'prevSlide'     => __('Diapositiva precedente', LANG_TEXTDOMAIN),
+        'nextSlide'     => __('Diapositiva successiva', LANG_TEXTDOMAIN),
+        'slideOf'       => __('Diapositiva %1$s di %2$s', LANG_TEXTDOMAIN),
+        'closeCart'     => __('Chiudi carrello', LANG_TEXTDOMAIN),
+        'openCart'      => __('Carrello', LANG_TEXTDOMAIN),
+    ]);
+}
+add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\localizeAssets', 20);
+
 function editorStyle()
 {
     add_editor_style('assets/dist/css/gutenberg.min.css');

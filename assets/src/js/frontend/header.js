@@ -1,142 +1,200 @@
 import $ from 'jquery';
 
-/**
- *
- * @param {string} selector
- */
 export function initHeader(selector){
-    mainPadding();
-    headerFixedWhenBack();
+    initHeaderHeight();
+    initScrollBehavior();
     backOnSubmenu();
     mobileDropdown(selector);
     accessibleSubmenu();
-
-    $(window).on("scroll", () => {
-        headerFixed();
-    });
-
-    $(window).on("resize", () => {
-        mainPadding();
-    });
 }
 
-function mainPadding() {
-    let $headerHeight = $(".header").outerHeight();
-    $(".main").css("padding-top", $headerHeight);
+function initHeaderHeight() {
+    const header = document.querySelector('.header');
+    if (!header) return;
+    const setHeight = () => {
+        document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    };
+    setHeight();
+    new ResizeObserver(setHeight).observe(header);
 }
 
-function headerFixed() {
-    let scroll = $(window).scrollTop(),
-        header = $(".header"),
-        headerHeight = header.outerHeight();
-    if (scroll > headerHeight) {
-        $("body").addClass("header--fixed");
-    } else {
-        $("body").removeClass("header--fixed");
-    }
-    if (scroll > headerHeight * 2) {
-        $("body").addClass("header--animated");
-    } else {
-        $("body").removeClass("header--animated");
-    }
-    if (scroll > headerHeight * 3) {
-        $("body").addClass("header--scrolled");
-    } else {
-        $("body").removeClass("header--scrolled");
-    }
-}
-
-function headerFixedWhenBack() {
+function initScrollBehavior() {
     const body = document.body;
-    const scrollUp = "scroll-up";
-    const scrollDown = "scroll-down";
     let lastScroll = 0;
 
-    window.addEventListener("scroll", () => {
+    window.addEventListener('scroll', () => {
         const currentScroll = window.pageYOffset;
         if (currentScroll <= 0) {
-            body.classList.remove(scrollUp);
+            body.classList.remove('scroll-up', 'scroll-down');
+            lastScroll = 0;
             return;
         }
-
-        if (currentScroll > lastScroll && !body.classList.contains(scrollDown)) {
-            // down
-            body.classList.remove(scrollUp);
-            body.classList.add(scrollDown);
-        } else if (currentScroll < lastScroll && body.classList.contains(scrollDown)) {
-            // up
-            body.classList.remove(scrollDown);
-            body.classList.add(scrollUp);
+        if (currentScroll > lastScroll) {
+            body.classList.remove('scroll-up');
+            body.classList.add('scroll-down');
+        } else if (currentScroll < lastScroll) {
+            body.classList.remove('scroll-down');
+            body.classList.add('scroll-up');
         }
         lastScroll = currentScroll;
-    });
+    }, { passive: true });
 }
 
 function backOnSubmenu() {
-    $('.navigation-mobile .sub-menu').prepend('<span class="backlevel__icon"><i class="far fa-angle-left"></i></span>');
-    $('.navigation-mobile .menu-item-has-children').append('<span class="sublevel__icon"><i class="far fa-angle-right"></i></span>');
+    const i18n       = window.wabootI18n || {};
+    const backLabel  = i18n.backLevel   || 'Torna al livello precedente';
+    const openSuffix = i18n.openSubmenu || 'apri sottomenu';
+
+    $('.navigation-mobile .sub-menu').prepend(
+        '<button type="button" class="backlevel__icon" aria-label="' + backLabel + '">' +
+        '<i class="far fa-angle-left" aria-hidden="true"></i>' +
+        '</button>'
+    );
+    $('.navigation-mobile .menu-item-has-children').each(function () {
+        const $li       = $(this);
+        const labelText = $li.children('a').clone().children().remove().end().text().trim();
+        $li.append(
+            $('<button>', {
+                type:            'button',
+                class:           'sublevel__icon',
+                'aria-label':    labelText + ': ' + openSuffix,
+                'aria-expanded': 'false'
+            }).html('<i class="far fa-angle-right" aria-hidden="true"></i>')
+        );
+    });
+
+    $('.navigation-mobile .sub-menu').find('a, button').attr('tabindex', '-1');
 }
 
 function mobileDropdown(el) {
-    $('.navigation-mobile .sub-menu').on('focusin', function() {
-        $(this).addClass('is-open');
-    });
-    if($(el).length > 0) {
-        $(el + ' > .sublevel__icon').on('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            let $target = $(e.currentTarget),
-                $li = $target.parent(el),
-                $submenu = $target.prev('.sub-menu');
-            $submenu.css('left', 0).addClass('is-open');
-            $target.siblings('a').attr('aria-expanded', 'true');
-            $li.siblings('li').addClass('is-sibling-hidden');
-        });
+    const $nav = $('.navigation-mobile');
+    if (!$nav.length) return;
 
-        $(el + ' > ul .backlevel__icon').on('click keydown', function(e) {
-            if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-            e.preventDefault();
-            e.stopPropagation();
-            let $target = $(e.currentTarget).closest('ul.sub-menu'),
-                $li = $target.parent(el);
-            $target.css('left', '100%').removeClass('is-open');
-            $li.children('a').attr('aria-expanded', 'false');
-            $li.siblings('li').removeClass('is-sibling-hidden');
-        });
-
-        $('[data-slidein-close]').on('click keydown', function(e) {
-            if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-            $('.navigation-mobile .sub-menu').css('left', '100%').removeClass('is-open');
-            $('.navigation-mobile .menu-item-has-children > a').attr('aria-expanded', 'false');
-            $('.navigation-mobile li').removeClass('is-sibling-hidden');
-        });
+    function lockSubmenu($submenu) {
+        $submenu.find('a, button').attr('tabindex', '-1');
     }
+
+    function unlockSubmenu($submenu) {
+        $submenu.children('.backlevel__icon').attr('tabindex', '0');
+        $submenu.children('li').children('a, .sublevel__icon').attr('tabindex', '0');
+        $submenu.children('li').children('.sub-menu').find('a, button').attr('tabindex', '-1');
+    }
+
+    $nav.on('click', '.sublevel__icon', function (e) {
+        e.stopPropagation();
+        const $btn     = $(this);
+        const $li      = $btn.closest(el);
+        const $submenu = $li.children('.sub-menu');
+        $submenu.addClass('is-open');
+        unlockSubmenu($submenu);
+        $btn.attr('aria-expanded', 'true');
+        $li.siblings('li').addClass('is-sibling-hidden');
+        $submenu.children('.backlevel__icon').trigger('focus');
+    });
+
+    $nav.on('click', '.backlevel__icon', function (e) {
+        e.stopPropagation();
+        const $submenu = $(this).closest('.sub-menu');
+        const $li      = $submenu.closest(el);
+        $submenu.removeClass('is-open');
+        lockSubmenu($submenu);
+        $li.children('.sublevel__icon').attr('aria-expanded', 'false');
+        $li.siblings('li').removeClass('is-sibling-hidden');
+        $li.children('.sublevel__icon').trigger('focus');
+    });
+
+    $nav.on('click', '[data-slidein-close]', function () {
+        $nav.find('.sub-menu').removeClass('is-open').each(function () {
+            $(this).find('a, button').attr('tabindex', '-1');
+        });
+        $nav.find('.sublevel__icon').attr('aria-expanded', 'false');
+        $nav.find('li').removeClass('is-sibling-hidden');
+    });
 }
 
 function accessibleSubmenu() {
-    const $items = $('.navigation.navbar-nav .menu-item-has-children');
+    const $nav = $('.header__navigation');
+    if (!$nav.length) return;
 
-    $items.each(function() {
-        $(this).children('a').attr({
-            'role': 'button',
-            'aria-expanded': 'false'
+    const i18n       = window.wabootI18n || {};
+    const openSuffix = i18n.openSubmenu || 'apri sottomenu';
+
+    $nav.find('.menu-item-has-children').each(function () {
+        const $li       = $(this);
+        const $a        = $li.children('a');
+        const isNested  = $li.parents('.sub-menu').length > 0;
+        const labelText = $a.clone().children().remove().end().text().trim();
+        const iconClass = isNested ? 'fa-angle-right' : 'fa-angle-down';
+
+        $a.removeAttr('role aria-expanded aria-haspopup tabindex');
+
+        const $btn = $('<button>', {
+            type:           'button',
+            class:          'submenu-toggle',
+            'aria-expanded': 'false',
+            'aria-label':   labelText + ': ' + openSuffix
+        }).html(`<i class="far ${iconClass}" aria-hidden="true"></i>`);
+
+        $a.after($btn);
+
+        $li.children('.sub-menu').find('a, .submenu-toggle').attr('tabindex', '-1');
+    });
+
+    function openSubmenu($btn) {
+        const $li = $btn.parent();
+        $li.addClass('is-hovered');
+        $btn.attr('aria-expanded', 'true');
+        $li.children('.sub-menu').children('li').find('> a, > .submenu-toggle').attr('tabindex', '0');
+    }
+
+    function closeSubmenu($btn, returnFocus) {
+        const $li = $btn.parent();
+        $li.removeClass('is-hovered');
+        $btn.attr('aria-expanded', 'false');
+        $li.find('.submenu-toggle').attr('aria-expanded', 'false');
+        $li.find('.menu-item-has-children').removeClass('is-hovered');
+        $li.children('.sub-menu').find('a, .submenu-toggle').attr('tabindex', '-1');
+        if (returnFocus) $btn.trigger('focus');
+    }
+
+    $nav.on('click', '.submenu-toggle', function (e) {
+        e.stopPropagation();
+        const $btn   = $(this);
+        const isOpen = $btn.attr('aria-expanded') === 'true';
+
+        $btn.parent().siblings('.menu-item-has-children')
+            .find('> .submenu-toggle[aria-expanded="true"]')
+            .each(function () { closeSubmenu($(this)); });
+
+        isOpen ? closeSubmenu($btn) : openSubmenu($btn);
+    });
+
+    $nav.on('keydown', '.submenu-toggle, .sub-menu a', function (e) {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        e.stopPropagation();
+        const $btn = $(this).closest('.menu-item-has-children').children('.submenu-toggle');
+        closeSubmenu($btn, true);
+    });
+
+    $nav.find('.menu-item-has-children').on('focusout', function () {
+        const $li  = $(this);
+        const $btn = $li.children('.submenu-toggle');
+        setTimeout(function () {
+            if (!$li[0].contains(document.activeElement)) {
+                closeSubmenu($btn);
+            }
+        }, 0);
+    });
+
+    $nav.find('.menu-item-has-children')
+        .on('mouseenter', function () {
+            $(this).addClass('is-hovered');
+        })
+        .on('mouseleave', function () {
+            const $li  = $(this);
+            const $btn = $li.children('.submenu-toggle');
+            $li.removeClass('is-hovered');
+            if ($btn.length) closeSubmenu($btn);
         });
-    });
-
-    $items.on('mouseenter', function() {
-        $(this).addClass('is-hovered');
-        $(this).children('a').attr('aria-expanded', 'true');
-    });
-
-    $items.on('mouseleave', function() {
-        $(this).removeClass('is-hovered');
-        $(this).children('a').attr('aria-expanded', 'false');
-    });
-
-    $(document).on('keydown', function(e) {
-        if (e.key === 'Escape') {
-            $items.removeClass('is-hovered');
-            $items.children('a').attr('aria-expanded', 'false');
-        }
-    });
 }

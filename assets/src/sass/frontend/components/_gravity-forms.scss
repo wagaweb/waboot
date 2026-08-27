@@ -1,0 +1,373 @@
+.gform_wrapper {
+
+  .gform_heading {
+    margin-bottom: $gridGutter;
+
+    .gform_title {
+      font-size: 1.5em;
+      margin-bottom: 5px;
+    }
+
+    .gform_description {
+      font-size: .9em;
+      color: $colorGreyDark;
+    }
+  }
+
+  .gfield_label {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: $fontWeightBold;
+    font-size: 1em;
+  }
+
+  .gfield_description {
+    font-size: .85em;
+    margin-top: 4px;
+    color: $colorGreyDark;
+    font-weight: $fontWeightNormal;
+  }
+
+  .gform_fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(#{$gridGutter} / 2) $gridGutter;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .gfield {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+
+    &.gf_left_half,
+    &.gf_right_half {
+      @include up($medium) {
+        flex: 0 0 calc(50% - #{$gridGutter} / 2);
+      }
+    }
+
+    &.gf_first_quarter,
+    &.gf_middle_quarter,
+    &.gf_last_quarter {
+      @include up($medium) {
+        flex: 0 0 calc(25% - #{$gridGutter} / 2);
+      }
+    }
+  }
+
+  .ginput_complex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(#{$gridGutter} / 2);
+
+    span {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 calc(50% - #{$gridGutter} / 2);
+    }
+
+    label {
+      font-size: .8em;
+      font-weight: $fontWeightNormal;
+      margin-top: 4px;
+      color: $colorGreyDark;
+    }
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+
+    legend {
+      display: flex;
+      align-items: center;
+      max-width: 100%;
+      margin-bottom: 5px;
+      font-weight: $fontWeightBold;
+      font-size: 1em;
+      padding: 0;
+      float: left;
+      width: 100%;
+
+      + * {
+        clear: both;
+      }
+    }
+  }
+
+  .gfield_checkbox,
+  .gfield_radio {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+
+      label {
+        font-weight: $fontWeightNormal;
+        margin-bottom: 0;
+        margin-left: 4px;
+      }
+    }
+  }
+
+  .ginput_container_fileupload {
+    input[type="file"] {
+      min-height: 44px;
+      padding: 8px 0;
+      font-size: 1em;
+      width: 100%;
+    }
+  }
+
+  .ginput_container_date input {
+    max-width: 200px;
+  }
+
+  .ginput_container_time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input {
+      max-width: 80px;
+    }
+  }
+
+  .ginput_container_consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .9em;
+
+    .gfield-choice-input {
+      margin-top: 3px;
+    }
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: $colorPrimary;
+  }
+
+  .charleft_counter {
+    font-size: .8em;
+    color: $colorGreyDark;
+    text-align: right;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .gsection {
+    border-bottom: 1px solid $colorBorder;
+    padding-bottom: calc(#{$gridGutter} / 2);
+    margin-bottom: calc(#{$gridGutter} / 2);
+
+    .gsection_title {
+      font-size: 1.1em;
+      font-weight: $fontWeightBold;
+      margin: 0;
+    }
+
+    .gsection_description {
+      font-size: .9em;
+      color: $colorGreyDark;
+      margin-top: 4px;
+    }
+  }
+
+  .gfield--type-html {
+    font-size: .9em;
+    color: $colorGreyDark;
+  }
+
+  .gfield_error {
+
+    .gfield_label,
+    legend {
+      color: $colorWarning;
+    }
+
+    input,
+    select,
+    textarea {
+      border-color: $colorWarning;
+
+      &:focus {
+        @include focus-ring($colorWarning, 0);
+        outline-offset: 0;
+      }
+    }
+
+    .validation_message {
+      color: $colorWarning;
+      font-size: .85em;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      &::before {
+        content: '⚠';
+        font-size: .9em;
+      }
+    }
+  }
+
+  .gfield_required {
+    color: $colorWarning;
+    margin-left: 2px;
+  }
+
+  .gform_validation_errors {
+    border: 2px solid $colorWarning;
+    background-color: lighten($colorWarning, 52%);
+    padding: $gridGutter;
+    margin-bottom: $gridGutter;
+    border-radius: 2px;
+
+    h2 {
+      color: $colorWarning;
+      font-size: 1em;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      &::before {
+        content: '⚠';
+        font-size: 1em;
+        flex-shrink: 0;
+      }
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 1.25em;
+
+      li {
+        font-size: .9em;
+        color: darken($colorWarning, 5%);
+        margin-bottom: 4px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  .gform_submission_error {
+    border: 2px solid $colorWarning;
+    background-color: lighten($colorWarning, 52%);
+    padding: $gridGutter;
+    margin-bottom: $gridGutter;
+    border-radius: 2px;
+    font-size: .9em;
+    color: darken($colorWarning, 5%);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+
+    &::before {
+      content: '⚠';
+      font-size: 1em;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+
+  .gf_submission_limit_reached {
+    border: 1px solid $colorBorder;
+    background-color: $colorGreyLight;
+    padding: $gridGutter;
+    border-radius: 2px;
+    font-size: .9em;
+    color: $colorGreyDark;
+  }
+
+  .gf_progressbar_wrapper {
+    margin-bottom: $gridGutter;
+
+    .gf_step {
+      font-size: .85em;
+      color: $colorGreyDark;
+      margin-bottom: 6px;
+    }
+
+    .gf_progressbar {
+      background-color: $colorGreyLight;
+      border-radius: 4px;
+      height: 8px;
+      overflow: hidden;
+
+      .gf_progressbar_percentage {
+        background-color: $colorPrimary;
+        height: 100%;
+        transition: width .3s ease;
+      }
+    }
+  }
+
+  .gform_footer,
+  .gform_page_footer {
+    margin-top: $gridGutter;
+    display: flex;
+    align-items: center;
+    gap: $gridGutter;
+    flex-wrap: wrap;
+
+    .gform_button,
+    .gform_next_button,
+    input[type="submit"] {
+      @include button();
+      @include buttonStyle($colorPrimary, #fff, #fff, false);
+    }
+
+    .gform_previous_button {
+      @include button();
+      @include buttonStyle(#fff, $colorPrimary, $colorPrimary, 1px solid $colorPrimary);
+    }
+  }
+
+  .gform_ajax_spinner {
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .gform_confirmation_message {
+    padding: $gridGutter;
+    border: 2px solid $colorSuccess;
+    color: darken($colorSuccess, 10%);
+    background-color: lighten($colorSuccess, 55%);
+    border-radius: 2px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    &::before {
+      content: '✓';
+      font-size: 1em;
+      font-weight: $fontWeightBold;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-<div class="pagination">
+<nav class="pagination" aria-label="<?php esc_attr_e( 'Pagination', LANG_TEXTDOMAIN ); ?>">
 	<ul>
 		<?php if(is_single()): ?>
 			<?php previous_post_link( '<li class="prev__link">%link</li>', '<span class="meta-nav">' . _x( '&laquo;', 'Previous post link', LANG_TEXTDOMAIN ) . '</span> %title' ); ?>
@@ -7,4 +7,4 @@
             <?php echo $pagination; ?>
 		<?php endif; ?>
 	</ul>
-</div>
+</nav>

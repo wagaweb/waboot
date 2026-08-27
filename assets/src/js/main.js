@@ -7,7 +7,7 @@ import {initCustomCheckoutActions} from './frontend/checkout.js';
 import {alterAttributesView} from './frontend/attributes.js';
 import {enableProductGallery} from './frontend/productGallery.js';
 import {initEuVat} from "./frontend/checkout/invoicing";
-import {initCustomerCareModal} from "./frontend/modal.js";
+import {initCustomerCareModal, initSizesModal} from "./frontend/modal.js";
 import {isCartPage, isCheckOutPage, isSingleProductPage} from "./utils/wp";
 
 $.fn.slidein = function (options) {
@@ -22,18 +22,17 @@ $(window).on('load',function(){
     if(isSingleProductPage()) {
         enableProductGallery();
     }
-    if (window.matchMedia('(max-width: 991px)').matches) {
-        slideinHeight();
-    }
 });
 
 $(document).ready(function() {
     initHeader('.menu-item-has-children');
     initCustomerCareModal();
+    initSizesModal();
 
     asideBodyClass();
     scrollToAnimate();
     initCarousels();
+    initGalleryFormatCarousel();
 
     $("[data-slidein-nav]").slidein({
         toggler: ".slidein-nav__toggle",
@@ -49,7 +48,9 @@ $(document).ready(function() {
             $(this).addClass('venobox');
         }
     });
-    $('.venobox').venobox();
+    // Exclude product gallery links: those are initialised in productGallery.js
+    // after Slick setup to avoid losing handlers when Slick moves DOM nodes.
+    $('.venobox').not('.product-images__carousel a').venobox();
     venoboxCarouselGutenbergGallery();
 
     //new CatalogFilters();
@@ -97,29 +98,20 @@ function asideBodyClass() {
 }
 
 function scrollToAnimate(){
-    let $header = $('.header').height();
-    $('a[href^="#"]').on('click', function(event) {
-        let target = $(this.getAttribute('href'));
+    $('a[href^="#"]:not(.skip-link)').on('click', function(event) {
+        const target = $(this.getAttribute('href'));
         if( target.length ) {
             event.preventDefault();
+            const headerHeight = parseInt(
+                getComputedStyle(document.documentElement).getPropertyValue('--header-height')
+            ) || 0;
             $('html, body').stop().animate({
-                scrollTop: target.offset().top - $header
+                scrollTop: target.offset().top - headerHeight
             }, 1000);
         }
     });
 }
 
-function slideinHeight(){
-    let $ = jQuery;
-    let headerHeight = $('header').outerHeight();
-    $('.slidein').css({ 'height': 'calc(100% - ' + headerHeight+ 'px)' });
-    $('.slidein').css('top',headerHeight);
-}
-
-/*
-  Il codice seguente va usato con un markup apposito per attivare un effetto slider
-  sugli item su mobile
-*/
 document.addEventListener('DOMContentLoaded', function () {
   const mq = window.matchMedia('(max-width: 782px)');
   if (!mq.matches) return;
@@ -155,8 +147,30 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+function initGalleryFormatCarousel() {
+  const $gallery = $('.gallery-format-carousel');
+  if (!$gallery.length) return;
+
+  const i18n      = window.wabootI18n || {};
+  const prevLabel = i18n.prevSlide || 'Diapositiva precedente';
+  const nextLabel = i18n.nextSlide || 'Diapositiva successiva';
+  const slideOf   = i18n.slideOf  || 'Diapositiva %1$s di %2$s';
+
+  $gallery.slick({
+    adaptiveHeight: true,
+    infinite: true,
+    arrows: true,
+    dots: true,
+    prevArrow: '<button type="button" class="slick-prev" aria-label="' + prevLabel + '"><i class="far fa-arrow-left" aria-hidden="true"></i></button>',
+    nextArrow: '<button type="button" class="slick-next" aria-label="' + nextLabel + '"><i class="far fa-arrow-right" aria-hidden="true"></i></button>',
+    customPaging: function (slider, i) {
+      var label = slideOf.replace('%1$s', i + 1).replace('%2$s', slider.slideCount);
+      return $('<button type="button">').attr('aria-label', label);
+    },
+  });
+}
+
 function initCarousels() {
-  let $ = jQuery;
   let $carousel = $('._horizontal-scroller');
 
   function checkCarousel() {
@@ -164,14 +178,23 @@ function initCarousels() {
 
     if (windowWidth < 1024) {
       if (!$carousel.hasClass('slick-initialized')) {
+        var i18n     = window.wabootI18n || {};
+        var prevLabel = i18n.prevSlide || 'Diapositiva precedente';
+        var nextLabel = i18n.nextSlide || 'Diapositiva successiva';
+        var slideOf   = i18n.slideOf  || 'Diapositiva %1$s di %2$s';
+
         $carousel.slick({
           infinite: false,
           slidesToShow: 3,
           slidesToScroll: 1,
           arrows: true,
           dots: true,
-          prevArrow: '<button type="button" class="slick-prev" aria-label="Previous slide"><i class="far fa-arrow-left" aria-hidden="true"></i></button>',
-          nextArrow: '<button type="button" class="slick-next" aria-label="Next slide"><i class="far fa-arrow-right" aria-hidden="true"></i></button>',
+          prevArrow: '<button type="button" class="slick-prev" aria-label="' + prevLabel + '"><i class="far fa-arrow-left" aria-hidden="true"></i></button>',
+          nextArrow: '<button type="button" class="slick-next" aria-label="' + nextLabel + '"><i class="far fa-arrow-right" aria-hidden="true"></i></button>',
+          customPaging: function (slider, i) {
+            var label = slideOf.replace('%1$s', i + 1).replace('%2$s', slider.slideCount);
+            return $('<button type="button">').attr('aria-label', label);
+          },
           responsive: [
             {
               breakpoint: 768,
@@ -198,10 +221,8 @@ function initCarousels() {
     }
   }
 
-  // Esegui al caricamento
   checkCarousel();
 
-  // Esegui al resize con debounce
   $(window).on('resize', function () {
     clearTimeout(window.carouselTimer);
     window.carouselTimer = setTimeout(checkCarousel, 200);
@@ -209,7 +230,6 @@ function initCarousels() {
 }
 
 function venoboxCarouselGutenbergGallery() {
-    let $ = jQuery;
     var pageGallery = 1;
     $(".wp-block-gallery").each(function() {
         $(this).find('figure a').attr('data-gall', 'venobox-gallery-'+pageGallery);

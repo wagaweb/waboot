@@ -90,6 +90,7 @@ function displayPostGallery() {
         if ( empty( $galleries ) ) return false;
 
         if ( isset( $galleries[0]['ids'] ) ) {
+            $images_ids = '';
             foreach ( $galleries as $gallery ) {
                 // Grabs all attachments ids from one or multiple galleries in the post
                 $images_ids .= ( '' !== $images_ids ? ',' : '' ) . $gallery['ids'];
@@ -120,35 +121,12 @@ function displayPostGallery() {
             return false;
     }
 
-    echo '<div id="carousel-gallery-format" class="carousel slide" data-ride="carousel">';
-    echo '	<div class="carousel-inner" role="listbox">';
-    $i = 0;
+    echo '<div class="gallery-format-carousel" role="region" aria-label="' . esc_attr__('Galleria immagini', LANG_TEXTDOMAIN) . '">';
     foreach ( $attachments_ids as $attachment_id ) {
-        if($i == 0){
-            printf( '<div class="item active">%s</div>',
-                // esc_url( get_permalink() ),
-                wp_get_attachment_image( $attachment_id, 'medium' )
-            );
-        }else{
-            printf( '<div class="item">%s</div>',
-                // esc_url( get_permalink() ),
-                wp_get_attachment_image( $attachment_id, 'medium' )
-            );
-        }
-        $i++;
+        $alt = trim( strip_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
+        printf( '<div>%s</div>', wp_get_attachment_image( $attachment_id, 'large', false, [ 'alt' => $alt ] ) );
     }
-    echo '	</div> <!-- .carousel-inner -->';
-    echo '<!-- Controls -->
-          <a class="left carousel-control" href="#carousel-gallery-format" role="button" data-slide="prev">
-            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
-            <span class="sr-only">Previous</span>
-          </a>
-          <a class="right carousel-control" href="#carousel-gallery-format" role="button" data-slide="next">
-            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
-            <span class="sr-only">Next</span>
-          </a>
-    ';
-    echo '</div> <!-- #carousel-gallery-format -->';
+    echo '</div> <!-- .gallery-format-carousel -->';
 }
 
 /**

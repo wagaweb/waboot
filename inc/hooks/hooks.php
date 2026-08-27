@@ -129,7 +129,7 @@ add_action('pre_get_posts', __NAMESPACE__.'\\ignoreStickyPostInArchives');
 add_filter('upload_mimes', function ($mime_types){
     $mime_types['svg'] = 'image/svg+xml'; //Adding svg extension
     $mime_types['zip'] = 'application/zip'; //Adding zip files
-    $mimes_types['gz'] = 'application/x-gzip';
+    $mime_types['gz'] = 'application/x-gzip';
     return $mime_types;
 }, 99, 1);
 
@@ -138,7 +138,7 @@ add_filter( 'wp_check_filetype_and_ext', function ( $types, $file, $filename, $m
     $wp_filetype = wp_check_filetype( $filename, $mimes );
     $ext         = $wp_filetype['ext'];
     $type        = $wp_filetype['type'];
-    if( in_array( $ext, array( 'zip', 'gz' ) ) ) { // it allows zip files
+    if( in_array( $ext, array( 'zip', 'gz' ) ) ) {
         $types['ext'] = $ext;
         $types['type'] = $type;
     }
@@ -164,3 +164,37 @@ add_filter( 'map_meta_cap', function( $caps, $cap ) {
     }
     return $caps;
 }, 20, 2 );
+
+add_filter('nav_menu_link_attributes', function($atts, $item, $args, $depth) {
+    if (in_array('current-menu-item', $item->classes)) {
+        $atts['aria-current'] = 'page';
+    }
+    return $atts;
+}, 10, 4);
+
+add_filter('wp_nav_menu_objects', function($items, $args) {
+    if (!is_singular('post')) {
+        return $items;
+    }
+    $posts_page_id = (int) get_option('page_for_posts');
+    if (!$posts_page_id) {
+        return $items;
+    }
+    foreach ($items as $item) {
+        if ((int) $item->object_id === $posts_page_id && $item->object === 'page') {
+            $item->classes[] = 'current-menu-ancestor';
+            $item->current_item_ancestor = true;
+        }
+    }
+    return $items;
+}, 10, 2);
+
+add_filter('gform_disable_css', '__return_true');
+
+add_filter('gform_ajax_spinner_url', function() {
+    return get_template_directory_uri() . '/assets/images/spinner.gif';
+});
+
+add_filter('gform_form_tag', function($form_tag) {
+    return str_replace('class="', 'class="waboot-form ', $form_tag);
+});

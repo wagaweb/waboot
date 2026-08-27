@@ -91,7 +91,7 @@
     padding: $gridGutter;
     margin-top: $gridGutter;
     p{
-      margin-bottom: $gridGutter/2;
+      margin-bottom: calc(#{$gridGutter} / 2);
       &:last-child {
         margin-bottom: 0;
       }

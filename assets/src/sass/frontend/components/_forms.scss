@@ -1,11 +1,17 @@
 form {
   label {
-    //display: inline-block;
     display: flex;
     align-items: center;
     max-width: 100%;
     margin-bottom: 5px;
     font-weight: $fontWeightBold;
+  }
+
+  .required,
+  abbr[title] {
+    color: $colorWarning;
+    text-decoration: none;
+    margin-left: 2px;
   }
 }
 
@@ -16,145 +22,177 @@ input[type="number"],
 input[type="tel"],
 input[type="search"],
 input[type="email"],
+input[type="url"],
 input[type="password"] {
   display: block;
   width: 100%;
-  height: 34px;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
   background-color: #fff;
   background-image: none;
-  border: 1px solid #ccc;
-  box-shadow: inset 0 0 0;
-  transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
-  font-size: .8em;
+  border: 1px solid $colorBorder;
+  box-shadow: none;
+  transition: border-color .15s ease-in-out;
+  font-size: 1em;
+  font-family: $fontPrimary;
+  color: $colorText;
   appearance: none;
+  border-radius: 0;
+
+  &:focus {
+    @include focus-ring($colorFocus, 0);
+    border-color: $colorFocus;
+    outline-offset: 0;
+  }
+
+  &[aria-invalid="true"],
+  &.woocommerce-invalid-required-field,
+  &.error {
+    border-color: $colorWarning;
+    &:focus {
+      @include focus-ring($colorWarning, 0);
+      border-color: $colorWarning;
+    }
+  }
+
+  &[aria-invalid="false"],
+  &.woocommerce-validated {
+    border-color: $colorSuccess;
+  }
 }
 
 select {
   appearance: auto;
+  min-height: 44px;
+}
+
+textarea {
+  height: auto;
+  min-height: 100px;
+  max-width: 100%;
+  resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  margin-right: 8px;
+  accent-color: $colorPrimary;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:focus-visible {
+    @include focus-ring();
+  }
 }
 
 input[type="submit"] {
-  box-shadow: inset 0 0 0;
+  box-shadow: none;
   appearance: none;
   font-family: $fontPrimary;
   font-weight: $fontWeightNormal;
+  min-height: 44px;
 }
-textarea {
-  height: auto;
-  max-width: 100%;
+
+.woocommerce-error,
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-form-login__rememberme ~ .error,
+.validation-message {
+  font-size: .9em;
+}
+
+.field-error,
+.woocommerce-invalid-required-field ~ .form-field__error {
+  color: $colorWarning;
+  font-size: .85em;
+  margin-top: 4px;
+  display: block;
+}
+
+.woocommerce-invalid {
+  label { color: $colorWarning; }
+  input, select, textarea {
+    border-color: $colorWarning;
+  }
+}
+.woocommerce-validated {
+  label { color: $colorSuccess; }
+  input, select, textarea {
+    border-color: $colorSuccess;
+  }
+}
+
+.hidden_label > label {
+  @extend %visually-hidden;
 }
 
 .select2-container {
 
   .select2-selection {
-    background-color : #FFFFFF;
-    border           : 1px solid #ccc;
-    height           : 34px;
-    border-radius    : 0;
-
+    background-color: #fff;
+    border: 1px solid $colorBorder;
+    min-height: 44px;
+    border-radius: 0;
   }
 
   .select2-selection--single {
-    margin : 0;
-    font-size: .9em;
+    margin: 0;
+    font-size: 1em;
 
     .select2-selection__arrow {
-      height : 34px;
+      height: 44px;
     }
 
     .select2-selection__rendered {
-      line-height: 34px;
-      color            : $colorText;
+      line-height: 44px;
+      color: $colorText;
       padding: 0 12px;
     }
+  }
 
+  &.select2-container--focus .select2-selection,
+  &.select2-container--open .select2-selection {
+    @include focus-ring($colorFocus, 0);
+    border-color: $colorFocus;
+    outline-offset: 0;
   }
 
   .select2-results__option--highlighted[aria-selected],
   .select2-results__option--highlighted[data-selected] {
-    color            : #fff;
-    background-color : $colorPrimary;
+    color: #fff;
+    background-color: $colorPrimary;
   }
 
   .select2-dropdown {
     background-color: #fff;
-    border: 1px solid #ccc;
+    border: 1px solid $colorBorder;
     border-radius: 0;
-    font-size: .9em;
+    font-size: 1em;
 
     .select2-search--dropdown {
       display: block;
       padding: 6px 12px;
       .select2-search__field {
-        border: 1px solid #ccc;
+        border: 1px solid $colorBorder;
         padding: 6px 12px;
+        min-height: 44px;
+        &:focus {
+          @include focus-ring($colorFocus, 0);
+          outline-offset: 0;
+        }
       }
     }
 
     .select2-results__option {
-      padding: 6px 12px;
-    }
-
-  }
-
-}
-
-
-.gform_description {
-  display: block;
-  margin-bottom: $gridGutter;
-}
-.gform_fields {
-  padding: 0;
-  margin: 0;
-  list-style-type: none;
-}
-
-.gfield {
-  margin-bottom: calc(#{$gridGutter}/2);
-  &.hidden_label > label {
-    display: none;
-  }
-  &.gform_validation_container {
-    display: none;
-  }
-  &.gf_left_half, &.gf_right_half {
-    width: calc(50% - calc(#{$gridGutter}/4));
-    display: inline-block;
-  }
-  &.gf_left_half {
-    margin-right: calc(#{$gridGutter}/4);
-  }
-  &.gf_right_half {
-    margin-left: calc(#{$gridGutter}/4);
-
-  }
-  .clear-multi {
-    display: flex;
-    width: 100%;
-  }
-  ul.gfield_checkbox {
-    padding: 0;
-    list-style-type: none;
-    li {
+      padding: 10px 12px;
+      min-height: 44px;
       display: flex;
-      label {
-        font-weight: $fontWeightNormal;
-        font-size: .85em;
-        flex-shrink: 1;
-      }
+      align-items: center;
     }
-  }
-}
-
-.ginput_container_consent {
-  display: flex;
-  align-items: flex-start;
-  label {
-    font-weight: $fontWeightNormal;
-    font-size: .85em;
-    flex-shrink: 1;
   }
 }
 

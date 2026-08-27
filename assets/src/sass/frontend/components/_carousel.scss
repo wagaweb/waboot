@@ -1,82 +1,25 @@
-.owl-carousel {
-  .owl-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 100%;
-    margin: 0;
-    padding: $gridGutter;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 1.5em;
-  }
-  .owl-dots {
-    position: absolute;
-    bottom: 20px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    button.owl-dot {
-      background-color: #fff;
-      box-shadow: 0 0 1px rgba(0,0,0,.5);
-      border-radius: 50%;
-      display: inline-block;
-      width: 15px;
-      height: 15px;
-      margin: 0 5px;
-      &.active {
-        background-color: $colorPrimary;
-      }
-    }
-  }
-  .block__carousel--1 & {
-    @include down($large){
-      //height: 50vh;
-      .owl-stage-outer,
-      .owl-stage,
-      .owl-item,
-      .blocks-gallery-item {
-        height: 100% !important;
-      }
-      .blocks-gallery-item figure {
-        display: block;
-        overflow: hidden;
-        img {
-          height: 100%;
-          width: auto;
-          max-width: 1000%;
-          position: relative;
-          left: 50%;
-          transform: translateX(-50%);
-        }
-      }
-    }
-  }
-}
-
 // SLICK SLIDER
 ._horizontal-scroller {
   justify-content: end;
-  column-gap: $gridGutter / 2;
+  column-gap: calc(#{$gridGutter} / 2);
+
+  .slick-list {
+    margin-right: -$gridGutter !important;
+  }
+
+  div.slick-track {
+    display: flex !important;
+  }
+
+  .slick-slide:not(:last-child) {
+    margin-right: $gridGutter;
+  }
 }
+
 ._horizontal-scroller:not(.slick-initialized),
 .home .article__grid:not(.slick-initialized) {
   display: flex;
   overflow: hidden;
-}
-
-.slick-list {
-  margin-right: -$gridGutter !important;
-}
-
-div.slick-track {
-  display: flex !important;
-}
-
-.slick-slide:not(:last-child) {
-  margin-right: $gridGutter;
 }
 
 button.slick-prev,
@@ -136,4 +79,49 @@ ul.slick-dots li button:before {
 
 ul.slick-dots li.slick-active button:before {
   color: $colorPrimary;
+}
+
+button.slick-prev,
+button.slick-next {
+  &:focus {
+    @include focus-ring($colorWhite, 3px);
+  }
+}
+
+// Gallery format carousel (post format: gallery)
+.gallery-format-carousel {
+  position: relative;
+  margin-bottom: 20px;
+
+  .slick-slide {
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  // Overlay arrows on the image
+  button.slick-prev,
+  button.slick-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    order: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button.slick-prev {
+    left: 12px;
+  }
+
+  button.slick-next {
+    right: 12px;
+  }
+
+  ul.slick-dots {
+    bottom: -28px;
+  }
 }

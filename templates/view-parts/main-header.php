@@ -12,14 +12,11 @@
 
     </div>
 
-    <a href="javascript:;" class="header__toggle header__link--nav slidein-nav__toggle" data-open-sidenav=".sidenavigation" role="button" aria-label="Menu di navigazione" aria-haspopup="true" aria-expanded="false">
-        <span class="sr-only"><?php _e("Toggle navigation", LANG_TEXTDOMAIN); ?></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-    </a>
+    <button type="button" class="header__toggle header__link--nav slidein-nav__toggle" aria-label="<?php esc_attr_e('Menu di navigazione', LANG_TEXTDOMAIN); ?>" aria-haspopup="dialog" aria-expanded="false">
+        <span aria-hidden="true"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></span>
+    </button>
 
-    <div class="header__navigation" role="navigation">
+    <nav class="header__navigation" aria-label="<?php esc_attr_e('Menu principale', LANG_TEXTDOMAIN); ?>">
         <?php wp_nav_menu([
             'theme_location' => 'main',
             'depth' => 0,
@@ -27,6 +24,43 @@
             'container' => false,
             'menu_class' => apply_filters('waboot/navigation/main/class', 'navigation navbar-nav')
         ]); ?>
+    </nav>
+
+    <div class="header__icons shop__icons">
+
+        <?php if(is_checkout()) : ?>
+
+            <a href="<?php echo wc_get_page_permalink( 'cart' ); ?>" aria-label="<?php esc_attr_e('Torna al carrello', LANG_TEXTDOMAIN); ?>">
+                <i class="fal fa-chevron-left" aria-hidden="true"></i>
+                <span><?php esc_html_e('Torna al carrello', LANG_TEXTDOMAIN); ?></span>
+            </a>
+
+        <?php else : ?>
+
+            <button type="button" class="header__link--search slidein-search__toggle"
+                    aria-label="<?php esc_attr_e('Cerca', LANG_TEXTDOMAIN); ?>"
+                    aria-haspopup="dialog" aria-expanded="false">
+                <i class="fal fa-search" aria-hidden="true"></i>
+            </button>
+            <a href="<?php echo esc_url( wc_get_page_permalink('myaccount') ); ?>" aria-label="<?php esc_attr_e('Il mio account', LANG_TEXTDOMAIN); ?>">
+                <i class="fal fa-user" aria-hidden="true"></i>
+            </a>
+            <a href="<?php echo esc_url( get_permalink( get_page_by_path('wishlist') ) ?: home_url('/wishlist') ); ?>" aria-label="<?php esc_attr_e('Lista dei desideri', LANG_TEXTDOMAIN); ?>">
+                <i class="fal fa-heart" aria-hidden="true"></i>
+            </a>
+
+            <?php if(!is_cart() && !is_checkout()) : ?>
+                <button type="button" class="minicart-toggle" id="minicart-toggle"
+                        aria-label="<?php esc_attr_e('Carrello', LANG_TEXTDOMAIN); ?>"
+                        aria-haspopup="dialog" aria-expanded="false"
+                        aria-controls="minicart-panel">
+                    <span class="minicart__counter" data-cart-items aria-live="polite" aria-atomic="true"></span>
+                    <i class="fal fa-shopping-bag" aria-hidden="true"></i>
+                </button>
+            <?php endif; ?>
+
+        <?php endif; ?>
+
     </div>
 
 </div>

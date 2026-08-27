@@ -1,5 +1,5 @@
 <?php if(is_singular()) : ?>
-    <h1><?php the_title(); ?></h1>
+    <h2><?php the_title(); ?></h2>
     <?php echo do_shortcode( '[audio]' ); ?>
     <?php the_content(); ?>
     <?php do_action( 'waboot/article/footer' ); ?>

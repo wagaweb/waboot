@@ -52,6 +52,6 @@
     color: $colorPrimary;
   }
   &-grid__product-image {
-    margin-bottom: $gridGutter / 2;
+    margin-bottom: calc(#{$gridGutter} / 2);
   }
 }

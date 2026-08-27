@@ -3,143 +3,174 @@ import $ from 'jquery';
 export default class {
 
     constructor() {
+        this.$el          = $('[data-minicart]');
+        this.$toggler     = $('.minicart-toggle');
+        this._isOpen      = false;
+        this._trapHandler = null;
 
-        let $minicart = $('[data-minicart]');
+        this.$el.attr('inert', '').attr('aria-hidden', 'true');
 
-        this.$el = $minicart;
-        this.$toggler = $('.minicart-toggle');
-
-        this.initMiniCart();
+        this.initToggle();
+        this.initClose();
+        this.initOutsideClick();
+        this.initEscape();
         this.getCartItems();
         this.handleProductDelete();
 
-        let addedProduct = this.getParameterByName("addedProduct");
+        const addedProduct = this.getParameterByName('addedProduct');
         if (addedProduct) {
-            $(document).trigger('open-minicart');
+            this.open();
         }
 
-        $(document).on('click', '.ajax_add_to_cart', function (s) {
-            s.stopPropagation();
-            $(document).trigger('open-minicart');
+        $(document).on('click', '.ajax_add_to_cart', (e) => {
+            e.stopPropagation();
+            this.open();
         });
-
     }
 
-    initMiniCart() {
-        this.initToggle();
-        $(document).on('open-minicart', ()=>{
-            this.toggleMiniCart();
-        })
+    open() {
+        if (this._isOpen) return;
+        this._isOpen = true;
+        this.$el.addClass('show').removeAttr('inert').attr('aria-hidden', 'false');
+        $('body').addClass('minicart-no-scroll');
+        this.showOverlay();
+        this.$toggler.attr('aria-expanded', 'true');
+        this.trapFocus();
+    }
+
+    close() {
+        if (!this._isOpen) return;
+        this._isOpen = false;
+        this.$el.removeClass('show').attr('inert', '').attr('aria-hidden', 'true');
+        $('body').removeClass('minicart-no-scroll');
+        this.hideOverlay();
+        this.releaseFocus();
+        this.$toggler.attr('aria-expanded', 'false');
+        this.$toggler.trigger('focus');
     }
 
     initToggle() {
-        $(this.$toggler).on('click', () => {
-            this.toggleMiniCart();
+        this.$toggler.on('click', () => {
+            this._isOpen ? this.close() : this.open();
         });
-        $('[data-minicar-close]').on('click', () => {
-            this.toggleMiniCart();
+
+        $(document).on('open-minicart', () => {
+            this.open();
         });
     }
 
-    toggleMiniCart(){
-        if(!this.$el.hasClass('show')){
-            this.$el.addClass('show');
-            $('body').addClass('minicart-no-scroll');
-            this.toggleOverlay();
+    initClose() {
+        this.$el.on('click', '[data-minicart-close]', () => {
+            this.close();
+        });
+    }
 
-            $('.minicart-overlay').on('click', { self: this } ,this.hideHandler);
-        }else{
-            this.$el.removeClass('show');
-            $('body').removeClass('minicart-no-scroll');
-            this.hideOverlay();
-            $('.minicart-overlay').off('click', '**', this.hideHandler);
+    initOutsideClick() {
+        $(document).on('click', (e) => {
+            if (!this._isOpen) return;
+            if (this.$el[0] && this.$el[0].contains(e.target)) return;
+            if (this.$toggler[0] && this.$toggler[0].contains(e.target)) return;
+            this.close();
+        });
+    }
+
+    initEscape() {
+        $(document).on('keydown', (e) => {
+            if (this._isOpen && e.key === 'Escape') {
+                this.close();
+            }
+        });
+    }
+
+    trapFocus() {
+        const sel = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        const $focusable = this.$el.find(sel).filter(':visible');
+        $focusable.first().trigger('focus');
+
+        this._trapHandler = (e) => {
+            if (e.key !== 'Tab') return;
+            const $focusable = this.$el.find(sel).filter(':visible');
+            const $first = $focusable.first();
+            const $last  = $focusable.last();
+            if (e.shiftKey) {
+                if (document.activeElement === $first[0]) {
+                    e.preventDefault();
+                    $last.trigger('focus');
+                }
+            } else {
+                if (document.activeElement === $last[0]) {
+                    e.preventDefault();
+                    $first.trigger('focus');
+                }
+            }
+        };
+
+        document.addEventListener('keydown', this._trapHandler);
+    }
+
+    releaseFocus() {
+        if (this._trapHandler) {
+            document.removeEventListener('keydown', this._trapHandler);
+            this._trapHandler = null;
         }
     }
 
-    hideHandler(e){
-        e.stopPropagation();
-        let $target = $(e.target);
-        let self = e.data.self;
-        if(self.$el.is($target) || self.$el.find($target).length > 0){
-            return;
-        }
-        if(!$target.closest(self.$toggler).is(self.$toggler)){
-            self.$el.removeClass('show');
-            $('body').removeClass('minicart-no-scroll');
-
-            self.hideOverlay();
-
-            $('.minicart-overlay').off('click', '**', self.hideHandler);
-            $('#minicart-toggle').off('click', self.hideHandler);
-        }
-    }
-
-    toggleOverlay() {
+    showOverlay() {
         let $overlay = $('[data-minicart-overlay]');
-
         if (!$overlay[0]) {
             $overlay = $('<div data-minicart-overlay class="minicart-overlay"/>');
             $('body').append($overlay);
         }
-
-
-        if($overlay.is(':visible')){
-            $overlay.fadeOut('fast');
-        }else{
-            $overlay.fadeIn('fast');
-        }
-
+        $overlay.stop(true).fadeIn('fast');
     }
 
     hideOverlay() {
-        $('[data-minicart-overlay]').fadeOut('fast');
+        $('[data-minicart-overlay]').stop(true).fadeOut('fast');
     }
 
     getParameterByName(name, url) {
         if (!url) url = window.location.href;
-        name = name.replace(/[\[\]]/g, "\\$&");
-        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-            results = regex.exec(url);
+        name = name.replace(/[\[\]]/g, '\\$&');
+        const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+        const results = regex.exec(url);
         if (!results) return null;
         if (!results[2]) return '';
-        return decodeURIComponent(results[2].replace(/\+/g, " "));
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
     }
 
     getCartItems() {
-        let $ = jQuery;
         let count = 0;
-        let $miniCartContainer = $('.woocommerce-mini-cart');
+        const $miniCartContainer = $('.woocommerce-mini-cart');
         if ($miniCartContainer.length) {
-            let numbs = $('[data-cart-item-quantity]', $miniCartContainer);
-            numbs.each(function () {
-                let numb = parseInt($(this).attr('data-cart-item-quantity'));
-                count += numb;
+            $('[data-cart-item-quantity]', $miniCartContainer).each(function () {
+                count += parseInt($(this).attr('data-cart-item-quantity'));
             });
-
             if (count > 0) {
-                let $cartCounter = document.querySelectorAll('[data-cart-items]');
-                $cartCounter.forEach(function (el) {
+                document.querySelectorAll('[data-cart-items]').forEach((el) => {
                     el.classList.add('show');
-                    el.innerHTML = count;
-                })
+                    el.textContent = count;
+                });
             }
         }
     }
 
     handleProductDelete() {
-        jQuery(document).on('click', '.mini_cart_item .remove_from_cart_button', function () {
-            let $counterWrap = $('[data-cart-items]');
-            let $deletedProductCount = parseInt(jQuery(this).parents('li.mini_cart_item').find('[data-cart-item-quantity]').attr('data-cart-item-quantity'));
-            if ($deletedProductCount > 0) {
-                let $counter = parseInt($counterWrap.html()) - $deletedProductCount;
-                if ($counter > 0) {
-                    $counterWrap.html($counter);
+        $(document).on('click', '.mini_cart_item .remove_from_cart_button', function () {
+            const $counterWrap = $('[data-cart-items]');
+            const deleted = parseInt(
+                $(this).parents('li.mini_cart_item')
+                       .find('[data-cart-item-quantity]')
+                       .attr('data-cart-item-quantity')
+            );
+            if (deleted > 0) {
+                const next = parseInt($counterWrap.text()) - deleted;
+                if (next > 0) {
+                    $counterWrap.text(next);
                 } else {
-                    $counterWrap.html(0);
-                    $counterWrap.hide();
+                    $counterWrap.text(0).hide();
                 }
             }
-        })
+        });
     }
 
 }
