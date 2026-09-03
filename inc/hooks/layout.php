@@ -56,3 +56,18 @@ add_filter('waboot/head/custom_head/tpl', static function ($tpl) {
     }
     return $usePerformanceHead;
 });*/
+
+/**
+ * La classe che accende il layout a due colonne.
+ *
+ * La metteva asideBodyClass() in main.js, dopo il caricamento: la pagina si disegnava a una colonna
+ * e saltava a due quando partiva lo script, a ogni caricamento di una pagina con sidebar. E senza
+ * JavaScript le due colonne non arrivavano mai. La condizione la conosce gia' PHP: e' la stessa che
+ * sidebar.php usa per decidere se stampare l'aside.
+ */
+add_filter('body_class', static function (array $classes): array {
+    if (is_active_sidebar('aside')) {
+        $classes[] = 'with-sidebar';
+    }
+    return $classes;
+});

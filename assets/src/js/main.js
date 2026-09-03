@@ -8,6 +8,12 @@ import {alterAttributesView} from './frontend/attributes.js';
 import {enableProductGallery} from './frontend/productGallery.js';
 import {initEuVat} from "./frontend/checkout/invoicing";
 import {initCustomerCareModal, initSizesModal} from "./frontend/modal.js";
+import {initCatalogOrdering} from './frontend/catalogOrdering.js';
+import {initCatalogLoadMore} from './frontend/catalogLoadMore.js';
+import {initCatalogPriceRange} from './frontend/catalogPriceRange.js';
+import {initCatalogFiltersDrawer} from './frontend/catalogFiltersDrawer.js';
+import {initCatalogFiltersForm} from './frontend/catalogFiltersForm.js';
+import {initQuantitySteppers} from './frontend/quantity.js';
 import {isCartPage, isCheckOutPage, isSingleProductPage} from "./utils/wp";
 
 $.fn.slidein = function (options) {
@@ -26,10 +32,15 @@ $(window).on('load',function(){
 
 $(document).ready(function() {
     initHeader('.menu-item-has-children');
+    initCatalogOrdering();
+    initCatalogLoadMore();
+    initCatalogPriceRange();
+    initCatalogFiltersDrawer();
+    initCatalogFiltersForm();
+    initQuantitySteppers();
     initCustomerCareModal();
     initSizesModal();
 
-    asideBodyClass();
     scrollToAnimate();
     initCarousels();
     initGalleryFormatCarousel();
@@ -90,12 +101,6 @@ $(document).ready(function() {
     // WooCommerce Addon End
 
 });
-
-function asideBodyClass() {
-    if($('.main__aside').length > 0) {
-        $('body').addClass('with-sidebar');
-    }
-}
 
 function scrollToAnimate(){
     $('a[href^="#"]:not(.skip-link)').on('click', function(event) {
