@@ -1,10 +1,10 @@
-@import "frontend/reset";
-@import "frontend/fonts";
 @import "frontend/variables";
 @import "frontend/media-query";
+@import "frontend/reset";
+@import "frontend/fonts";
+@import "frontend/typography";
 @import "frontend/components/fontawesome";
 @import "frontend/grid";
-@import "frontend/typography";
 @import "frontend/blog";
 @import "frontend/postsformat";
 @import "frontend/gutenberg";
@@ -16,6 +16,7 @@
 @import "frontend/components/tables";
 @import "frontend/components/buttons";
 @import "frontend/components/pagination";
+@import "frontend/components/comments";
 @import "frontend/components/gallery";
 @import "frontend/components/forms";
 @import "frontend/components/gravity-forms";
@@ -23,7 +24,6 @@
 @import "frontend/components/carousel";
 @import "frontend/components/venobox";
 
-@import "frontend/global";
 @import "frontend/header";
 @import "frontend/navigation";
 @import "frontend/aside";
@@ -32,7 +32,9 @@
 
 @import 'frontend/woocommerce/global';
 @import 'frontend/woocommerce/alerts';
+@import 'frontend/woocommerce/sale-badge';
 @import 'frontend/woocommerce/catalog';
+@import 'frontend/woocommerce/catalog-filters';
 @import 'frontend/woocommerce/cart';
 @import 'frontend/woocommerce/minicart';
 @import 'frontend/woocommerce/checkout';
