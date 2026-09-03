@@ -533,3 +533,11 @@ function displayArticleCover(): void
         esc_html(function_exists('mb_substr') ? mb_strtoupper(mb_substr($title, 0, 1)) : strtoupper(substr($title, 0, 1)))
     );
 }
+
+function getWishlistUrl(): string
+{
+    $page = get_page_by_path('wishlist');
+    $url  = $page instanceof \WP_Post ? get_permalink($page) : home_url('/wishlist');
+
+    return (string) apply_filters('waboot/wishlist/url', $url);
+}

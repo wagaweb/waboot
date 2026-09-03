@@ -1,4 +1,4 @@
-<div class="slidein navigation-mobile" data-slidein-nav
+<div id="navigation-mobile-panel" class="slidein navigation-mobile" data-slidein-nav
      role="dialog" aria-modal="true" aria-label="<?php esc_attr_e('Menu di navigazione', LANG_TEXTDOMAIN); ?>">
 
     <?php if (\Waboot\inc\getLogo() !== '') : ?>
@@ -14,13 +14,6 @@
     <nav class="navigation-mobile__inner" aria-label="<?php esc_attr_e('Menu principale mobile', LANG_TEXTDOMAIN); ?>">
 
         <?php
-        // Lo stesso menu ('main') è renderizzato anche nell'header desktop:
-        // senza prefisso gli ID degli <li> sarebbero duplicati nel DOM (⚠️-3
-        // dell'audit a11y). Prefissiamo gli ID solo per questa istanza mobile.
-        $waboot_mobile_menu_item_id = static function ($id) {
-            return 'mobile-' . $id;
-        };
-        add_filter('nav_menu_item_id', $waboot_mobile_menu_item_id);
         wp_nav_menu([
             'theme_location' => 'main',
             'menu_id'        => 'mobile-main-menu',
@@ -29,9 +22,36 @@
             'container' => false,
             'menu_class' => apply_filters('waboot/navigation/main/class', 'navigation navbar-nav')
         ]);
-        remove_filter('nav_menu_item_id', $waboot_mobile_menu_item_id);
         ?>
 
     </nav>
+
+    <?php
+    $wabootDrawerLinks = apply_filters('waboot/navigation/mobile/links', function_exists('wc_get_page_permalink') ? [
+        [
+            'url'   => wc_get_page_permalink('myaccount'),
+            'label' => __('Il mio account', LANG_TEXTDOMAIN),
+            'icon'  => 'fa-user',
+        ],
+        [
+            'url'   => \Waboot\inc\getWishlistUrl(),
+            'label' => __('Lista dei desideri', LANG_TEXTDOMAIN),
+            'icon'  => 'fa-heart',
+        ],
+    ] : []);
+    ?>
+
+    <?php if (!empty($wabootDrawerLinks)) : ?>
+        <ul class="navigation-mobile__links">
+            <?php foreach ($wabootDrawerLinks as $link) : ?>
+                <li>
+                    <a href="<?php echo esc_url($link['url']); ?>">
+                        <i class="fal <?php echo esc_attr($link['icon']); ?>" aria-hidden="true"></i>
+                        <?php echo esc_html($link['label']); ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
 
 </div>

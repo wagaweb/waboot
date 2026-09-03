@@ -12,7 +12,7 @@
 
     </div>
 
-    <button type="button" class="header__toggle header__link--nav slidein-nav__toggle" aria-label="<?php esc_attr_e('Menu di navigazione', LANG_TEXTDOMAIN); ?>" aria-haspopup="dialog" aria-expanded="false">
+    <button type="button" class="header__toggle header__link--nav slidein-nav__toggle" aria-label="<?php esc_attr_e('Menu di navigazione', LANG_TEXTDOMAIN); ?>" aria-haspopup="dialog" aria-expanded="false" aria-controls="navigation-mobile-panel">
         <span aria-hidden="true"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></span>
     </button>
 
@@ -39,13 +39,14 @@
 
             <button type="button" class="header__link--search slidein-search__toggle"
                     aria-label="<?php esc_attr_e('Cerca', LANG_TEXTDOMAIN); ?>"
-                    aria-haspopup="dialog" aria-expanded="false">
+                    aria-haspopup="dialog" aria-expanded="false"
+                    aria-controls="sidesearch-panel">
                 <i class="fal fa-search" aria-hidden="true"></i>
             </button>
-            <a href="<?php echo esc_url( wc_get_page_permalink('myaccount') ); ?>" aria-label="<?php esc_attr_e('Il mio account', LANG_TEXTDOMAIN); ?>">
+            <a class="header__link--account" href="<?php echo esc_url( wc_get_page_permalink('myaccount') ); ?>" aria-label="<?php esc_attr_e('Il mio account', LANG_TEXTDOMAIN); ?>">
                 <i class="fal fa-user" aria-hidden="true"></i>
             </a>
-            <a href="<?php echo esc_url( get_permalink( get_page_by_path('wishlist') ) ?: home_url('/wishlist') ); ?>" aria-label="<?php esc_attr_e('Lista dei desideri', LANG_TEXTDOMAIN); ?>">
+            <a class="header__link--wishlist" href="<?php echo esc_url( \Waboot\inc\getWishlistUrl() ); ?>" aria-label="<?php esc_attr_e('Lista dei desideri', LANG_TEXTDOMAIN); ?>">
                 <i class="fal fa-heart" aria-hidden="true"></i>
             </a>
 
