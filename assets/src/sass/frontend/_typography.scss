@@ -1,123 +1,145 @@
 body {
   font-family: $fontPrimary;
   font-weight: $fontWeightNormal;
-  font-size: 16px;
+  font-size: 1em;
   line-height: 1.5;
+  color: $colorText;
 }
 
-h1 { font-size: 2em; }
-h2 { font-size: 1.625em; }
-h3 { font-size: 1.25em; }
-h4 { font-size: 1.125em; }
-h5 { font-size: 1em; }
-h6 { font-size: 0.875em; }
+h1, .h1 { font-size: 2em; }
+h2, .h2 { font-size: 1.625em; }
+h3, .h3 { font-size: 1.25em; }
+h4, .h4 { font-size: 1.125em; }
+h5, .h5 { font-size: 1em; }
+h6, .h6 { font-size: .875em; }
 
 @include up($large) {
-  h1 { font-size: 2.25em; }
-  h2 { font-size: 1.875em; }
-  h3 { font-size: 1.5em; }
-  h4 { font-size: 1.25em; }
-  h5 { font-size: 1em; }
-  h6 { font-size: 0.875em; }
+  h1, .h1 { font-size: 2.25em; }
+  h2, .h2 { font-size: 1.875em; }
+  h3, .h3 { font-size: 1.5em; }
+  h4, .h4 { font-size: 1.25em; }
 }
 
-h1, .h1, h2, .h2, h3, .h3 {
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  margin-top: 1.5em;
+  margin-bottom: .5em;
   line-height: 1.2;
-  margin-top: 0;
-  margin-bottom: 20px;
-  word-wrap: break-word;
+  text-wrap: balance;
+
+  &:first-child {
+    margin-top: 0;
+  }
 }
 
-h4, .h4, h5, .h5, h6, .h6 {
+h4, .h4,
+h5, .h5,
+h6, .h6 {
   line-height: 1.3;
-  margin-top: 0;
-  margin-bottom: 10px;
-  word-wrap: break-word;
 }
 
 p {
-  line-height: 1.5;
-  margin-bottom: 20px;
   margin-top: 0;
-  word-wrap: break-word;
+  margin-bottom: $gridGutter;
+  text-wrap: pretty;
 }
 
 ul, ol {
-  line-height: 1.5;
-  padding-left: 20px;
-  margin-bottom: 20px;
   margin-top: 0;
-  word-wrap: break-word;
+  margin-bottom: $gridGutter;
+  padding-left: $gridGutter;
 }
 
-a {
-  // outline: 0;
+li > ul,
+li > ol {
+  margin-bottom: 0;
 }
 
-a:link {
-  text-decoration: none;
+dl {
+  margin-top: 0;
+  margin-bottom: $gridGutter;
 }
 
-a:visited {
-  text-decoration: none;
+dt {
+  font-weight: $fontWeightSemiBold;
 }
 
-a:hover {
-  text-decoration: none;
+dd {
+  margin-left: 0;
+  margin-bottom: $gridGutter / 2;
 }
 
-a:active {
-  text-decoration: none;
+blockquote {
+  margin: $gridGutter * 2 0;
+  padding-left: $gridGutter;
+  border-left: 4px solid $colorPrimary;
+  font-size: 1.125em;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  cite {
+    display: block;
+    margin-top: $gridGutter / 2;
+    font-size: .875em;
+    font-style: normal;
+    color: $colorGrey;
+  }
+}
+
+figure {
+  margin-bottom: $gridGutter;
+}
+
+figcaption {
+  margin-top: $gridGutter / 2;
+  font-size: .875em;
+  line-height: 1.4;
+  color: $colorGrey;
+}
+
+small {
+  font-size: .875em;
+}
+
+strong, b {
+  font-weight: $fontWeightBold;
 }
 
 a {
   color: $colorPrimary;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+
+  &:hover,
+  &:active {
+    color: $colorPrimaryDark;
+  }
 }
 
-a:hover,
-a:focus {
-    color: lighten($colorPrimary, 20%) ;
-}
+.header a,
+.footer a,
+.main__aside a,
+.pagination a,
+.breadcrumbs a,
+a.button,
+a.more__link {
+  text-decoration: none;
 
-a:focus,
-a:focus-visible {
-    @include focus-ring();
-}
-
-a.text-primary:hover,
-a.text-primary:focus {
-  color: lighten($colorPrimary, 20%);
-}
-
-span {
-  word-wrap: break-word;
-}
-
-table {
-  width: 100%;
-}
-
-p img {
-  margin-bottom: 0.5em;
-  margin-top: 0.4em;
-}
-
-img.header-image,
-img.wp-post-image,
-img.avatar,
-img[class*="align"],
-img[class*="wp-image-"],
-img[class*="attachment-"],
-.comment-content img,
-.widget img {
-  height: auto;
-  max-width: 100%;
-  padding: 0;
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 mark,
 ins {
-  background: #fff9c0;
+  background-color: $colorWarningLight;
+  color: $colorText;
   text-decoration: none;
 }
 
@@ -128,13 +150,13 @@ ins {
 .alignright {
   display: inline;
   float: right;
-  margin-left: 15px;
+  margin-left: $gridGutter;
 }
 
 .alignleft {
   display: inline;
   float: left;
-  margin-right: 15px;
+  margin-right: $gridGutter;
 }
 
 .aligncenter {
@@ -145,9 +167,11 @@ ins {
   text-align: center;
 }
 
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible {
-  @include focus-ring();
+.main__content {
+  > p:not([class]),
+  > blockquote:not([class]),
+  > .wp-block-list:not(.alignwide):not(.alignfull),
+  > .wp-block-quote:not(.alignwide):not(.alignfull) {
+    max-width: 70ch;
+  }
 }
-
