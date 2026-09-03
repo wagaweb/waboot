@@ -7,7 +7,6 @@
   z-index: 20;
   transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
 
-  /* A riposo e' trasparente: il contenuto non ci passa sotto, lo spinge giu' il padding di .main */
   .scroll-down & {
     background-color: $colorWhite;
     transform: translate3d(0, -100%, 0);
@@ -16,7 +15,6 @@
   .scroll-up & {
     background-color: $colorWhite;
     transform: none;
-    /* Offset e sfocatura: un alone a offset zero non e' profondita', e' decorazione */
     box-shadow: 0 2px 12px rgba(23, 29, 43, .10);
   }
 
@@ -30,25 +28,36 @@
     gap: $gridGutter;
 
     @include down($large) {
-      flex-wrap: wrap;
       gap: $gridGutter / 2;
     }
   }
 
   &__logo {
+    min-width: 0;
+
     @include down($large) {
-      max-width: 85%;
-      flex-grow: 1;
+      flex: 1 1 auto;
+      overflow: hidden;
+
+      a {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
-    /* Il nome del sito non e' una voce di menu: peso e colore del testo, non il blu dei link */
     a {
       display: inline-block;
-      font-size: 1.25em;
+      font-size: .9375em;
       font-weight: $fontWeightBold;
       line-height: 1.2;
       color: $colorText;
       text-decoration: none;
+
+      @include up($large) {
+        font-size: 1.25em;
+      }
 
       &:hover {
         color: $colorPrimary;
@@ -74,11 +83,16 @@
     width: 48px;
     height: 48px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
     order: 10;
+    flex: 0 0 auto;
+
+    > span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
     .icon-bar {
       display: block;
@@ -102,8 +116,19 @@
     display: grid;
     grid-auto-flow: column;
     align-items: center;
-    gap: $gridGutter / 4;
+    gap: 0;
     font-size: 1.25em;
+
+    @include up($small) {
+      gap: $gridGutter / 4;
+    }
+
+    .header__link--account,
+    .header__link--wishlist {
+      @include down($small) {
+        display: none;
+      }
+    }
 
     a,
     button {
@@ -146,13 +171,5 @@
       display: none;
     }
 
-    > ul {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
   }
 }

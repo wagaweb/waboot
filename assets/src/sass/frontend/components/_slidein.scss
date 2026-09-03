@@ -17,15 +17,21 @@
       transform: translate(0, 0);
     }
     &-overlay {
-      //background: rgba(0,0,0,0.9);
-      display: none;
+      position: fixed;
       top: var(--wp-admin--admin-bar--height, 0px);
       bottom: 0;
       left: 0;
-      position: fixed;
       width: 100%;
-      pointer-events: none;
-      //z-index: 99;
+      z-index: 99;
+      background-color: rgba(23, 29, 43, .45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+
+      &.is-visible {
+        opacity: 1;
+        visibility: visible;
+      }
     }
     &-no-scroll {
       overflow: hidden !important;

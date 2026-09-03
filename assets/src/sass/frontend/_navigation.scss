@@ -1,210 +1,231 @@
-.header__navigation {
+@mixin nav-current {
+  color: $colorPrimary;
+  font-weight: $fontWeightBold;
+}
 
-  ul {
+@mixin nav-icon-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.header__navigation {
+  .navigation {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  li {
+  .menu-item {
     position: relative;
+  }
 
-    &.menu-item-has-children {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+  .menu-item-has-children {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 
-      > a {
-        flex-grow: 1;
-      }
+    > a {
+      flex-grow: 1;
+    }
 
-      > .sub-menu {
-        flex-basis: 100%;
-      }
+    > .sub-menu {
+      flex-basis: 100%;
     }
   }
 
-  .submenu-toggle {
-    appearance: none;
-    background: transparent;
-    border: 0;
-    padding: 4px 8px;
-    margin: 0;
-    cursor: pointer;
+  > .navigation > .menu-item > a {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    color: inherit;
+    padding: 10px 0;
+    font-size: .875em;
+    text-transform: uppercase;
+
+    @include up($large) {
+      padding: 15px;
+    }
+  }
+
+  > .navigation > .menu-item:last-child > a {
+    @include up($large) {
+      padding-right: 0;
+    }
+  }
+
+  > .navigation > .current-menu-item > a,
+  > .navigation > .current-menu-ancestor > a,
+  > .navigation > .current-menu-parent > a {
+    @include nav-current;
+    text-decoration: underline;
+    text-decoration-color: $colorPrimary;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+
+  .submenu-toggle {
+    @include nav-icon-button;
+    padding: 4px 8px;
+    min-width: 44px;
+    min-height: 44px;
     font-size: 1em;
-    line-height: 1;
-    min-width: 32px;
-    min-height: 32px;
 
     i {
       pointer-events: none;
     }
-
   }
 
-  > ul {
-    > li {
-      > a {
-        padding: 10px 0;
-        @include up($large) {
-          padding: 15px;
-        }
-        position: relative;
-        display: flex;
-        align-items: center;
-        text-transform: uppercase;
-        font-size: .875em;
-      }
+  .sub-menu {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-      &:last-child > a {
-        @include up($large) {
-          padding-right: 0;
-        }
-      }
-
-      &.current-menu-item,
-      &.current-menu-ancestor,
-      &.current-menu-parent {
-        > a {
-          color: $colorPrimary;
-          font-weight: $fontWeightBold;
-          text-decoration: underline;
-          text-decoration-color: $colorPrimary;
-          text-decoration-thickness: 3px;
-          text-underline-offset: 5px;
-        }
-      }
-    }
-
-    .sub-menu {
-      display: none;
-      //max-width: 150px;
-      li {
-        &.current-menu-item > a,
-        &.current-menu-ancestor > a,
-        &.current-menu-parent > a {
-          color: $colorPrimary;
-          font-weight: $fontWeightBold;
-          border-left: 3px solid $colorPrimary;
-          padding-left: 12px;
-        }
-
-        a {
-          padding: 5px 15px;
-          display: block;
-          white-space: nowrap;
-        }
-      }
-    }
-
-    li.is-hovered > .sub-menu {
+    a {
       display: block;
-      position: absolute;
-      z-index: 7;
-      padding: 0;
-      margin: 0;
-      background-color: $colorWhite;
-      border: 1px solid $colorBorder;
-      background-clip: padding-box;
+      padding: 5px 15px;
+      white-space: nowrap;
     }
 
-    > li.is-hovered > .sub-menu {
-      top: 100%;
-      right: 0;
-      a {
-        text-align: right;
-      }
+    .current-menu-item > a,
+    .current-menu-ancestor > a,
+    .current-menu-parent > a {
+      @include nav-current;
+      background-color: rgba($colorPrimary, .07);
     }
-
-    .sub-menu > li.is-hovered > .sub-menu {
-      top: -1px;
-      left: 100%;
-      a {
-        text-align: left;
-      }
-    }
-
   }
 
+  .is-hovered > .sub-menu {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    background-color: $colorWhite;
+    border: 1px solid $colorBorder;
+    background-clip: padding-box;
+  }
+
+  > .navigation > .is-hovered > .sub-menu {
+    top: 100%;
+    right: 0;
+
+    a {
+      text-align: right;
+    }
+  }
+
+  .sub-menu .is-hovered > .sub-menu {
+    top: -1px;
+    left: 100%;
+
+    a {
+      text-align: left;
+    }
+  }
 }
 
 .navigation-mobile {
   background-color: $colorWhite;
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
 
-      &.current-menu-item,
-      &.current-menu-ancestor,
-      &.current-menu-parent {
-        > a {
-          color: $colorPrimary;
-          font-weight: $fontWeightBold;
-          border-left: 4px solid $colorPrimary;
-          padding-left: 12px;
-          background-color: rgba($colorPrimary, 0.06);
-        }
-      }
-
-      &.is-sibling-hidden {
-        display: none;
-      }
-    }
-    a {
-      color: inherit;
-      padding: 8px 16px;
-      flex: 1;
-      text-align: left;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-    }
-  }
   &__inner {
     background-color: $colorWhite;
     width: 100%;
     height: 100%;
     display: grid;
-    place-items: center;
-    ul {
+    align-content: start;
+    overflow-y: auto;
+    padding-top: 60px;
+
+    .navigation {
       width: 100%;
     }
   }
 
+  .navigation,
   .sub-menu {
-    background-color: #fff;
-    z-index: 1;
-    overflow-y: auto;
-    justify-content: flex-start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &.is-sibling-hidden {
+      display: none;
+    }
+  }
+
+  .current-menu-item > a,
+  .current-menu-ancestor > a,
+  .current-menu-parent > a {
+    @include nav-current;
+    background-color: rgba($colorPrimary, .07);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 48px;
+    padding: 8px 16px;
+    color: inherit;
+    text-align: left;
+  }
+
+  .sub-menu {
     position: fixed;
     inset: var(--wp-admin--admin-bar--height, 0px) 0 0 0;
+    z-index: 1;
+    background-color: $colorWhite;
+    overflow-y: auto;
+    justify-content: flex-start;
     transform: translateX(100%);
-    transition: .3s;
+    transition: transform .3s;
+
     &.is-open {
       transform: translateX(0);
     }
   }
 
+  &__links {
+    list-style: none;
+    margin: 0;
+    padding: $gridGutter / 2 0;
+    border-top: 1px solid $colorGreyLight;
+
+    a {
+      gap: $gridGutter / 2;
+      color: $colorGrey;
+    }
+
+    i {
+      width: 1.25em;
+      text-align: center;
+    }
+
+    @include up($small) {
+      display: none;
+    }
+  }
+
   .sublevel__icon,
   .backlevel__icon {
-    appearance: none;
-    background: none;
-    border: none;
-    cursor: pointer;
+    @include nav-icon-button;
     width: 48px;
     height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-size: 1.125em;
   }
 }
