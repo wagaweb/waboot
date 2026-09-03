@@ -979,7 +979,7 @@ SQL;
      * @param int|null $postId
      * @return string
      */
-    public function getBrandTaxonomyName(int $postId = null): string
+    public function getBrandTaxonomyName(?int $postId = null): string
     {
         return apply_filters('wawoo_products_importer/brand_taxonomy_name',$this->brandTaxonomyName,$postId,$this);
     }
@@ -988,7 +988,7 @@ SQL;
      * @param int|null $postId
      * @return string
      */
-    public function getColorTaxonomyName(int $postId = null): string
+    public function getColorTaxonomyName(?int $postId = null): string
     {
         return apply_filters('wawoo_products_importer/color_taxonomy_name',$this->colorTaxonomyName,$postId,$this);
     }
@@ -997,7 +997,7 @@ SQL;
      * @param int|null $postId
      * @return string
      */
-    public function getSizeTaxonomyName(int $postId = null): string
+    public function getSizeTaxonomyName(?int $postId = null): string
     {
         return apply_filters('wawoo_products_importer/size_taxonomy_name',$this->sizeTaxonomyName,$postId,$this);
     }

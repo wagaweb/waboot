@@ -8,7 +8,7 @@ class AlertDispatcherException extends \Exception {
      */
     protected $alerts;
 
-    public function __construct($message = "", $code = 0, \Throwable $previous = null, array $alerts = null)
+    public function __construct($message = "", $code = 0, ?\Throwable $previous = null, ?array $alerts = null)
     {
         if($alerts !== null){
             $this->setAlerts($alerts);

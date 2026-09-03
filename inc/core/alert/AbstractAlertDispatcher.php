@@ -23,7 +23,7 @@ abstract class AbstractAlertDispatcher implements AlertDispatcherInterface
      * @param string $name
      * @param string|null $tz
      */
-    public function __construct(string $name, string $tz = null)
+    public function __construct(string $name, ?string $tz = null)
     {
         $this->name = $name;
         if(isset($tz)){

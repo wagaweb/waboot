@@ -34,7 +34,7 @@ class Alert
      * @param string|null $tz
      * @throws AlertException
      */
-    public function __construct(string $id, string $title, string $message, string $tz = null)
+    public function __construct(string $id, string $title, string $message, ?string $tz = null)
     {
         $this->id = $id;
         $this->title = $title;

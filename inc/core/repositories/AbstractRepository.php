@@ -13,7 +13,7 @@ abstract class AbstractRepository
     /**
      * @throws DBException
      */
-    public function __construct(Manager $queryBuilder = null)
+    public function __construct(?Manager $queryBuilder = null)
     {
         if(!$queryBuilder){
             $this->db = Waboot()->DB()->getQueryBuilder();

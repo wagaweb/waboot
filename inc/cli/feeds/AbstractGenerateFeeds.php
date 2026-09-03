@@ -478,7 +478,7 @@ abstract class AbstractGenerateFeeds extends AbstractCommand
      * @return array
      * @throws ProductFactoryException
      */
-    abstract protected function generateRecord(\WC_Product $product, \WC_Product $parentProduct = null): array;
+    abstract protected function generateRecord(\WC_Product $product, ?\WC_Product $parentProduct = null): array;
 
     /**
      * Generate the XML file

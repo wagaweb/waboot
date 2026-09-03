@@ -10,7 +10,7 @@ class Dates
      * @param \DateTimeZone|null $tz
      * @return \DateTime|null
      */
-    public static function createFromFormat(string $format, string $string, \DateTimeZone $tz = null): ?\DateTime
+    public static function createFromFormat(string $format, string $string, ?\DateTimeZone $tz = null): ?\DateTime
     {
         if(!$tz){
             $tz = self::getDefaultDateTimeZone();
@@ -27,7 +27,7 @@ class Dates
      * @return \DateTime
      * @throws \Exception
      */
-    public static function getToday(\DateTimeZone $tz = null): \DateTime
+    public static function getToday(?\DateTimeZone $tz = null): \DateTime
     {
         if($tz === null){
             $tz = self::getDefaultDateTimeZone();

@@ -15,7 +15,7 @@ trait CommandLoggerTrait
      * @throws LoggerFactoryException
      * @throws \Exception
      */
-    private function getLogger($name,\DateTimeZone $tz = null): \Monolog\Logger
+    private function getLogger($name,?\DateTimeZone $tz = null): \Monolog\Logger
     {
         if(!isset($tz)){
             $tz = Dates::getDefaultDateTimeZone();
@@ -36,7 +36,7 @@ trait CommandLoggerTrait
      * @return string
      * @throws \Exception
      */
-    private function getLogFile(\DateTimeZone $tz = null): string
+    private function getLogFile(?\DateTimeZone $tz = null): string
     {
         static $logFile;
         if(isset($logFile)){

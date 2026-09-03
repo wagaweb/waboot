@@ -11,7 +11,7 @@ use function Waboot\inc\core\helpers\logException;
 
 class Alerts
 {
-    static function dispatchEmailAlert(string $title, string $message, string $recipient, \DateTimeZone $tz = null){
+    static function dispatchEmailAlert(string $title, string $message, string $recipient, ?\DateTimeZone $tz = null){
         try {
             $tzName = $tz !== null ? $tz->getName() : null;
             $ad = new AlertDispatcher('ad',AlertDispatcher::DISPATCH_METHOD_EMAIL,$recipient);
@@ -30,7 +30,7 @@ class Alerts
      * @param \DateTimeZone|null $tz
      * @return void
      */
-    static function dispatchGoogleChatAlert(string $message, string $url, \DateTimeZone $tz = null): void
+    static function dispatchGoogleChatAlert(string $message, string $url, ?\DateTimeZone $tz = null): void
     {
         try {
             $tzName = $tz !== null ? $tz->getName() : null;

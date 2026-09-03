@@ -45,7 +45,7 @@ class AlertDispatcher
      * @param string $dispatchTo
      * @param string|null $tz
      */
-    public function __construct(string $name, string $dispatchMethod, string $dispatchTo, string $tz = null)
+    public function __construct(string $name, string $dispatchMethod, string $dispatchTo, ?string $tz = null)
     {
         $this->name = $name;
         if(!\in_array($dispatchMethod,[self::DISPATCH_METHOD_FILE,self::DISPATCH_METHOD_EMAIL],true)){

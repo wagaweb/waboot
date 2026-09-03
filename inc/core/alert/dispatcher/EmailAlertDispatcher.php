@@ -24,7 +24,7 @@ class EmailAlertDispatcher extends AbstractAlertDispatcher
      * @param string $dispatchTo
      * @param string|null $tz
      */
-    public function __construct(string $name, string $dispatchTo, string $tz = null)
+    public function __construct(string $name, string $dispatchTo, ?string $tz = null)
     {
         parent::__construct($name,$tz);
         $this->name = $name;

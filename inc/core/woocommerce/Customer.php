@@ -29,7 +29,7 @@ class Customer
      * @throws CustomerException
      * @throws CustomerNotFoundException
      */
-    public function __construct(int $userId = null)
+    public function __construct(?int $userId = null)
     {
         try{
             if($userId !== null){

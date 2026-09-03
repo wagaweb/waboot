@@ -63,7 +63,7 @@ class ImportProductsCSVRow extends CSVRow
      * @param string $productIdentifierColumnName
      * @param ImportProductsManifestFile|null $manifestFile
      */
-    public function __construct(array $data, string $productIdentifierColumnName, ImportProductsManifestFile $manifestFile = null)
+    public function __construct(array $data, string $productIdentifierColumnName, ?ImportProductsManifestFile $manifestFile = null)
     {
         parent::__construct($data);
         $this->productIdentifierColumnName = $productIdentifierColumnName;

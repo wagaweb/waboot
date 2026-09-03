@@ -13,7 +13,7 @@ class AlertDispatcherFactory
      * @param string|null $tz
      * @return EmailAlertDispatcher
      */
-    public static function createEmailDispatcher(string $name, string $dispatchTo, string $tz = null): EmailAlertDispatcher
+    public static function createEmailDispatcher(string $name, string $dispatchTo, ?string $tz = null): EmailAlertDispatcher
     {
         return new EmailAlertDispatcher($name,$dispatchTo,$tz);
     }
@@ -24,7 +24,7 @@ class AlertDispatcherFactory
      * @param string|null $tz
      * @return FileAlertDispatcher
      */
-    public static function createFileDispatcher(string $name, string $destFilePath, string $tz = null): FileAlertDispatcher
+    public static function createFileDispatcher(string $name, string $destFilePath, ?string $tz = null): FileAlertDispatcher
     {
         return new FileAlertDispatcher($name,$destFilePath,$tz);
     }

@@ -10,7 +10,7 @@ use Waboot\inc\core\facades\Alerts;
  * @param string|null $url
  * @return void
  */
-function dispatchGoogleChatAlert(string|\Exception|\Throwable $e, string $source = '', string $url = null): void {
+function dispatchGoogleChatAlert(string|\Exception|\Throwable $e, string $source = '', ?string $url = null): void {
     if(!$url){
         if(defined('GOOGLE_CHAT_ALERT_WEBHOOK')){
             $url = GOOGLE_CHAT_ALERT_WEBHOOK;

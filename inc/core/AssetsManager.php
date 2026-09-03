@@ -14,7 +14,7 @@ class AssetsManager
     /**
      * @var array
      */
-    private $assets;
+    private $assets = [];
 
     /**
      * AssetsManager constructor.

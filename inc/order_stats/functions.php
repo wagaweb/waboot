@@ -240,7 +240,7 @@ function insertStatRow(array $row): bool {
  * @return array
  * @throws DBException
  */
-function getOrderIdsAlreadyIntoStatsTable(string $tableName = null): array {
+function getOrderIdsAlreadyIntoStatsTable(?string $tableName = null): array {
     if(!$tableName){
         $tableName = getOrderStatsTableName();
     }
