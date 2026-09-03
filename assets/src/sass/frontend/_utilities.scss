@@ -70,21 +70,8 @@
     color: $colorWhite;
     text-decoration: none;
     font-weight: $fontWeightBold;
-    border: 2px solid $colorFocus;
+    border: 2px solid $colorPrimary;
     border-radius: 4px;
     white-space: normal;
-  }
-}
-
-/* Reduced Motion — disattiva transizioni e animazioni aggressive (WCAG 2.3.3) */
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-delay: -1ms !important;
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
-    transition-delay: -1ms !important;
-    scroll-behavior: auto !important;
   }
 }

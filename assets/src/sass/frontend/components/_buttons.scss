@@ -1,5 +1,8 @@
 @mixin button() {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-bottom: 0; // For input.btn
   text-align: center;
   vertical-align: middle;
@@ -8,10 +11,13 @@
   background-image: none; // Reset unusual Firefox-on-Android default style; see https://github.com/necolas/normalize.css/issues/214
   border: 1px solid transparent;
   white-space: nowrap;
-  padding: 10px 15px;
+  min-height: 44px; // area di tocco minima raccomandata
+  padding: 10px 20px;
   font-family: $fontPrimary;
-  font-size: 1em;
-  line-height: 1.4em;
+  font-size: .875em;
+  font-weight: $fontWeightSemiBold;
+  line-height: 1.2;
+  letter-spacing: .06em;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -25,7 +31,11 @@
 
   &:focus,
   &:focus-visible {
-    @include focus-ring();
+    outline: 3px solid $colorPrimary;
+    outline-offset: 3px;
+    /* Doppio anello con box-shadow: sui pulsanti pieni l'outline usciva bianco e invisibile, e la
+       sovrascrittura non è rintracciabile nel CSS d'autore. Il box-shadow non entra in quella contesa. */
+    box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorPrimary;
   }
 
   &:focus:not(:focus-visible) {
