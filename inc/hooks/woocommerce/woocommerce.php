@@ -55,6 +55,20 @@ add_action( 'wp_enqueue_scripts', function() {
     //wp_dequeue_style( 'wc-bundle-style' );
 }, 101 );
 
+/*
+ * Breadcrumb sopra il titolo invece che dentro il contenuto.
+ *
+ * 'waboot/layout/title' scatta su ogni pagina del sito, quindi il callback esce subito fuori
+ * dalle pagine WooCommerce: altrove non c'era breadcrumb prima e non deve comparirne uno ora.
+ */
+remove_action('woocommerce_before_main_content', 'woocommerce_breadcrumb', 20);
+add_action('waboot/layout/title', static function(){
+    if(!\is_woocommerce()){
+        return;
+    }
+    \woocommerce_breadcrumb();
+}, 5);
+
 //Page titles altering for WooCommerce:
 add_action('waboot/layout/title', function(){
     if(is_shop()){

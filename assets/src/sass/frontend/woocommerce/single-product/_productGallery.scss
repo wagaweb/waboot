@@ -24,10 +24,30 @@
       height: 44px;
     }
 
+    background-color: $colorWhite;
+    border-color: $colorWhite;
+    color: $colorText;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      background-color: $colorText;
+      border-color: $colorText;
+      color: $colorWhite;
+    }
+
+    /* Disabilitata: non si nasconde, si spegne — sparire farebbe saltare l'altra freccia di posto */
+    &:disabled {
+      opacity: .4;
+      box-shadow: none;
+      cursor: default;
+    }
+
     svg {
       width: 12px;
       height: auto;
       flex-shrink: 0;
+      fill: currentColor;
     }
   }
 
@@ -71,6 +91,12 @@
     justify-content: center;
     background-color: $colorWhite;
 
+    > a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
     img {
       width: 100% !important;
       height: 100%;
@@ -113,7 +139,8 @@
     }
 
     &:focus-visible {
-      @include focus-ring();
+      outline: 3px solid $colorPrimary;
+      outline-offset: 3px;
       opacity: 1;
     }
 

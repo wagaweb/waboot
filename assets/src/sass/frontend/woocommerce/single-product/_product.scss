@@ -3,12 +3,10 @@
   div.product {
     position: relative;
 
-    span.onsale {
-      position: absolute;
-      left: 0;
-      top: 0;
+    /* Solo il figlio diretto: come discendente il badge colpiva anche le card dei prodotti
+       correlati, che stanno pur sempre in un div.product */
+    .product__main > span.onsale {
       z-index: 10;
-      padding: 20px;
     }
 
     .product__main {
@@ -42,27 +40,143 @@
   }
 
   .woocommerce-single-product__cat {
-    opacity: .5;
+    margin-bottom: 8px;
+    font-size: .75em;
+    font-weight: $fontWeightMedium;
+    line-height: 1.4;
+    letter-spacing: .06em;
     text-transform: uppercase;
-    font-size: 1em;
+    color: $colorText;
+
+    a {
+      color: $colorGrey;
+      text-decoration: none;
+
+      &:hover {
+        color: $colorPrimary;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  h1.product_title {
+    margin-bottom: 8px;
+  }
+
+  .woocommerce-product-rating {
+    margin-bottom: 20px;
   }
 
   p.price {
+    margin-bottom: 20px;
     font-weight: $fontWeightBold;
-    font-size: 1.2em;
+    font-size: 1.25em;
+  }
+
+  .woocommerce-product-details__short-description {
+    margin-bottom: 24px;
+  }
+
+
+  .product-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    font-size: .875em;
+    color: $colorGrey;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
+      color: $colorText;
+
+      .icon__share-svg {
+        width: 1em;
+        height: 1em;
+      }
+
+      &:hover {
+        color: $colorPrimary;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $colorPrimary;
+        outline-offset: 0;
+      }
+
+      &:focus:not(:focus-visible) {
+        outline: none;
+      }
+    }
   }
 
   form.cart {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: 12px;
+
     .quantity {
-      display: none !important;
-      label {
-        display: none;
-      }
+      display: flex;
+      align-items: stretch;
+      border: 1px solid $colorBorder;
+
       input {
-        height: 100%;
+        width: 56px;
+        min-height: 44px;
+        padding: 8px 0;
+        border: 0;
+        text-align: center;
+        appearance: textfield;
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+          appearance: none;
+          margin: 0;
+        }
+
+        &:focus-visible {
+          outline: 3px solid $colorPrimary;
+          outline-offset: -3px;
+        }
+      }
+    }
+
+    .quantity__step {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: $colorText;
+      font-size: 1.125em;
+      line-height: 1;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background-color: $colorGreyLight;
+      }
+
+      &:disabled {
+        color: $colorGrey;
+        cursor: not-allowed;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $colorPrimary;
+        outline-offset: -3px;
+      }
+
+      &:focus:not(:focus-visible) {
+        outline: none;
       }
     }
 
@@ -86,15 +200,128 @@
 
   }
 
+  .variation-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .variation-choice {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid $colorBorder;
+    background-color: $colorWhite;
+    color: $colorText;
+    font-size: 1em;
+    line-height: 1.2;
+    cursor: pointer;
+    font-weight: $fontWeightNormal;
+    margin: 0;
+
+    &:hover {
+      border-color: $colorText;
+    }
+
+    &:has(.variation-choice__input:checked) {
+      border-color: $colorText;
+      background-color: $colorText;
+      color: $colorWhite;
+    }
+
+    &:has(.variation-choice__input:focus-visible) {
+      outline: 3px solid $colorPrimary;
+      outline-offset: 3px;
+    }
+
+    &.is-unavailable {
+      border-color: $colorGreyLight;
+      color: $colorGrey;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+  }
+
+  .variation-choice__input {
+    /* Nascosto alla vista ma non alla tastiera: niente display:none */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .variation-choice__swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid $colorBorder;
+    background-color: var(--swatch-color, transparent);
+  }
+
+  /* La select resta nel DOM: è lei che WooCommerce legge e riscrive, ma i radio la rappresentano */
+  .variation-choices__source {
+    display: none;
+  }
+
+  .sizeguide__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $colorText;
+    font-family: inherit;
+    font-size: .875em;
+    text-decoration: none;
+    cursor: pointer;
+
+    .sizeguide__toggle-label {
+      text-decoration: underline;
+    }
+
+    &:hover {
+      color: $colorPrimary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $colorPrimary;
+      outline-offset: 2px;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
   .product-shipping-conditions {
-    background-color: $colorGreyLight;
+    margin: 24px 0 0;
     padding: $gridGutter;
-    margin-top: $gridGutter;
-    p{
-      margin-bottom: calc(#{$gridGutter} / 2);
-      &:last-child {
-        margin-bottom: 0;
-      }
+    list-style: none;
+    background-color: $colorGreyLight;
+    display: grid;
+    gap: 12px;
+
+    .product-shipping-conditions__item {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: baseline;
+      gap: 4px 8px;
+    }
+
+    .product-shipping-conditions__label {
+      font-weight: $fontWeightSemiBold;
+    }
+
+    .product-shipping-conditions__text {
+      color: $colorGreyDark;
     }
   }
 

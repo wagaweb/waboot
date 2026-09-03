@@ -45,6 +45,19 @@ function productCarousel(selector, args) {
         ]
     });
 
+    /*
+      Slick marca le frecce inutilizzabili con aria-disabled e una classe, ma non con l'attributo
+      disabled: restano nell'ordine di tabulazione. Qui lo stato passa sull'attributo vero.
+    */
+    const sincronizzaFrecce = () => {
+        $carousel.find('.slick-arrow').each(function () {
+            this.disabled = this.getAttribute('aria-disabled') === 'true';
+        });
+    };
+
+    $carousel.on('init reInit afterChange setPosition', sincronizzaFrecce);
+    sincronizzaFrecce();
+
     $carousel.on('afterChange', function (e, slick, currentSlide) {
         $dotItems.removeClass('active').attr('aria-current', 'false');
         $dotsContainer.find(`[data-index="${currentSlide}"]`)

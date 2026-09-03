@@ -54,28 +54,35 @@ add_action('init', function(){
     });
 }, 4);
 
+function getProductSizeGuide(int $productId): ?\WP_Post
+{
+    $terms = wp_get_post_terms($productId, 'product_cat');
+    if(!\is_array($terms) || !isset($terms[0]) || !$terms[0] instanceof \WP_Term){
+        return null;
+    }
+
+    $guides = get_posts([
+        'post_type' => 'sizeguide',
+        'numberposts' => 1,
+        'tax_query' => [
+            [
+                'taxonomy' => 'product_cat',
+                'field' => 'slug',
+                'terms' => $terms[0]->slug,
+                'operator' => 'IN',
+            ],
+        ],
+    ]);
+
+    return $guides[0] ?? null;
+}
+
 add_action('template_redirect', function () {
     if (!is_singular('product')) {
         return;
     }
     add_action('waboot/layout/page-before', function(){
-        $productTerm = wp_get_post_terms(get_the_ID(), 'product_cat')[0];
-        //var_dump($productTerm);
-        if(!$productTerm instanceof \WP_Term){
-            return;
-        }
-        $params = [
-            'post_type' => 'sizeguide',
-            'tax_query' => array(
-                array(
-                    'taxonomy' => 'product_cat',
-                    'field' => 'slug',
-                    'terms' => $productTerm->slug,
-                    'operator' => 'IN'
-                )
-            )
-        ];
-        $size = get_posts($params);
+        $size = ($guide = getProductSizeGuide(get_the_ID())) !== null ? [$guide] : [];
         if(!empty($size)){
             $v = new HTMLView(getAddonDirectory('sizeguide').'/templates/size-guide-modal.php',false);
             $v->display([
