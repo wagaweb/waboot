@@ -1,143 +1,117 @@
-let $ = jQuery;
+import $ from 'jquery';
 
-let defaults = {
-    toggler: '#slidein-toggle'
-};
+const FOCUSABLE = [
+    'a[href]',
+    'button:not([disabled])',
+    'input:not([type="hidden"]):not([disabled])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    '[tabindex]:not([tabindex="-1"])',
+].join(', ');
 
-function Slidein(element, options) {
-    this.$el          = $(element);
-    this.opt          = $.extend(true, {}, defaults, options);
-    this.$toggler     = $(this.opt.toggler);
-    this._trapHandler = null;
-    this._isOpen      = false;
+export class Slidein {
+    constructor(element, { toggler = '#slidein-toggle' } = {}) {
+        this.$el = $(element);
+        this.$toggler = $(toggler);
+        this.isOpen = false;
+        this.onKeydown = null;
 
-    this.init(this);
-}
+        this.$el.attr({ inert: '', 'aria-hidden': 'true' });
 
-Slidein.prototype = {
+        this.$toggler.on('click', () => (this.isOpen ? this.close() : this.open()));
 
-    init: function (self) {
-        self.$el.attr('inert', '').attr('aria-hidden', 'true');
-        self.bindToggle(self);
-        self.bindClose(self);
-        self.bindOutsideClick(self);
-        self.initDropdown(self);
-    },
+        this.$el.on('click', '[data-slidein-close]', () => this.close());
 
-    open: function (self) {
-        self._isOpen = true;
-        self.$el.addClass('show').removeAttr('inert').attr('aria-hidden', 'false');
+        $(document).on('click', ({ target }) => {
+            if (!this.isOpen) return;
+            if (this.$el[0].contains(target)) return;
+            if (this.$toggler[0]?.contains(target)) return;
+            this.close(false);
+        });
+    }
+
+    open() {
+        this.isOpen = true;
+        this.$el.addClass('show').removeAttr('inert').attr('aria-hidden', 'false');
         $('body').addClass('slidein-no-scroll');
-        self.toggleOverlay();
-        self.trapFocus(self);
-        self.$toggler.attr('aria-expanded', 'true');
-    },
+        this.$toggler.attr('aria-expanded', 'true');
+        Slidein.overlay().addClass('is-visible');
+        this.trapFocus();
+    }
 
-    close: function (self) {
-        self._isOpen = false;
-        self.$el.removeClass('show').attr('inert', '').attr('aria-hidden', 'true');
+    close(returnFocus = true) {
+        this.isOpen = false;
+        this.$el.removeClass('show').attr({ inert: '', 'aria-hidden': 'true' });
         $('body').removeClass('slidein-no-scroll');
-        self.hideOverlay();
-        self.releaseFocus(self);
-        self.$toggler.attr('aria-expanded', 'false');
-    },
+        this.$toggler.attr('aria-expanded', 'false');
+        Slidein.overlay().removeClass('is-visible');
+        this.releaseFocus(returnFocus);
+    }
 
-    bindToggle: function (self) {
-        self.$toggler.on('click', function () {
-            self._isOpen ? self.close(self) : self.open(self);
-        });
-    },
+    trapFocus() {
+        const $wanted = this.$el.find('[data-slidein-focus]').filter(':visible');
+        const $start = $wanted.length ? $wanted : this.$el.find(FOCUSABLE).filter(':visible');
+        $start.first().trigger('focus');
 
-    bindClose: function (self) {
-        self.$el.on('click', '[data-slidein-close]', function () {
-            self.close(self);
-        });
-    },
-
-    bindOutsideClick: function (self) {
-        $(document).on('click', function (e) {
-            if (!self._isOpen) return;
-            if (self.$el[0].contains(e.target)) return;
-            if (self.$toggler[0] && self.$toggler[0].contains(e.target)) return;
-            self.close(self);
-        });
-    },
-
-    trapFocus: function (self) {
-        var sel = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-        self.$el.find(sel).filter(':visible').first().trigger('focus');
-
-        self._trapHandler = function (e) {
-
+        this.onKeydown = (e) => {
             if (e.key === 'Escape') {
-                var $openSub = self.$el.find('.sub-menu.is-open');
-                if ($openSub.length) {
-                    var $li = $openSub.closest('.menu-item-has-children');
-                    $openSub.removeClass('is-open').find('a, button').attr('tabindex', '-1');
-                    $li.children('.sublevel__icon').attr('aria-expanded', 'false');
-                    $li.siblings('li').removeClass('is-sibling-hidden');
-                    $li.children('.sublevel__icon').trigger('focus');
-                    return;
-                }
-                self.close(self);
+                if (!this.closeOpenSubmenu()) this.close();
                 return;
             }
-
             if (e.key !== 'Tab') return;
 
-            var $openSub   = self.$el.find('.sub-menu.is-open');
-            var $context   = $openSub.length ? $openSub.last() : self.$el;
-            var $focusable = $context.find(sel).filter(':visible');
-            var $first     = $focusable.first();
-            var $last      = $focusable.last();
+            const $openSub = this.$el.find('.sub-menu.is-open');
+            const $context = $openSub.length ? $openSub.last() : this.$el;
+            const $items = $context.find(FOCUSABLE).filter(':visible');
+            if (!$items.length) return;
 
-            if (e.shiftKey) {
-                if (document.activeElement === $first[0]) {
-                    e.preventDefault();
-                    $last.trigger('focus');
-                }
-            } else {
-                if (document.activeElement === $last[0]) {
-                    e.preventDefault();
-                    $first.trigger('focus');
-                }
+            const first = $items.first()[0];
+            const last = $items.last()[0];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                $items.last().trigger('focus');
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                $items.first().trigger('focus');
             }
         };
 
-        document.addEventListener('keydown', self._trapHandler);
-    },
-
-    releaseFocus: function (self) {
-        if (self._trapHandler) {
-            document.removeEventListener('keydown', self._trapHandler);
-            self._trapHandler = null;
-        }
-        self.$toggler.trigger('focus');
-    },
-
-    initDropdown: function (self) {
-        self.$el.on('click', '[data-slidein-dropdown-toggle]', function (e) {
-            e.preventDefault();
-            var $this = $(this);
-            $this.next('[data-slidein-dropdown]').slideToggle('fast');
-            $this.find('[data-slidein-dropdown-icon]').toggleClass('show');
-        });
-    },
-
-    toggleOverlay: function () {
-        var $overlay = $('[data-slidein-overlay]');
-        if (!$overlay[0]) {
-            $overlay = $('<div data-slidein-overlay class="slidein-overlay"/>');
-            $('body').append($overlay);
-        }
-        $overlay.is(':visible') ? $overlay.fadeOut('fast') : $overlay.fadeIn('fast');
-    },
-
-    hideOverlay: function () {
-        $('[data-slidein-overlay]').fadeOut('fast');
+        document.addEventListener('keydown', this.onKeydown);
     }
 
-};
+    releaseFocus(returnFocus) {
+        if (this.onKeydown) {
+            document.removeEventListener('keydown', this.onKeydown);
+            this.onKeydown = null;
+        }
+        if (returnFocus) this.$toggler.trigger('focus');
+    }
 
-export { Slidein };
+    closeOpenSubmenu() {
+        const $sub = this.$el.find('.sub-menu.is-open').last();
+        if (!$sub.length) return false;
+
+        const $item = $sub.closest('.menu-item-has-children');
+        $sub.removeClass('is-open').find('a, button').attr('tabindex', '-1');
+        $item.children('.sublevel__icon').attr('aria-expanded', 'false');
+        $item.siblings('li').removeClass('is-sibling-hidden');
+        $item.children('.sublevel__icon').trigger('focus');
+
+        return true;
+    }
+
+    static overlay() {
+        let $overlay = $('[data-slidein-overlay]');
+        if (!$overlay.length) {
+            $overlay = $('<div data-slidein-overlay class="slidein-overlay"/>').appendTo('body');
+        }
+        return $overlay;
+    }
+}
+
+$.fn.slidein = function slidein(options) {
+    return this.each(function initOne() {
+        if (!$.data(this, 'slidein')) $.data(this, 'slidein', new Slidein(this, options));
+    });
+};

@@ -1,6 +1,6 @@
 import $ from 'jquery';
 import {initHeader} from './frontend/header';
-import { Slidein } from "./frontend/slidein.js";
+import "./frontend/slidein.js";
 import Cart from './frontend/cart.js';
 import MiniCart from './frontend/minicart.js';
 import {initCustomCheckoutActions} from './frontend/checkout.js';
@@ -15,14 +15,6 @@ import {initCatalogFiltersDrawer} from './frontend/catalogFiltersDrawer.js';
 import {initCatalogFiltersForm} from './frontend/catalogFiltersForm.js';
 import {initQuantitySteppers} from './frontend/quantity.js';
 import {isCartPage, isCheckOutPage, isSingleProductPage} from "./utils/wp";
-
-$.fn.slidein = function (options) {
-    return this.each(function () {
-        if (!$.data(this, "slidein")) {
-            $.data(this, "slidein", new Slidein(this, options));
-        }
-    });
-};
 
 $(window).on('load',function(){
     if(isSingleProductPage()) {
