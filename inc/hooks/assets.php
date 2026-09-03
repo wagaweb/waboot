@@ -85,6 +85,14 @@ function localizeAssets()
         'slideOf'       => __('Diapositiva %1$s di %2$s', LANG_TEXTDOMAIN),
         'closeCart'     => __('Chiudi carrello', LANG_TEXTDOMAIN),
         'openCart'      => __('Carrello', LANG_TEXTDOMAIN),
+        'loadMoreOne'   => __('1 prodotto aggiunto. %s prodotti mostrati.', LANG_TEXTDOMAIN),
+        'loadMoreMany'  => __('%1$s prodotti aggiunti. %2$s prodotti mostrati.', LANG_TEXTDOMAIN),
+        'loadMoreEnd'   => __('Sono tutti i prodotti disponibili.', LANG_TEXTDOMAIN),
+        'loadMoreError' => __('Caricamento non riuscito. Usa i numeri di pagina qui sotto.', LANG_TEXTDOMAIN),
+        /* translators: 1: products shown, 2: total products */
+        'resultCountRange' => __('Visualizzazione di 1-%1$s di %2$s risultati', LANG_TEXTDOMAIN),
+        /* translators: %s: total products */
+        'resultCountAll'   => __('Visualizzazione di tutti i %s risultati', LANG_TEXTDOMAIN),
     ]);
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\localizeAssets', 20);
@@ -94,3 +102,30 @@ function editorStyle()
     add_editor_style('assets/dist/css/gutenberg.min.css');
 }
 add_action('init', __NAMESPACE__ . '\\editorStyle');
+
+/**
+ * Preload dei font self-hosted.
+ *
+ * Il foglio di stile e' render-blocking: senza questo il browser scopre il @font-face solo dopo
+ * aver scaricato e interpretato main.min.css, quindi la richiesta del font parte tardi e il testo
+ * lampeggia a ogni primo caricamento.
+ *
+ * Solo il latin normale: il corsivo e i due latin-ext sono condizionati da unicode-range e sulla
+ * gran parte delle pagine non servono — precaricarli sarebbe banda buttata.
+ */
+function preloadFonts(): void
+{
+    $fonts = apply_filters('waboot/assets/fonts/preload', [
+        get_template_directory_uri() . '/assets/src/fonts/montserrat-latin.woff2',
+    ]);
+
+    foreach ($fonts as $font) {
+        //crossorigin anche se il font e' sullo stesso dominio: i font si scaricano sempre in modalita'
+        //CORS, e senza l'attributo il browser scarica due volte lo stesso file
+        printf(
+            '<link rel="preload" as="font" type="font/woff2" href="%s" crossorigin>' . "\n",
+            esc_url($font)
+        );
+    }
+}
+add_action('waboot/head/meta', __NAMESPACE__ . '\\preloadFonts');
