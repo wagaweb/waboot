@@ -25,16 +25,26 @@ function renderPostNavigation($nav_id, $show_pagination = true, $query = false, 
         }
     }
 
-    if(is_home() || is_archive() || is_search()){
+    /* Sul singolo la navigazione e' precedente/successivo, non la paginazione. Prima $show_pagination
+       veniva messo a false e la guardia qui sotto usciva subito: il ramo is_single() di
+       pagination.php non e' mai stato raggiungibile. */
+    $isSingularPost = is_singular() && !is_home() && !is_archive() && !is_search();
+
+    if($isSingularPost){
+        if(!get_previous_post() && !get_next_post()){ return; }
+        $show_pagination = false;
+        $can_display_pagination = false;
+    }elseif(is_home() || is_archive() || is_search()){
         $show_pagination = true;
         $can_display_pagination = $query->max_num_pages > 1;
     }else{
         $show_pagination = false;
         $can_display_pagination = true;
     }
+
     $show_pagination = apply_filters('waboot/layout/post_navigation/display_pagination_flag',$show_pagination,$nav_id);
 
-    if(!$show_pagination || !$can_display_pagination){ return; }
+    if(!$isSingularPost && (!$show_pagination || !$can_display_pagination)){ return; }
 
     if($can_display_pagination && $show_pagination){
         $big = 999999999; // need an unlikely integer
@@ -58,7 +68,9 @@ function renderPostNavigation($nav_id, $show_pagination = true, $query = false, 
             'base' => $base,
             'format' => '?'.$paged_var_name.'=%#%',
             'current' => $current_page,
-            'total' => $query->max_num_pages
+            'total' => $query->max_num_pages,
+            'prev_text' => '<span aria-hidden="true">&larr;</span> '.__('Precedente', LANG_TEXTDOMAIN),
+            'next_text' => __('Successivo', LANG_TEXTDOMAIN).' <span aria-hidden="true">&rarr;</span>',
         ]);
         $paginate_array = explode("\n",$paginate);
         foreach($paginate_array as $k => $link){
@@ -84,22 +96,25 @@ function renderPostNavigation($nav_id, $show_pagination = true, $query = false, 
  * @return bool|string
  */
 function displayPostGallery() {
+    $attachments_ids = [];
+    $srcs = [];
+
     if ( function_exists( 'get_post_galleries' ) ) {
         $galleries = get_post_galleries( get_the_ID(), false );
 
         if ( empty( $galleries ) ) return false;
 
-        if ( isset( $galleries[0]['ids'] ) ) {
-            $images_ids = '';
-            foreach ( $galleries as $gallery ) {
-                // Grabs all attachments ids from one or multiple galleries in the post
-                $images_ids .= ( '' !== $images_ids ? ',' : '' ) . $gallery['ids'];
+        /* Le gallerie a blocchi non espongono 'ids' ma 'src': senza questo ramo si finiva sempre
+           sul ripiego per post_parent, che e' vuoto per le immagini caricate in libreria. */
+        foreach ( $galleries as $gallery ) {
+            if ( ! empty( $gallery['ids'] ) ) {
+                $attachments_ids = array_merge( $attachments_ids, explode( ',', $gallery['ids'] ) );
+            } elseif ( ! empty( $gallery['src'] ) ) {
+                $srcs = array_merge( $srcs, (array) $gallery['src'] );
             }
+        }
 
-            $attachments_ids = explode( ',', $images_ids );
-            // Removes duplicate attachments ids
-            $attachments_ids = array_unique( $attachments_ids );
-        } else {
+        if ( empty( $attachments_ids ) && empty( $srcs ) ) {
             $attachments_ids = get_posts( array(
                 'fields'         => 'ids',
                 'numberposts'    => 999,
@@ -113,20 +128,31 @@ function displayPostGallery() {
     } else {
         $pattern = get_shortcode_regex();
         preg_match( "/$pattern/s", get_the_content(), $match );
-        $atts = shortcode_parse_atts( $match[3] );
+        $atts = shortcode_parse_atts( $match[3] ?? '' );
 
-        if ( isset( $atts['ids'] ) )
+        if ( isset( $atts['ids'] ) ) {
             $attachments_ids = explode( ',', $atts['ids'] );
-        else
+        } else {
             return false;
+        }
     }
+
+    foreach ( $srcs as $src ) {
+        $id = attachment_url_to_postid( $src );
+        if ( $id ) $attachments_ids[] = $id;
+    }
+
+    $attachments_ids = array_unique( array_filter( $attachments_ids ) );
+
+    /* Niente immagini, niente contenitore: una region ARIA vuota viene comunque annunciata */
+    if ( empty( $attachments_ids ) ) return false;
 
     echo '<div class="gallery-format-carousel" role="region" aria-label="' . esc_attr__('Galleria immagini', LANG_TEXTDOMAIN) . '">';
     foreach ( $attachments_ids as $attachment_id ) {
         $alt = trim( strip_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
         printf( '<div>%s</div>', wp_get_attachment_image( $attachment_id, 'large', false, [ 'alt' => $alt ] ) );
     }
-    echo '</div> <!-- .gallery-format-carousel -->';
+    echo '</div>';
 }
 
 /**
