@@ -13,6 +13,9 @@ function initHeaderHeight() {
     if (!header) return;
     const setHeight = () => {
         document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+        //Con l'header fisso, senza questo ogni salto ad ancora — skip link compreso — atterra
+        //coperto. L'altezza dipende dal layout (topbar, navbar, ...) quindi si misura, non si fissa.
+        document.documentElement.style.scrollPaddingTop = header.offsetHeight + 'px';
     };
     setHeight();
     new ResizeObserver(setHeight).observe(header);

@@ -14,29 +14,37 @@ npm run assets:build && npm run checkout:build:prod && npm run catalog:build:pro
 
 There are **three independent build systems** in this repo — the main theme's own assets, and two addons (`checkout`, `catalog`) that each bundle their own frontend app. They use different tools, have separate `node_modules`/lockfiles, and produce output consumed by PHP in different ways (fixed filenames vs. glob-discovered hashed filenames). See "Build systems in detail" below for each one.
 
+**Watch mode:** `npm run assets:build:watch` (= `npx gulp`) builds once and then watches. It must be started **from this theme's directory**: `gulp` resolves `gulpfile.js` from the working directory, so an instance launched in another project silently watches that project instead. If `assets/dist/` stops updating while sources change, check what the running watchers are actually pointed at before suspecting the build:
+
+```bash
+ps aux | grep "[g]ulp" | awk '{print $2}' | xargs -I{} sh -c 'echo -n "{} → "; lsof -p {} -a -d cwd | tail -1 | awk "{print \$NF}"'
+```
+
 ## Build systems in detail
 
-### 1. Main theme assets — `assets/bin/build-assets.mjs` (esbuild + sass/postcss)
+### 1. Main theme assets — `gulpfile.js` (Gulp + Browserify + dart-sass)
 
-Root `package.json` scripts: `"assets:build": "node assets/bin/build-assets.mjs"` and `"assets:build:watch": "node assets/bin/build-assets.mjs --watch"`.
+Root `package.json` scripts: `"assets:build": "npx gulp compile_js && npx gulp compile_css"` and `"assets:build:watch": "npx gulp"` (the default task builds everything once, then watches).
 
-This replaced a Gulp + Browserify + Babelify + gulp-terser pipeline (the old `gulpfile.js`, removed) with a single, hand-written Node ESM script that calls esbuild and the `sass`/`postcss` JS APIs directly — no task runner. It has no CLI flags beyond `--watch`; everything else is hardcoded in `PATHS`/`commonJsOptions` inside the script.
+Four Gulp tasks in `gulpfile.js`, no custom build script:
 
-**Why it looks the way it does — output filenames are load-bearing.** `inc/hooks/assets.php` hardcodes the exact output paths with no manifest/content-hash lookup, so the build script must keep producing these exact files:
-- `assets/dist/js/main.pkg.js` — unminified JS bundle, inline sourcemap. Enqueued only when `WP_DEBUG` is true (`assets.php:13-14`).
-- `assets/dist/js/main.min.js` (+ `main.min.js.map`) — minified JS bundle, external sourcemap. Enqueued when `WP_DEBUG` is false.
+- `compileJsBundle` — Browserify over `assets/src/js/main.js` with `babelify` (`@babel/preset-env`), `debug: true` → `assets/dist/js/main.pkg.js` (unminified, inline sourcemap).
+- `minifyJs` — takes that bundle through `gulp-terser` → `assets/dist/js/main.min.js` (+ external `.map`).
+- `compileJs` = `gulp.series(compileJsBundle, minifyJs)` — the two always run in order; `main.min.js` is built **from the bundle file on disk**, not from the source, so a failed `compileJsBundle` leaves the previous `main.min.js` in place instead of erroring out.
+- `compileCss` — two parallel streams (`merge-stream`) through `gulp-sass` (dart-sass) → `gulp-postcss` (`autoprefixer`, `cssnano({zindex: false})`): `assets/src/sass/main.scss` → `main.min.css` and `assets/src/sass/backend/gutenberg.scss` → `gutenberg.min.css`, both with external sourcemaps.
+
+**Why it looks the way it does — output filenames are load-bearing.** `inc/hooks/assets.php` hardcodes the exact output paths with no manifest/content-hash lookup, so the build must keep producing these exact files:
+
+- `assets/dist/js/main.pkg.js` — enqueued only when `WP_DEBUG` is true (`assets.php:13-14`).
+- `assets/dist/js/main.min.js` (+ `.map`) — enqueued when `WP_DEBUG` is false.
 - `assets/dist/css/main.min.css` (+ `.map`) — always enqueued as `main-style` (`assets.php:38-39`).
-- `assets/dist/css/gutenberg.min.css` — loaded into the block editor via `add_editor_style()` (`assets.php:69`). **This one file is actually committed to git** (`git ls-files assets/dist/` confirms it, unlike every other `assets/dist/*` path, which `.gitignore` excludes) — if you change `assets/src/sass/backend/gutenberg.scss`, remember to rebuild *and commit* this file, or the repo's copy silently drifts out of sync with the source (this already happened once before the esbuild migration).
+- `assets/dist/css/gutenberg.min.css` — loaded into the block editor via `add_editor_style()` (`assets.php:69`). `.gitignore` (lines 9-21) excludes **every** build output, this one included, so nothing under `assets/dist/` travels with the repo: a fresh checkout has no styles until someone runs the build.
 
-**JS pipeline** (`buildJsDev()`/`buildJsProd()` in `build-assets.mjs`): a single esbuild entry point (`assets/src/js/main.js`, `bundle: true`, `format: 'iife'`) built twice — once unminified with `sourcemap: 'inline'` → `main.pkg.js`, once minified with `sourcemap: true` → `main.min.js`. `format: 'iife'` is required because WordPress enqueues this as a classic `<script>` (no `type="module"`); an ESM bundle would silently fail to execute.
+**The jQuery shim — read this before touching JS deps.** `main.js` and 7 other files under `assets/src/js/` do `import $ from 'jquery'`; a handful of others (`cart.js`, `slidein.js`, `catalogFilters.js`) instead assume a bare global `let $ = jQuery`. **The real `jquery` npm package is not installed** and does not need to be: `package.json` carries a `browserify-shim` config (`"jquery": "global:jQuery"`, plus `backbone` and `underscore`) and registers it as a Browserify transform, so the import resolves to the global that WordPress already enqueued (`jquery` is a dependency of the `main-js` handle, `assets.php:22`). Do **not** add `jquery` as a real dependency: jQuery plugins used here (`owlCarousel`, `venobox`, `slick`) attach themselves to that global instance, and a second bundled copy would silently break them (two different `$` on the page).
 
-**The jQuery alias — read this before touching JS deps.** `main.js` and 7 other files under `assets/src/js/` do `import $ from 'jquery'`; a handful of others (`cart.js`, `slidein.js`, `catalogFilters.js`) instead assume a bare global `let $ = jQuery`. **The real `jquery` npm package is not actually installed** — it never needs to be, because `commonJsOptions.alias` (`build-assets.mjs`) maps `jquery` → `assets/bin/jquery-global-shim.js`, a one-line module that does `export default window.jQuery`. This reproduces what the old Browserify build did via a `browserify-shim` config (`"jquery": "global:jQuery"`, now removed from `package.json`). Do **not** remove the alias or add `jquery` as a real devDependency: WordPress enqueues its own `jquery` handle as a dependency of `main-js` (`assets.php:22`), and jQuery plugins used here (`owlCarousel`, `venobox`) attach themselves to that global instance — bundling a second, separate copy of jQuery would silently break them (two different `$` instances on the page).
+**Browserslist is the single source of truth for both pipelines**: `@babel/preset-env` (JS) and `autoprefixer` (CSS) both read the `browserslist` field in `package.json`.
 
-**CSS pipeline** (`compileSassEntry()`): for each of `assets/src/sass/main.scss` → `main.min.css` and `assets/src/sass/backend/gutenberg.scss` → `gutenberg.min.css`: `sass.compile()` (dart-sass, `style: 'expanded'`) → `postcss([autoprefixer(), cssnano({zindex: false})])`. Autoprefixer's targets, and esbuild's JS `target` (via the `browserslist-to-esbuild` package, replacing what `@babel/preset-env` used to do), both come from the **same** `browserslist` field in `package.json` — kept as one source of truth for both pipelines.
-
-**Watch mode gotcha.** `chokidar` (v4) **dropped glob-string support** — `chokidar.watch('assets/src/sass/**/*.scss')` silently watches nothing (no error, no files). `build-assets.mjs` watches the whole `assets/src/sass` directory instead and filters to `.scss` paths inside the event handler (`watchMode()`, see the comment above the `chokidar.watch(...)` call). If you ever touch the watch logic, don't reintroduce a glob string — test it, since the failure mode is silent (watch mode starts fine, logs "Watching...", and simply never rebuilds CSS).
-
-Dead/no-longer-needed npm scripts and config removed as part of the esbuild migration: the `"browserify"`/`"browserify-shim"` blocks in `package.json`, and all `gulp*`/`browserify*`/`babel*`/`vinyl-*`/`merge-stream` devDependencies.
+**Watch gotcha.** `watch()` uses plain `gulp.watch` on `./assets/src/js/**/*.js` and `./assets/src/sass/**/*.scss` — subdirectories included, so a change deep in `assets/src/sass/frontend/woocommerce/` does trigger a rebuild. When `dist/` appears frozen, the cause is almost always **which directory the watcher was started in** (see "Watch mode" above), not the glob.
 
 ### 2. Checkout addon — Vite + Vue 3 SPA (`addons/packages/checkout/assets/`)
 
@@ -71,11 +79,11 @@ Assets are registered through `AssetsManager`, filterable via `apply_filters('ca
 
 | | Main theme | Checkout addon | Catalog addon |
 |---|---|---|---|
-| Tool | esbuild + sass/postcss (custom script) | Vite 6 | Webpack 5 |
+| Tool | Gulp + Browserify + dart-sass | Vite 6 | Webpack 5 |
 | UI framework | none (plain JS) | Vue 3 (SPA) | Vue 3 + TypeScript |
 | Output filenames | fixed | content-hashed | fixed |
 | PHP asset discovery | hardcoded paths, `WP_DEBUG` branch | `glob()` at request time | hardcoded paths, `SCRIPT_DEBUG` branch |
-| jQuery handling | esbuild `alias` → shim module | not needed — code reads `window.jQuery` directly, never `import`s it (the commented-out `inject`/`external` config in `vite.config.ts` is unused leftover) | Webpack `externals` |
+| jQuery handling | `browserify-shim` → `global:jQuery` | not needed — code reads `window.jQuery` directly, never `import`s it (the commented-out `inject`/`external` config in `vite.config.ts` is unused leftover) | Webpack `externals` |
 | `node_modules`/lockfile | theme root | own (`addons/packages/checkout/assets/`) | own (`addons/packages/catalog/assets/`) |
 
 ## Template system — how it actually works
@@ -670,6 +678,317 @@ These were found while documenting this system and have since been fixed in `Ale
 
 Outside of the CLI infrastructure and the helper itself, nothing else in the theme currently calls into the alert system.
 
+## Frontend conventions (SCSS)
+
+`assets/src/sass/frontend/_variables.scss` holds every design token. It is imported first by
+`main.scss` (before `_reset.scss`, which needs `$colorPrimary` and `$gridGutter`), so it is
+available to every partial.
+
+**There are no spacing or type scales, and no design-system mixins.** Both existed briefly and were
+removed on purpose: spacing is expressed in `px` (or as multiples of `$gridGutter`), font sizes as
+`em` literals. Do not reintroduce `$space*`/`$fontSize*` — the deliberate choice is a short variable
+file that anyone can read at a glance.
+
+### Import order in `main.scss`
+
+Four bands, and the order inside them is load-bearing in a few places:
+
+1. **Foundation** — `variables`, `media-query`, `reset`, `fonts`, `typography`. `variables` must come
+   first: `_reset.scss` uses `$colorPrimary` and `$gridGutter`.
+2. **Components** — `slidein` … `venobox`.
+3. **Layout** — `header`, `navigation`, `aside`, `footer`, `homepage`. After components on purpose,
+   so a layout file can override a component.
+4. **WooCommerce**, then `invoicing`.
+
+Two positions are forced by dependencies, not by taste:
+
+- `components/fontawesome` sits in band 1 because it defines the `$fa-var-*` variables that
+  `woocommerce/_rating.scss` reads.
+- `woocommerce/_sale-badge.scss` must precede `woocommerce/catalog` and
+  `woocommerce/single-product/product`: it defines the `sale-badge` mixin they include.
+- `frontend/utilities` must precede `components/comments`, which `@extend`s its `%visually-hidden`
+  placeholder. Reversing them is a compile error, so this one at least fails loudly.
+
+**A missing import fails silently.** `components/comments` was absent from this file for its whole
+life: 37 lines of comment styling that never reached the browser, with no error anywhere. When a
+partial looks correct but has no effect, check that `main.scss` imports it before debugging the
+rules. Verifying:
+
+```bash
+grep -c "comments__area" assets/dist/css/main.min.css   # 0 = never imported
+```
+
+### The catalog addon consumes the theme's variables
+
+`addons/packages/catalog/assets/src/sass/main.scss` imports `_variables`, `_media-query` and
+`components/_buttons` from the theme by relative path, then its own three partials. So the addon
+inherits the theme palette — but it has a **separate Webpack build that the gulp watcher does not
+cover**.
+
+**Changing the palette therefore leaves the Vue catalog on the old colours until someone runs
+`npm run catalog:build:prod`.** Checking which palette the addon actually shipped:
+
+```bash
+grep -o -i "#085cf0" addons/packages/catalog/assets/dist/catalog.min.css | wc -l
+```
+
+The same coupling means a variable the theme deletes can break the addon build. Before removing a
+token, grep `addons/packages/*/assets/src` as well as `assets/src`.
+
+`frontend/woocommerce/vue-catalog/` used to hold theme-side copies of the addon's three partials.
+They were imported by nothing, had already drifted from the addon's own copies (235 vs 276 lines),
+and were deleted. The live files are the ones under `addons/packages/catalog/assets/src/sass/`.
+
+### Selector nesting
+
+BEM-ish class names, and the block always owns its elements through `&__`:
+
+```scss
+.header {
+  &__inner { … }
+  &__logo  { … }
+}
+```
+
+**The cost is real and you should know it before hunting:** `&__logo` means the string
+`header__logo` appears nowhere in the source. Seeing a class in the inspector and grepping for it
+finds nothing — search for the block (`\.header {`) and read down, or grep the fragment
+(`__logo`). This is the trade the theme accepts; do not "fix" it by flattening one file, because a
+codebase where half the files nest and half do not is worse than either choice.
+
+Two cases stay flat, on purpose:
+
+- **Classes WordPress or a plugin generates** — `.comment-awaiting-moderation`, `.reply`,
+  `.comment-respond`, `.page-numbers`, `.alignfull`. Their names are not ours; folding them into a
+  `&__` block would suggest we control them.
+- **Classes whose name does not match the block they belong to.** `.comment__list` and
+  `.comment__navigation` sit on the comments *container*, next to `.comments__title`, yet carry the
+  singular prefix. Writing them as `&__list` under `.comment` would claim they belong to a single
+  comment. They are written out in full inside `.comments__area` instead, with a comment saying why.
+
+**Check what a nested selector actually compiles to before trusting it.** `.comments { .comment__list {…} }`
+compiles to `.comments .comment__list` — and no element in the markup carries a bare `.comments`
+class, so the rule matches nothing and CSS reports no error. Nesting under `&__area` is what makes
+it `.comments__area .comment__list`. A grep of the built `assets/dist/css/main.min.css` for the
+compiled selector is the cheapest way to confirm.
+
+### Comment style
+
+One line, `/* … */`, always. Never `/*! … */`.
+
+| style | reaches `main.css` | reaches `main.min.css` |
+|---|---|---|
+| `// comment` | no — stripped by the SASS compiler | no |
+| `/* comment */` | yes | **no** — stripped by cssnano |
+| `/*! comment */` | yes | **yes** — never use it |
+
+Verified against the built `assets/dist/css/main.min.css`: of the 6 `/*` occurrences in 196 KB, five
+are `/*!` licence banners coming from `assets/vendor/fontawesome` and one is the `sourceMappingURL`.
+The guarantee comes from `cssnano({ zindex: false })` in `gulpfile.js` — remove that step from the
+pipeline and every `/* */` comment reappears in the output.
+
+### Breakpoints
+
+```
+$xxsmall 320px   $small  600px   $large  992px    $xxlarge 1400px
+$xsmall  480px   $medium 768px   $xlarge 1200px
+```
+
+`$small` is 600px because that is WordPress/Gutenberg's own mobile breakpoint — `_gutenberg.scss`
+had `max-width: 599px` hardcoded before the variable matched it. `$xxlarge` equals
+`$containerWidth`: above it the container stops growing.
+
+`_media-query.scss` exposes `up()`, `down()`, `between()` and `only()`. **`only()` reads
+`$breakpointScale`, a list that must stay in ascending order and must contain every breakpoint** —
+a breakpoint missing from that list makes `only()` skip to the wrong upper bound. On the last
+breakpoint `only()` degrades to `up()` instead of erroring out.
+
+`@media (min-width: 782px)` in `_gutenberg.scss` is intentionally hardcoded: it is the WordPress
+admin-bar threshold, not one of our breakpoints.
+
+### Colours — what the contrast numbers are, and why the variants exist
+
+Every value below is measured against white unless stated. AA needs 4.5:1 for normal text, 3:1 for
+large text and for non-text UI (WCAG 1.4.11); AAA needs 7:1.
+
+**Brand**
+
+| token | value | on white | notes |
+|---|---|---|---|
+| `$colorPrimary` | `#085CF0` | 5.53:1 | AA as text, and AA with white text on top |
+| `$colorPrimaryDark` | `#0A2678` | 13.45:1 | AAA |
+| `$colorPrimaryDarkest` | `#040B35` | 19.01:1 | AAA |
+| `$colorPrimaryLight` | `#B0EAFD` | 1.31:1 | **background only** — pair with `$colorPrimaryDark` (10.27:1) |
+| `$colorPrimaryLightest` | `#E9F2F4` | 1.14:1 | **background only** — pair with `$colorPrimary` (4.86:1) |
+
+`$colorSecondary` is an alias of `$colorPrimary`, not a second brand colour.
+
+**Neutrals** — tinted towards the primary's hue (218°) rather than pure grey, so they sit with the
+blue instead of fighting it.
+
+| token | value | on white | notes |
+|---|---|---|---|
+| `$colorText` | `#171D2B` | 16.84:1 | AAA. Not `#000`: pure black on white (21:1) is more contrast than text needs and reads as glare on long passages |
+| `$colorGreyDarkest` | `#2C3344` | 12.62:1 | AAA |
+| `$colorGreyDark` | `#454C5F` | 8.56:1 | AAA |
+| `$colorGrey` | `#5D6679` | 5.77:1 | AA. Also 4.84:1 on `$colorGreyLight` and 5.42:1 on `$colorGreyLightest` |
+| `$colorBorder` | `#89909F` | 3.20:1 | AA for **non-text** only. 3.01:1 on `$colorGreyLightest` |
+| `$colorGreyLight` | `#EAEBEE` | — | background only |
+| `$colorGreyLightest` | `#F7F8F9` | — | background only |
+
+**Status — this is the part that bites.** The four base colours are fills, *not* text colours:
+
+| base | on white | black on it | verdict |
+|---|---|---|---|
+| `$colorSuccess` `#6DBF73` | **2.25:1** | 9.35:1 | fails even the 3:1 non-text floor |
+| `$colorWarning` `#F8DD6C` | **1.35:1** | 15.55:1 | fails |
+| `$colorError` `#F93D5C` | **3.59:1** | 5.85:1 | large text / non-text only |
+| `$colorInfo` `#FF9551` | **2.17:1** | 9.67:1 | fails |
+
+Hence each has two derived variants, all verified:
+
+| | Dark (text, borders, solid fills with white text) | white on Dark | Light (tint background) | Dark on Light |
+|---|---|---|---|---|
+| Success | `#377E3D` | 4.98:1 | `#EDF7EE` | 4.54:1 |
+| Warning | `#8A7007` | 4.77:1 | `#FEF9E7` | 4.53:1 |
+| Error | `#D60729` | 5.35:1 | `#FEE6EA` | 4.52:1 |
+| Info | `#BD4A00` | 5.07:1 | `#FFEFE5` | 4.52:1 |
+
+**Rule of thumb:** use the base only as a fill with dark text on it; use `*Dark` for anything that is
+text, a border, or a solid background carrying white text; pair `*Light` with `*Dark`.
+
+**Historical trap — `$colorWarning` used to be the error colour.** Before the palette change it was
+`#C4002F`, a red, and all 24 of its uses were error states: form validation, `.woocommerce-error`,
+`.notice--error`, and the sale badge — each with *white text on top*. They were remapped to
+`$colorErrorDark`, and the eight `$colorSuccess` uses (same pattern) to `$colorSuccessDark`. If you
+find a rule that puts white text on a bare `$colorSuccess`/`$colorWarning`/`$colorInfo`, it is a bug.
+
+### Focus
+
+There is no `$colorFocus` and no `focus-ring()` mixin — both were removed. The focus ring is written
+out where it is needed:
+
+```scss
+outline: 3px solid $colorPrimary;
+outline-offset: 3px;
+```
+
+`_reset.scss` carries a global `:focus-visible` fallback at specificity (0,1,0) plus
+`:focus:not(:focus-visible) { outline: none }`, so a new component is never left with no focus
+indicator and any component rule still wins. On solid `$colorPrimary` buttons the outline alone
+would be invisible, which is why `_buttons.scss` draws a second ring with
+`box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorPrimary`.
+
+`--header-height` is set from `header.js` (a `ResizeObserver` on `.header`), which also sets
+`document.documentElement.style.scrollPaddingTop`. The header height is never hardcoded in SCSS:
+it depends on whether the layout has a topbar, a navbar, or both.
+
+
+### Fonts
+
+Self-hosted under `assets/src/fonts/`, four `.woff2` per family: `latin` and `latin-ext`, each in
+normal and italic. They are served straight from `src/` — no gulp task copies them into `dist/`, so
+the source folder has to be deployed. The paths in `_fonts.scss` are relative to
+`assets/dist/css/main.min.css`, which is why they read `../../src/fonts/…`.
+
+Montserrat is a **variable** font (checked: the binary carries `fvar`/`gvar`/`STAT`, axis `wght`
+100–900), so a single file covers every weight and `font-weight: 100 900` on the `@font-face` is
+correct — that declaration is what makes 500 and 600 real instances instead of synthesised ones.
+With a static font that line is a lie and the browser fakes bold.
+
+Note the italian accented vowels live in **latin**, not latin-ext (`à` is `U+00E0`, inside
+`U+0000-00FF`). `latin-ext` is Central/Eastern European and on an italian site is never downloaded.
+
+`$fontStack` in `_variables.scss` ends with `'Montserrat Fallback'`, a metric-matched fallback
+declared in `_fonts.scss`. Its `size-adjust`/`*-override` values exist to stop the page reflowing
+when the real font arrives.
+
+**Changing the font, or adding a second one:** the override values are specific to one family.
+Reusing them for another font is worse than having no fallback at all, because the provisional text
+is then deliberately mis-sized. Recompute them with:
+
+```
+python3 bin/font-metrics.py assets/src/fonts/<new-font>-latin.woff2
+```
+
+It reports whether the font is variable and its axis range, and prints the `@font-face` fallback
+block and the `$fontStack` line ready to paste. It measures the average advance of a fixed sample of
+76 glyphs on both fonts rather than reading `OS/2.xAvgCharWidth` — that field is computed
+differently across font versions and, on Montserrat vs Arial, is off by 36 percentage points
+(141% against the real 104.86%). Requires `fonttools` and `brotli`.
+
+Then also update the family names in `$fontStack` and the filename in `preloadFonts()`
+(`inc/hooks/assets.php`). A second family needs its own four `@font-face` blocks *and* its own
+fallback family with its own overrides; `$fontSecondary` is currently declared but wired to nothing,
+so it also needs a rule (typically `h1…h6`) to take effect.
+
+**Preload:** `preloadFonts()` runs on `waboot/head/meta`, i.e. inside `waboot/head/start`, before
+`wp_head()` outputs the stylesheet. Only the latin normal file is preloaded — italic and both
+latin-ext files are gated by `unicode-range` and rarely needed, so preloading them would just spend
+bandwidth. `crossorigin` is required even same-origin: fonts are always fetched in CORS mode and
+without it the browser downloads the file twice. Filterable via `waboot/assets/fonts/preload`; two
+preloads is the practical ceiling.
+
+
+### Post list layouts
+
+`templates/blog.php` and `templates/archive/archive.php` wrap the loop in a class chosen by a
+filter, so a project switches layout without touching a template:
+
+```php
+add_filter('waboot/layout/posts_wrapper/class', fn() => 'article__grid');
+```
+
+- **`article__list`** (default) — image and text side by side from `$medium`, `minmax(0,1fr)` /
+  `minmax(0,2fr)`.
+- **`article__grid`** — two columns from `$small`, image above the text.
+
+Both share the card styles in `_blog.scss`. Two things that are easy to break when editing them:
+
+**The dead-space fix works differently in each layout.** The excerpt carries `margin-bottom: auto`
+so the byline and the "read more" label sit at the bottom of the card and align across neighbours.
+For that to have any effect the text column has to fill the card: in `article__grid` it is a flex
+child (`flex: 1 1 auto`), but in `article__list` `.article__inner` is a *grid*, so the same flex
+declaration does nothing — there it needs the explicit `min-height: 100%` inside the `up($medium)`
+block. Removing that line silently brings back up to 119px of empty space per card.
+
+**The sticky post is the lead, not a decorated card.** WordPress floats sticky posts to the top only
+on page 1 of the main loop, which is why `displayStickyLabel()` bails on `is_paged()` or outside
+`is_home()`. Its rules live *after* the layout blocks on purpose: `.article__list .sticky
+.article__inner` and `.article__list .article__inner:has(.article__image)` both compute to (0,3,0) —
+`:has()` takes the specificity of its argument — so source order is what makes the lead win.
+
+**Card anatomy is not uniform across post formats.** `content-link.php` has no excerpt and no "read
+more" (its title *is* the outbound link) and `content-status.php` has no title at all. In the list
+this is invisible; side by side in the grid those cards end ~32px short of their neighbours.
+
+### Card covers
+
+`\Waboot\inc\displayArticleCover()` is the single entry point used by every `content-*.php`. It
+tries, in order: featured image → first image in the content (`parse_blocks()`, then a regex plus
+`attachment_url_to_postid()` for classic content) → a CSS-drawn placeholder. The placeholder costs
+no request and ships no asset: a gradient plus the title's initial, toned by `post ID % 5`, so a
+given post always gets the same colour. Filters: `waboot/article/cover/html` replaces the image,
+`waboot/article/cover/placeholder` turns the fallback off.
+
+Cover images carry `alt=""` on purpose. The card's accessible name comes from the title, which is
+the stretched link; a described cover would add a second, redundant announcement.
+
+### The stretched link
+
+The card's only link is the title, whose `::after` is absolutely positioned over the whole card.
+That is what turns the card into one click target while leaving a single entry in the accessibility
+tree — before it, every card carried three links to the same post (image, title, "read more").
+
+Consequences to respect when editing a card:
+
+- the `article` must stay `position: relative`;
+- "read more" is a `<span aria-hidden="true">`, not an anchor;
+- any link that must stay clickable inside the card (category, author, comment count) needs
+  `position: relative; z-index: 1` — it sits *under* the stretched pseudo-element otherwise;
+- the focus ring goes on `a:focus-visible::after`, so keyboard focus outlines the card and not a
+  line of text.
+
 ## Gotchas for future changes
 
 - Do not assume `index.php` contains conditional routing logic — it never does; the dispatch lives entirely in `addMainContent()` and the `waboot/layout/content/template` filter.
@@ -683,4 +1002,6 @@ Outside of the CLI infrastructure and the helper itself, nothing else in the the
 - The alert system has no "fan out to multiple dispatchers" helper — dispatching the same `Alert` to file + email + Google Chat means creating and driving each dispatcher manually (see Alert System §2).
 - `SESMail` is still unused in production (never instantiated anywhere in the theme) even though its known bugs are fixed — don't assume it's been exercised against a real AWS SES account.
 - When passing a `\DateTimeZone` through `Alerts::dispatchEmailAlert()`/`dispatchGoogleChatAlert()`, remember `Alert`/`AbstractAlertDispatcher` want a timezone **name string**, not the object — convert with `->getName()` (see Alert System §3-4 for why this matters).
+- **WooCommerce rewrites the result count from JS.** `refresh_sorted_by_live_region()` in `woocommerce/assets/js/frontend/woocommerce.js` forces `role="alert"` onto `.woocommerce-result-count` and, two seconds after load, restores the `innerHTML` it captured at `DOMContentLoaded` — on any URL with a query string. Anything that updates that element (the catalog "load more" does) has to defend itself; `assets/src/js/frontend/catalogLoadMore.js` uses a `MutationObserver` for exactly this reason, since the WooCommerce callback is bound to `DOMContentLoaded` and cannot be unhooked.
+- **Never add a `posts_clauses` join on `wc_product_meta_lookup` at priority 10.** `WC_Query::append_product_sorting_table_join()` decides whether to add its own join with a `strstr()` on the table *name* in the already-built JOIN clause. Any earlier join on that table convinces WooCommerce the table is already there; it then skips its `LEFT JOIN` and orders by `wc_product_meta_lookup.min_price`, an alias that does not exist — broken SQL and an empty catalog whenever sorting by price meets the filter. The "on sale"/"in stock" filters in `inc/hooks/woocommerce/woocommerce-filters.php` therefore hook `posts_clauses` at **999**.
 - `View::clean()` only resets the 4 predefined keys (`page_title`, `wrapper_class`, `wrapper_el`, `title_wrapper`); it does not clear any other custom vars already set on the view via `setVar()`.
