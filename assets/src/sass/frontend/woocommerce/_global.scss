@@ -37,10 +37,55 @@
 }
 
 .woocommerce-breadcrumb {
-  text-align: center;
-  padding: $gridGutter 0;
-  font-size: .9em;
+  padding: calc(#{$gridGutter} / 2) 0 $gridGutter;
+  font-size: .875em;
   color: $colorGreyDark;
+
+  .woocommerce-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .woocommerce-breadcrumb__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    /* Nota: '& + &' qui non funzionerebbe — dentro un blocco annidato '&' include anche l'antenato,
+       quindi genererebbe un selettore di discendenza che non combacia mai. */
+    + .woocommerce-breadcrumb__item::before {
+      content: '/';
+      color: $colorGrey;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:hover {
+      color: $colorPrimary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $colorPrimary;
+      outline-offset: 3px;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  [aria-current="page"] {
+    font-weight: $fontWeightMedium;
+    color: $colorText;
+  }
 }
 
 .shop_table {

@@ -1,0 +1,32 @@
+/*
+  Badge dello sconto. Componente e non regola del catalogo: compare sia sulle card dell'elenco
+  sia sulla scheda prodotto. Il contenitore è la card o `.product__main`, entrambi relative.
+*/
+@mixin sale-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  padding: 6px 12px;
+  background-color: $colorErrorDark;
+  color: $colorWhite;
+  font-size: .75em;
+  font-weight: $fontWeightBold;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+
+  /* Sconti più consistenti pesano di più, seguendo le soglie già usate dalla griglia a blocchi */
+  &.medium {
+    font-size: .8125em;
+  }
+
+  &.big {
+    font-size: .875em;
+    padding: 8px 14px;
+  }
+}
+
+.onsale {
+  @include sale-badge;
+}

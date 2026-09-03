@@ -23,6 +23,7 @@ try{
         'inc/hooks/woocommerce/addresses.php',
         'inc/hooks/woocommerce/woocommerce-endpoints.php',
         'inc/hooks/woocommerce/woocommerce-listing.php',
+        'inc/hooks/woocommerce/woocommerce-filters.php',
         'inc/hooks/woocommerce/woocommerce-product.php',
         'inc/hooks/woocommerce/woocommerce-cart.php',
         'inc/hooks/woocommerce/woocommerce-checkout.php',

@@ -3,13 +3,50 @@
   margin-bottom: 0;
 }
 
+.woocommerce-products-header:empty {
+  display: none;
+}
+
 .woocommerce-results {
   display: flex;
+  flex-wrap: wrap;
+  gap: calc(#{$gridGutter} / 2);
   justify-content: space-between;
   align-items: center;
   margin-bottom: calc(#{$gridGutter} / 2);
   .woocommerce-result-count {
     margin: 0;
+  }
+  .woocommerce-ordering {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    label {
+      flex: 0 0 auto;
+      margin: 0;
+      white-space: nowrap;
+      font-size: .875em;
+      color: $colorGreyDark;
+      cursor: pointer;
+    }
+
+    select {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .woocommerce-ordering__submit {
+      flex: 0 0 auto;
+    }
+
+    @include down($medium) {
+      width: 100%;
+      select {
+        flex: 1 1 auto;
+      }
+    }
   }
 }
 
@@ -21,6 +58,12 @@ ul.products {
   margin: 0;
   padding: 0;
   list-style-type: none;
+  @include up($medium){
+    &.columns-3,
+    &.columns-4 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
   @include up($large){
     &.columns-3 {
       grid-template-columns: repeat(3, 1fr);
@@ -35,41 +78,177 @@ ul.products {
     position: relative;
     overflow: hidden;
 
-    .onsale {
-      position: absolute;
-      left: 0;
-      top: 0;
-      padding: 10px;
+    .woocommerce-loop-product__link {
+      flex-direction: column;
+      height: 100%;
+      color: $colorText;
+
+      &:hover,
+      &:focus-visible {
+        color: $colorPrimary;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $colorPrimary;
+        outline-offset: -3px;
+      }
+
+      &:focus:not(:focus-visible) {
+        outline: none;
+      }
     }
 
+
     img {
+      display: block;
       margin: 0 0 20px;
       max-width: 100%;
       width: 100%;
       height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
     }
 
-    .woocommerce-loop-product__cat {
-      font-size: .9em;
-      margin-bottom: 10px;
+    .woocommerce-loop-product__category {
+      display: block;
+      margin-top: 0;
+      font-size: .75em;
+      font-weight: $fontWeightMedium;
+      line-height: 1.4;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: $colorGrey;
+      margin-bottom: 4px;
     }
 
     h2 {
-      font-size: 1em;
-      margin-bottom: 10px;
+      font-size: 1.125em;
+      @include down($medium) {
+        font-size: 1em;
+      }
+      font-weight: $fontWeightNormal;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .price {
-      display: inline-flex;
-      flex-direction: row-reverse;
-      del {
-        display: inline-block;
-        opacity: .5;
-        margin-left: calc(#{$gridGutter} / 2);
+    .woocommerce-loop-product__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 6px;
+    }
+
+    .woocommerce-loop-product__rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      font-size: .875em;
+      line-height: 1.2;
+      color: $colorText;
+
+      /* Stella e cifra allo stesso corpo: un .875em qui dentro varrebbe .875 di 14px */
+      .fa-star {
+        font-size: 1em;
       }
-      ins {
+
+      .woocommerce-loop-product__rating-count {
+        color: $colorGrey;
+      }
+    }
+
+    .woocommerce-loop-product__colors {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .woocommerce-loop-product__swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid $colorBorder;
+      background-color: var(--swatch-color, transparent);
+      &.is-unknown {
         background-color: transparent;
       }
     }
+
+    .woocommerce-loop-product__swatch-more,
+    .woocommerce-loop-product__size-more,
+    .woocommerce-loop-product__size {
+      font-size: .75em;
+      font-weight: $fontWeightMedium;
+      line-height: 1.4;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: $colorGrey;
+    }
+
+    .woocommerce-loop-product__sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      margin: 0 0 8px;
+    }
+
+    .price {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 1em;
+      line-height: 1.4;
+      /* Il peso sta qui e non su <ins>: i prodotti senza sconto non hanno <ins>, solo .amount,
+         e resterebbero in regular mentre gli scontati vanno in bold */
+      font-weight: $fontWeightBold;
+      /* Niente row-reverse: il testo "da" dei prodotti variabili verrebbe ribaltato dopo la
+         cifra. L'ordine prezzo-scontato/prezzo-pieno lo fa 'order' su del/ins. */
+      .price__from {
+        font-weight: $fontWeightNormal;
+      }
+      del {
+        display: inline-block;
+        order: 2;
+        /* Grigio, non opacity:.5 come in origine: quella dava 3.9:1, sotto il minimo AA */
+        color: $colorGrey;
+        font-size: .875em;
+        font-weight: $fontWeightNormal;
+        margin-left: calc(#{$gridGutter} / 2);
+      }
+      ins {
+        order: 1;
+        background-color: transparent;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.catalog-loadmore {
+  display: flex;
+  margin: $gridGutter 0;
+
+  &[hidden] {
+    display: none; //senza questo il display:flex vincerebbe sull'attributo hidden
+  }
+
+  .catalog-loadmore__button {
+    &.is-loading {
+      cursor: progress;
+      opacity: .7;
+    }
+  }
+}
+
+.woocommerce-no-products-found {
+  .woocommerce-info {
   }
 }

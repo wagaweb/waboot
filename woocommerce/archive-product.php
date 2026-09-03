@@ -17,24 +17,28 @@ do_action('woocommerce_before_main_content');
 
 ?>
 
-    <header class="woocommerce-products-header">
-        <?php
-        if (apply_filters('woocommerce_show_page_title', true)) : ?>
-            <h1 class="woocommerce-products-header__title page-title"><?php
-                woocommerce_page_title(); ?></h1>
-        <?php
-        endif; ?>
+    <?php
+    //L'header vuoto non è "vuoto" per il CSS (contiene spazi, :empty non lo intercetta) e nel
+    //layout a colonne occuperebbe una riga della griglia, spingendo i prodotti sotto ai filtri
+    ob_start();
+    if (apply_filters('woocommerce_show_page_title', true)) : ?>
+        <h1 class="woocommerce-products-header__title page-title"><?php
+            woocommerce_page_title(); ?></h1>
+    <?php
+    endif;
 
-        <?php
-        /**
-         * Hook: woocommerce_archive_description.
-         *
-         * @hooked woocommerce_taxonomy_archive_description - 10
-         * @hooked woocommerce_product_archive_description - 10
-         */
-        do_action('woocommerce_archive_description');
-        ?>
-    </header>
+    /**
+     * Hook: woocommerce_archive_description.
+     *
+     * @hooked woocommerce_taxonomy_archive_description - 10
+     * @hooked woocommerce_product_archive_description - 10
+     */
+    do_action('woocommerce_archive_description');
+    $archiveHeader = trim((string) ob_get_clean());
+
+    if ($archiveHeader !== '') : ?>
+        <header class="woocommerce-products-header"><?php echo $archiveHeader; //phpcs:ignore WordPress.Security.EscapeOutput ?></header>
+    <?php endif; ?>
 
 <?php
 
