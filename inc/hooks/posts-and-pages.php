@@ -11,14 +11,95 @@ use function Waboot\inc\core\Waboot;
 add_action('waboot/layout/title',__NAMESPACE__."\\displayTitle");
 add_action('waboot/layout/title/after',__NAMESPACE__."\\displayTaxonomyDescription",20);
 
+/* Intestazione dell'articolo: contesto sopra la lettura. Prima data, autore e categorie stavano
+   solo in fondo, dopo il contenuto, dove nessuno li cerca. */
+add_action('waboot/article/header',__NAMESPACE__."\\articleListMetaStart",5);
+add_action('waboot/article/header',__NAMESPACE__."\\displayPostCategories",10);
+add_action('waboot/article/header',__NAMESPACE__."\\displayPostDate",20);
+add_action('waboot/article/header',__NAMESPACE__."\\displayReadingTime",30);
+add_action('waboot/article/header',__NAMESPACE__."\\displayPostAuthor",40);
+add_action('waboot/article/header',__NAMESPACE__."\\articleListMetaEnd",9999);
+
 //Article Footer:
 add_action('waboot/article/footer',__NAMESPACE__."\\articleFooterWrapperStart",10);
-add_action('waboot/article/footer',__NAMESPACE__."\\displayPostDate",20);
-add_action('waboot/article/footer',__NAMESPACE__."\\displayPostAuthor",30);
-add_action('waboot/article/footer',__NAMESPACE__."\\displayPostCategories",40);
 add_action('waboot/article/footer',__NAMESPACE__."\\displayPostTags",50);
 add_action('waboot/article/footer',__NAMESPACE__."\\displayPostCommentLink",60);
 add_action('waboot/article/footer',__NAMESPACE__."\\articleFooterWrapperEnd",9999);
+
+/* Elenco: prima queste due azioni non avevano alcun callback, quindi nelle card non compariva
+   nessun metadato. Sopra il titolo la riga di contesto, sotto la firma. */
+add_action('waboot/article/list/header',__NAMESPACE__."\\articleListMetaStart",5);
+add_action('waboot/article/list/header',__NAMESPACE__."\\displayStickyLabel",8);
+add_action('waboot/article/list/header',__NAMESPACE__."\\displayPostCategories",10);
+add_action('waboot/article/list/header',__NAMESPACE__."\\displayPostDate",20);
+add_action('waboot/article/list/header',__NAMESPACE__."\\displayReadingTime",30);
+add_action('waboot/article/list/header',__NAMESPACE__."\\articleListMetaEnd",9999);
+
+add_action('waboot/article/list/footer',__NAMESPACE__."\\articleListBylineStart",5);
+add_action('waboot/article/list/footer',__NAMESPACE__."\\displayPostAuthor",10);
+add_action('waboot/article/list/footer',__NAMESPACE__."\\displayCommentCount",20);
+add_action('waboot/article/list/footer',__NAMESPACE__."\\articleListBylineEnd",9999);
+
+function articleListMetaStart(){ echo '<div class="article__meta">'; }
+
+/* WordPress porta in cima i post in evidenza solo nella prima pagina dell'elenco principale:
+   altrove is_sticky() e' vera ma il post non e' in apertura, e l'etichetta mentirebbe. */
+function displayStickyLabel(): void
+{
+    if (!is_sticky() || !is_home() || is_paged()) {
+        return;
+    }
+    printf('<span class="sticky-label">%s</span>', esc_html__('In evidenza', LANG_TEXTDOMAIN));
+}
+function articleListMetaEnd(){ echo '</div>'; }
+function articleListBylineStart(){ echo '<div class="article__byline">'; }
+function articleListBylineEnd(){ echo '</div>'; }
+
+/**
+ * Minuti di lettura stimati.
+ *
+ * str_word_count() non e' affidabile sul testo accentato: conta "perche'" come due parole. Si divide
+ * sugli spazi con il modificatore unicode.
+ */
+function getReadingTime($postId = null): int
+{
+    $postId = $postId ?? get_the_ID();
+    $text = strip_tags(strip_shortcodes(get_post_field('post_content', $postId)));
+    $words = \count(array_filter(preg_split('/\s+/u', trim($text)) ?: []));
+    $wpm = (int) apply_filters('waboot/reading_time/words_per_minute', 200);
+
+    return max(1, (int) ceil($words / max(1, $wpm)));
+}
+
+function displayReadingTime(): void
+{
+    $minutes = getReadingTime();
+    printf(
+        '<span class="reading-time">%s</span>',
+        esc_html(sprintf(
+            /* translators: %d: minuti di lettura stimati */
+            _n('%d minuto di lettura', '%d minuti di lettura', $minutes, LANG_TEXTDOMAIN),
+            $minutes
+        ))
+    );
+}
+
+function displayCommentCount(): void
+{
+    $count = (int) get_comments_number();
+    if ($count === 0) {
+        return;
+    }
+    printf(
+        '<span class="comment-count"><a href="%s">%s</a></span>',
+        esc_url(get_comments_link()),
+        esc_html(sprintf(
+            /* translators: %d: numero di commenti */
+            _n('%d commento', '%d commenti', $count, LANG_TEXTDOMAIN),
+            $count
+        ))
+    );
+}
 
 /**
  * Display the main title of page
@@ -73,6 +154,20 @@ function displayTitle(){
 
 
 /**
+ * Nasconde il titolo del tema quando il contenuto si apre già con un H1 suo (due H1 = due inizi).
+ *
+ * Guarda il contenuto grezzo e non quello renderizzato: il filtro scatta prima della stampa,
+ * quindi un H1 che arrivasse da un blocco dinamico non verrebbe visto.
+ */
+add_filter('waboot/main/title/display_flag', function($canDisplay, $post, $pageType){
+    if(!$canDisplay || !$post instanceof \WP_Post || !is_singular()){
+        return $canDisplay;
+    }
+
+    return preg_match('/<h1[\s>]/i', $post->post_content) !== 1;
+}, 10, 3);
+
+/**
  * Prints HTML with date posted information for the current post.
  *
  * @param null $print_relative
@@ -99,7 +194,6 @@ function displayPostAuthor(){
 	$tpl = 'templates/view-parts/entry-author.php';
 	Waboot()->renderView($tpl,[
         'author_url' =>  esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
-        'author_title' => esc_attr(sprintf(__( 'View all posts by %s', LANG_TEXTDOMAIN ), get_the_author())),
         'author_name' => esc_html(get_the_author())
     ]);
 }

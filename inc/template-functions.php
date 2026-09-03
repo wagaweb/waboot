@@ -466,3 +466,70 @@ function getLogo($size = 'full'){
     }
     return (string) apply_filters('waboot/logo', $image);
 }
+
+/**
+ * Id della prima immagine presente nel contenuto, quando non c'e' un'immagine in evidenza.
+ */
+function getFirstContentImageId($postId = null)
+{
+    $postId = $postId ?? get_the_ID();
+    $blocks = parse_blocks(get_post_field('post_content', $postId));
+
+    $walk = static function (array $blocks) use (&$walk) {
+        foreach ($blocks as $block) {
+            if (!empty($block['attrs']['id']) && \in_array($block['blockName'], ['core/image','core/cover','core/media-text'], true)) {
+                return (int) $block['attrs']['id'];
+            }
+            if (!empty($block['innerBlocks'])) {
+                $found = $walk($block['innerBlocks']);
+                if ($found) return $found;
+            }
+        }
+        return 0;
+    };
+
+    $id = $walk($blocks);
+
+    if (!$id) {
+        //Contenuto classico o immagini incollate: si risale dall'URL del primo <img>
+        if (preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', get_post_field('post_content', $postId), $m)) {
+            $id = attachment_url_to_postid($m[1]);
+        }
+    }
+
+    return (int) apply_filters('waboot/article/first_content_image', $id, $postId);
+}
+
+/**
+ * La copertina di una card: immagine in evidenza, altrimenti la prima immagine del contenuto,
+ * altrimenti un ripiego disegnato dal CSS (nessuna richiesta HTTP, nessun file da mantenere).
+ */
+function displayArticleCover(): void
+{
+    $postId = get_the_ID();
+    $html = '';
+
+    if (has_post_thumbnail($postId)) {
+        $html = get_the_post_thumbnail($postId, 'large', ['alt' => '']);
+    } elseif ($imageId = getFirstContentImageId($postId)) {
+        $html = wp_get_attachment_image($imageId, 'large', false, ['alt' => '']);
+    }
+
+    $html = apply_filters('waboot/article/cover/html', $html, $postId);
+
+    if ($html !== '') {
+        printf('<figure class="article__image">%s</figure>', $html);
+        return;
+    }
+
+    if (!apply_filters('waboot/article/cover/placeholder', true, $postId)) {
+        return;
+    }
+
+    $title = get_the_title($postId);
+    printf(
+        '<figure class="article__image article__image--placeholder article__image--tone-%d" aria-hidden="true"><span>%s</span></figure>',
+        $postId % 5,
+        esc_html(function_exists('mb_substr') ? mb_strtoupper(mb_substr($title, 0, 1)) : strtoupper(substr($title, 0, 1)))
+    );
+}
