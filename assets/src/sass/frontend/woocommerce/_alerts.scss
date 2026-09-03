@@ -28,7 +28,7 @@
 }
 
 .woocommerce-message {
-  background-color : $colorSuccess;
+  background-color : $colorSuccessDark;
   color            : #FFF;
 
   .button {
@@ -43,7 +43,7 @@
 }
 
 .woocommerce-error {
-  background-color : $colorWarning;
+  background-color : $colorErrorDark;
   color            : #FFF;
 
   .button {
@@ -74,11 +74,11 @@
   border : none !important;
 
   &--success {
-    background-color : $colorSuccess;
+    background-color : $colorSuccessDark;
   }
 
   &--error {
-    background-color : $colorWarning;
+    background-color : $colorErrorDark;
   }
 
   p {

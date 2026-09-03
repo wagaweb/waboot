@@ -36,11 +36,11 @@
   .woocommerce-form-login {
     &__rememberme {
       width: 100%;
-      font-size: .9em;
+      font-size: .875em;
     }
     .lost_password {
       opacity: .5;
-      font-size: .9em;
+      font-size: .875em;
     }
   }
 
@@ -150,7 +150,7 @@
   }
 
   .woocommerce-privacy-policy-text {
-    font-size: .9em;
+    font-size: .875em;
   }
 
   button[name='woocommerce_checkout_place_order'] {
@@ -196,7 +196,7 @@
     }
     h3 {
       margin: 0 0 5px;
-      font-size: 1.2em;
+      font-size: 1.25em;
       font-family: $fontPrimary;
       font-weight: $fontWeightBold;
     }
@@ -241,7 +241,7 @@ ul.payment_methods {
       margin-top: 10px;
       p {
         line-height: 1.4em;
-        font-size: .9em;
+        font-size: .875em;
         margin: 0;
       }
     }

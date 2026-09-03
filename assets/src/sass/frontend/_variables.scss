@@ -1,35 +1,64 @@
-/* BreakPoints */
-$xlarge: 1200px;
-$large: 992px;
-$medium: 768px;
-$small: 480px;
-$xsmall: 320px;
+/* Breakpoints */
+$xxsmall: 320px;
+$xsmall:  480px;
+$small:   600px;
+$medium:  768px;
+$large:   992px;
+$xlarge:  1200px;
+$xxlarge: 1400px;
+
 
 /* Grid */
 $containerWidth: 1400px;
-$gridGutter: 20px;
+$gridGutter:     16px;
 
-/* Colors */
-$colorWhite: #FFF;
-$colorSuccess: #00784F;
-$colorWarning: #C4002F;
-$colorGrey: #595959;
-$colorGreyLight: #f4f4f4;
-$colorGreyDark: #555555;
-$colorBorder: #767676;
-$colorPrimary: #4F2E80;
-$colorSecondary: #4F2E80;
-$colorText: #000;
 
-$colorFocus: #005FCC;
+/* Colors — brand */
+$colorPrimary:         #085CF0;
+$colorPrimaryDark:     #0A2678;
+$colorPrimaryDarkest:  #040B35;
+$colorPrimaryLight:    #B0EAFD;
+$colorPrimaryLightest: #E9F2F4;
 
-@mixin focus-ring($color: $colorFocus, $offset: 3px) {
-  outline: 3px solid $color;
-  outline-offset: $offset;
-}
+$colorSecondary:       $colorPrimary;
+
+
+/* Colors — neutrals */
+$colorWhite:           #FFFFFF;
+$colorText:            #171D2B;
+$colorGreyDarkest:     #2C3344;
+$colorGreyDark:        #454C5F;
+$colorGrey:            #5D6679;
+$colorBorder:          #89909F;
+$colorGreyLight:       #EAEBEE;
+$colorGreyLightest:    #F7F8F9;
+
+
+/* Colors — status */
+$colorSuccess:         #6DBF73;
+$colorSuccessDark:     #377E3D;
+$colorSuccessLight:    #EDF7EE;
+
+$colorWarning:         #F8DD6C;
+$colorWarningDark:     #8A7007;
+$colorWarningLight:    #FEF9E7;
+
+$colorError:           #F93D5C;
+$colorErrorDark:       #D60729;
+$colorErrorLight:      #FEE6EA;
+
+$colorInfo:            #FF9551;
+$colorInfoDark:        #BD4A00;
+$colorInfoLight:       #FFEFE5;
+
 
 /* Fonts */
-$fontPrimary : 'Montserrat', sans-serif;
-$fontSecondary : 'Montserrat', sans-serif;
-$fontWeightNormal : 400;
-$fontWeightBold : 700;
+/* 'Montserrat Fallback' e' definita in _fonts.scss: stesse metriche, evita il salto durante lo swap */
+$fontStack:            'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$fontPrimary:          $fontStack;
+$fontSecondary:        $fontStack;
+
+$fontWeightNormal:     400;
+$fontWeightMedium:     500;
+$fontWeightSemiBold:   600;
+$fontWeightBold:       700;

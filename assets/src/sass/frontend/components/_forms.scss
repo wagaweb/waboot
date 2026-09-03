@@ -9,7 +9,7 @@ form {
 
   .required,
   abbr[title] {
-    color: $colorWarning;
+    color: $colorErrorDark;
     text-decoration: none;
     margin-left: 2px;
   }
@@ -40,24 +40,26 @@ input[type="password"] {
   border-radius: 0;
 
   &:focus {
-    @include focus-ring($colorFocus, 0);
-    border-color: $colorFocus;
+    outline: 3px solid $colorPrimary;
+    outline-offset: 0;
+    border-color: $colorPrimary;
     outline-offset: 0;
   }
 
   &[aria-invalid="true"],
   &.woocommerce-invalid-required-field,
   &.error {
-    border-color: $colorWarning;
+    border-color: $colorErrorDark;
     &:focus {
-      @include focus-ring($colorWarning, 0);
-      border-color: $colorWarning;
+      outline: 3px solid $colorErrorDark;
+      outline-offset: 0;
+      border-color: $colorErrorDark;
     }
   }
 
   &[aria-invalid="false"],
   &.woocommerce-validated {
-    border-color: $colorSuccess;
+    border-color: $colorSuccessDark;
   }
 }
 
@@ -85,15 +87,17 @@ input[type="radio"] {
   flex-shrink: 0;
 
   &:focus-visible {
-    @include focus-ring();
+    outline: 3px solid $colorPrimary;
+    outline-offset: 3px;
   }
 }
 
 input[type="submit"] {
   box-shadow: none;
   appearance: none;
+  /* Niente font-weight qui: sovrascriveva il 600 del mixin button() e lasciava i submit
+     in regular mentre i <button> con la stessa etichetta erano in semibold */
   font-family: $fontPrimary;
-  font-weight: $fontWeightNormal;
   min-height: 44px;
 }
 
@@ -102,27 +106,27 @@ input[type="submit"] {
 .woocommerce-info,
 .woocommerce-form-login__rememberme ~ .error,
 .validation-message {
-  font-size: .9em;
+  font-size: .875em;
 }
 
 .field-error,
 .woocommerce-invalid-required-field ~ .form-field__error {
-  color: $colorWarning;
-  font-size: .85em;
+  color: $colorErrorDark;
+  font-size: .875em;
   margin-top: 4px;
   display: block;
 }
 
 .woocommerce-invalid {
-  label { color: $colorWarning; }
+  label { color: $colorErrorDark; }
   input, select, textarea {
-    border-color: $colorWarning;
+    border-color: $colorErrorDark;
   }
 }
 .woocommerce-validated {
-  label { color: $colorSuccess; }
+  label { color: $colorSuccessDark; }
   input, select, textarea {
-    border-color: $colorSuccess;
+    border-color: $colorSuccessDark;
   }
 }
 
@@ -156,8 +160,9 @@ input[type="submit"] {
 
   &.select2-container--focus .select2-selection,
   &.select2-container--open .select2-selection {
-    @include focus-ring($colorFocus, 0);
-    border-color: $colorFocus;
+    outline: 3px solid $colorPrimary;
+    outline-offset: 0;
+    border-color: $colorPrimary;
     outline-offset: 0;
   }
 
@@ -181,7 +186,8 @@ input[type="submit"] {
         padding: 6px 12px;
         min-height: 44px;
         &:focus {
-          @include focus-ring($colorFocus, 0);
+          outline: 3px solid $colorPrimary;
+          outline-offset: 0;
           outline-offset: 0;
         }
       }
@@ -202,10 +208,10 @@ input[type="submit"] {
   align-items: flex-start;
   margin-bottom: 20px;
   font-weight: $fontWeightNormal;
-  font-size: .9em;
+  font-size: .875em;
   label {
     margin: 0;
     font-weight: $fontWeightNormal;
-    font-size: .9em;
+    font-size: .875em;
   }
 }

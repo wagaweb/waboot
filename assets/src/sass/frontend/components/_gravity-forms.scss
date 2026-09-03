@@ -9,7 +9,7 @@
     }
 
     .gform_description {
-      font-size: .9em;
+      font-size: .875em;
       color: $colorGreyDark;
     }
   }
@@ -24,7 +24,7 @@
   }
 
   .gfield_description {
-    font-size: .85em;
+    font-size: .875em;
     margin-top: 4px;
     color: $colorGreyDark;
     font-weight: $fontWeightNormal;
@@ -71,7 +71,7 @@
     }
 
     label {
-      font-size: .8em;
+      font-size: .8125em;
       font-weight: $fontWeightNormal;
       margin-top: 4px;
       color: $colorGreyDark;
@@ -150,7 +150,7 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: .9em;
+    font-size: .875em;
 
     .gfield-choice-input {
       margin-top: 3px;
@@ -163,7 +163,7 @@
   }
 
   .charleft_counter {
-    font-size: .8em;
+    font-size: .8125em;
     color: $colorGreyDark;
     text-align: right;
     display: block;
@@ -176,20 +176,20 @@
     margin-bottom: calc(#{$gridGutter} / 2);
 
     .gsection_title {
-      font-size: 1.1em;
+      font-size: 1.125em;
       font-weight: $fontWeightBold;
       margin: 0;
     }
 
     .gsection_description {
-      font-size: .9em;
+      font-size: .875em;
       color: $colorGreyDark;
       margin-top: 4px;
     }
   }
 
   .gfield--type-html {
-    font-size: .9em;
+    font-size: .875em;
     color: $colorGreyDark;
   }
 
@@ -197,23 +197,24 @@
 
     .gfield_label,
     legend {
-      color: $colorWarning;
+      color: $colorErrorDark;
     }
 
     input,
     select,
     textarea {
-      border-color: $colorWarning;
+      border-color: $colorErrorDark;
 
       &:focus {
-        @include focus-ring($colorWarning, 0);
+        outline: 3px solid $colorErrorDark;
+        outline-offset: 0;
         outline-offset: 0;
       }
     }
 
     .validation_message {
-      color: $colorWarning;
-      font-size: .85em;
+      color: $colorErrorDark;
+      font-size: .875em;
       margin-top: 4px;
       display: flex;
       align-items: center;
@@ -221,25 +222,25 @@
 
       &::before {
         content: '⚠';
-        font-size: .9em;
+        font-size: .875em;
       }
     }
   }
 
   .gfield_required {
-    color: $colorWarning;
+    color: $colorErrorDark;
     margin-left: 2px;
   }
 
   .gform_validation_errors {
-    border: 2px solid $colorWarning;
-    background-color: lighten($colorWarning, 52%);
+    border: 2px solid $colorErrorDark;
+    background-color: $colorErrorLight;
     padding: $gridGutter;
     margin-bottom: $gridGutter;
     border-radius: 2px;
 
     h2 {
-      color: $colorWarning;
+      color: $colorErrorDark;
       font-size: 1em;
       margin: 0 0 8px;
       display: flex;
@@ -258,8 +259,8 @@
       padding-left: 1.25em;
 
       li {
-        font-size: .9em;
-        color: darken($colorWarning, 5%);
+        font-size: .875em;
+        color: $colorErrorDark;
         margin-bottom: 4px;
 
         &:last-child {
@@ -275,13 +276,13 @@
   }
 
   .gform_submission_error {
-    border: 2px solid $colorWarning;
-    background-color: lighten($colorWarning, 52%);
+    border: 2px solid $colorErrorDark;
+    background-color: $colorErrorLight;
     padding: $gridGutter;
     margin-bottom: $gridGutter;
     border-radius: 2px;
-    font-size: .9em;
-    color: darken($colorWarning, 5%);
+    font-size: .875em;
+    color: $colorErrorDark;
     display: flex;
     align-items: flex-start;
     gap: 6px;
@@ -299,7 +300,7 @@
     background-color: $colorGreyLight;
     padding: $gridGutter;
     border-radius: 2px;
-    font-size: .9em;
+    font-size: .875em;
     color: $colorGreyDark;
   }
 
@@ -307,7 +308,7 @@
     margin-bottom: $gridGutter;
 
     .gf_step {
-      font-size: .85em;
+      font-size: .875em;
       color: $colorGreyDark;
       margin-bottom: 6px;
     }
@@ -354,9 +355,9 @@
 
   .gform_confirmation_message {
     padding: $gridGutter;
-    border: 2px solid $colorSuccess;
-    color: darken($colorSuccess, 10%);
-    background-color: lighten($colorSuccess, 55%);
+    border: 2px solid $colorSuccessDark;
+    color: $colorSuccessDark;
+    background-color: $colorSuccessLight;
     border-radius: 2px;
     display: flex;
     align-items: flex-start;

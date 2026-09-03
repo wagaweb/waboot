@@ -53,7 +53,7 @@ button.slick-prev:hover {
     content: none;
   }
   i {
-    font-size: 16px;
+    font-size: 1em;
     color: $colorWhite;
   }
 }
@@ -73,7 +73,7 @@ button.slick-next {
 }
 
 ul.slick-dots li button:before {
-  font-size: 16px;
+  font-size: 1em;
   transition: color .3s;
 }
 
@@ -84,7 +84,8 @@ ul.slick-dots li.slick-active button:before {
 button.slick-prev,
 button.slick-next {
   &:focus {
-    @include focus-ring($colorWhite, 3px);
+    outline: 3px solid $colorWhite;
+    outline-offset: 3px;
   }
 }
 

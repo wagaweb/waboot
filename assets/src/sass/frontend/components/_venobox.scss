@@ -18,7 +18,8 @@
 .vbox-next,
 .vbox-prev {
   &:focus-visible {
-    @include focus-ring($colorWhite, 3px);
+    outline: 3px solid $colorWhite;
+    outline-offset: 3px;
     outline-offset: 4px;
   }
 }

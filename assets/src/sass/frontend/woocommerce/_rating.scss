@@ -40,10 +40,14 @@ p.stars {
 /* Rating Average in Single Product */
 .woocommerce-product-rating {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
   margin-bottom: 20px;
-  i.fas {
-    color: $colorSecondary;
+
+  i.fas,
+  i.fal {
+    color: $colorText;
   }
 }
 
@@ -68,8 +72,9 @@ p.stars {
     display: block;
   }
   .star-rating {
-    i.fas {
-      color: $colorSecondary;
+    i.fas,
+    i.fal {
+      color: $colorText;
     }
   }
 }
