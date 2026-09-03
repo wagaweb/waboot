@@ -401,8 +401,6 @@ msgstr "Pingback:"
 
 #: templates/view-parts/single-comment.php:13
 #, php-format
-msgid "%s <span class=\"says\">says:</span>"
-msgstr "%s <span class=“says”>dice:</span>"
 
 #: templates/view-parts/single-comment.php:19
 #, php-format
@@ -433,3 +431,27 @@ msgstr "Waga team"
 #. Author URI of the plugin/theme
 msgid "https://www.waga.it"
 msgstr "https://www.waga.it"
+
+#: templates/comments.php:58
+msgid "Required fields are marked"
+msgstr "I campi obbligatori sono contrassegnati con"
+
+#: templates/comments.php:59
+msgid "Comment"
+msgstr "Commento"
+
+#: templates/comments.php:61
+msgid "Name"
+msgstr "Nome"
+
+#: templates/comments.php:62
+msgid "Email"
+msgstr "Email"
+
+#: templates/comments.php:63
+msgid "Website"
+msgstr "Sito web"
+
+#: templates/view-parts/single-comment.php:14
+msgid "dice:"
+msgstr "dice:"

@@ -1,4 +1,4 @@
-<?php if ( $comment->comment_type == "pingbacl" || $comment->comment_type == "trackback" ) : ?>
+<?php if ( $comment->comment_type == "pingback" || $comment->comment_type == "trackback" ) : ?>
 <li id="comment-<?php comment_ID(); ?>" <?php comment_class(); ?>>
 	<div class="comment__body">
 		<?php _e( 'Pingback:', LANG_TEXTDOMAIN ); ?> <?php comment_author_link(); ?> <?php edit_comment_link( __( 'Edit', LANG_TEXTDOMAIN ), '<span class="edit-link">', '</span>' ); ?>
@@ -10,7 +10,10 @@
 		<footer class="comment__meta">
 			<div class="comment__author vcard">
 				<?php if ( $has_avatar ) echo $avatar; ?>
-				<?php printf( __( '%s <span class="says">says:</span>', LANG_TEXTDOMAIN ), sprintf( '<cite class="fn">%s</cite>', get_comment_author_link() ) ); ?>
+				<?php /* Il markup fuori dalla stringa tradotta: nel catalogo it_IT le virgolette
+				         dell'attributo erano diventate tipografiche e la classe non agganciava piu' */ ?>
+				<cite class="fn"><?php echo get_comment_author_link(); ?></cite>
+				<span class="says"><?php esc_html_e( 'dice:', LANG_TEXTDOMAIN ); ?></span>
 			</div><!-- .comment-author -->
 
 			<div class="comment__metadata">
