@@ -18,7 +18,7 @@ class MailAddress
      * @param string|null $name
      * @throws MailException
      */
-    public function __construct(string $address, ?string $name = null)
+    public function __construct(string $address, string $name = null)
     {
         $this->name = $name;
         if(!is_email($address)){

@@ -295,7 +295,7 @@ class AbstractCommand
      * @param bool|null $printToCli
      * @param array $context
      */
-    protected function log(string $message, ?bool $printToCli = null, array $context = []): void
+    protected function log(string $message, bool $printToCli = null, array $context = []): void
     {
         $this->handleLogEvent($message, $context, 'log', $printToCli);
     }
@@ -305,7 +305,7 @@ class AbstractCommand
      * @param bool|null $printToCli
      * @param array $context
      */
-    protected function warning(string $message, ?bool $printToCli = null, array $context = []): void
+    protected function warning(string $message, bool $printToCli = null, array $context = []): void
     {
         $this->handleLogEvent($message, $context, 'warning', $printToCli);
     }
@@ -323,7 +323,7 @@ class AbstractCommand
      * @param string $message
      * @param bool|null $printToCli
      */
-    protected function success(string $message, ?bool $printToCli = null): void
+    protected function success(string $message, bool $printToCli = null): void
     {
         $this->handleLogEvent($message, [], 'success', $printToCli);
     }
@@ -545,7 +545,7 @@ class AbstractCommand
                 sanitize_title($this->logDirName).'maybe-stuck',
                 '['.$today->format('Y/m/d H:i').'] Stuck error',
                 'Script seems stuck.',
-                $this->timeZone
+                $this->getTimeZone()
             )
         );
         $this->alertDispatcher->dispatch();

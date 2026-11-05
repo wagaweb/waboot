@@ -14,7 +14,7 @@ class AssetsManager
     /**
      * @var array
      */
-    private $assets = [];
+    private $assets;
 
     /**
      * AssetsManager constructor.
@@ -68,7 +68,7 @@ class AssetsManager
                 'path' => '', //A valid path
                 'version' => false, //If FALSE, the filemtime will be used (if path is set)
                 'deps' => [], //Dependencies
-                'i18n' => [], //the Localization array for wp_localize_script
+                'i10n' => [], //the Localication array for wp_localize_script
                 'type' => '', //js or css. Optional. Its autodetected if empty.
                 'enqueue_callback' => false, //A valid callable that must be return true or false
                 'in_footer' => false, //Used for scripts
@@ -124,9 +124,9 @@ class AssetsManager
             } else {
                 throw new \Exception("Unknow asset type for $name");
             }
-            if ($param['type'] === "js" && isset($param['i18n']) && is_array($param['i18n']) && !empty($param['i18n'])) {
-                if (is_array($param['i18n']) && array_key_exists("name", $param['i18n']) && array_key_exists('params', $param['i18n']) && is_array($param['i18n']['params'])) {
-                    wp_localize_script($name, $param['i18n']['name'], $param['i18n']['params']);
+            if ($param['type'] === "js" && isset($param['i10n']) && is_array($param['i10n']) && !empty($param['i10n'])) {
+                if (is_array($param['i10n']) && array_key_exists("name", $param['i10n']) && array_key_exists('params', $param['i10n']) && is_array($param['i10n']['params'])) {
+                    wp_localize_script($name, $param['i10n']['name'], $param['i10n']['params']);
                 }
             }
             if ($param['enqueue']) {

@@ -14,7 +14,7 @@ class ProductFactory
      * @return Product|ProductVariation|VariableProduct
      * @throws ProductFactoryException
      */
-    public static function create($product, $parent = null, ?string $type = null)
+    public static function create($product, $parent = null, string $type = null)
     {
         try{
             if(!isset($product) || $product === 0){

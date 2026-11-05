@@ -11,7 +11,7 @@ function assets()
         'uri' => defined('WP_DEBUG') && WP_DEBUG ? get_template_directory_uri() . '/assets/dist/js/main.pkg.js' : get_template_directory_uri() . '/assets/dist/js/main.min.js',
         'path' => defined('WP_DEBUG') && WP_DEBUG ? get_template_directory() . '/assets/dist/js/main.pkg.js' : get_template_directory() . '/assets/dist/js/main.min.js',
         'type' => 'js',
-        'i18n' => apply_filters('waboot/assets/js/main/i18n', [
+        'i10n' => apply_filters('waboot/assets/js/main/i10n', [
             'name' => 'backendData',
             'params' => [
                 'ajax_url' => admin_url('admin-ajax.php')

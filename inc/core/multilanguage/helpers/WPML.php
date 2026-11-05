@@ -33,9 +33,9 @@ class WPML
         //       JOIN `zxevp_icl_translations` tt ON pt.ID = tt.element_id
         //   WHERE pm.meta_key = '_sku' AND pm.meta_value = 'CAMP333039' AND (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = 'it' AND pt.post_author != 0
         //
-        //$q = "SELECT ID FROM `{$postTable}` as pt JOIN `{$postMetaTable}` as pm ON pt.ID = pm.post_id JOIN `{$translationTable}` tt ON pt.ID = tt.element_id WHERE pm.meta_key = '_sku' AND pm.meta_value = %s AND (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = %s AND pt.post_author != 0";
-        //$q = "SELECT ID FROM `{$postTable}` as pt JOIN `{$postMetaTable}` as pm ON pt.ID = pm.post_id JOIN `{$translationTable}` tt ON pt.ID = tt.element_id WHERE pm.meta_key = '_sku' AND pm.meta_value = %s AND (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = %s";
-        $q = "SELECT ID FROM `{$postTable}` as pt JOIN `{$postMetaTable}` as pm ON pt.ID = pm.post_id JOIN `{$translationTable}` tt ON pt.ID = tt.element_id WHERE pm.meta_key = '_sku' AND pm.meta_value = %s AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = %s";
+        //$q = "SELECT ID FROM `{$postTable}` as pt JOIN `{$postMetaTable}` as pm ON pt.ID = pm.post_id JOIN `${translationTable}` tt ON pt.ID = tt.element_id WHERE pm.meta_key = '_sku' AND pm.meta_value = %s AND (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = %s AND pt.post_author != 0";
+        //$q = "SELECT ID FROM `{$postTable}` as pt JOIN `{$postMetaTable}` as pm ON pt.ID = pm.post_id JOIN `${translationTable}` tt ON pt.ID = tt.element_id WHERE pm.meta_key = '_sku' AND pm.meta_value = %s AND (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = %s";
+        $q = "SELECT ID FROM `{$postTable}` as pt JOIN `{$postMetaTable}` as pm ON pt.ID = pm.post_id JOIN `${translationTable}` tt ON pt.ID = tt.element_id WHERE pm.meta_key = '_sku' AND pm.meta_value = %s AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND tt.language_code = %s";
         $q = $wpdb->prepare($q,$sku,$language);
         $results = $wpdb->get_results($q);
         if(!\is_array($results) || count($results) === 0){
@@ -58,7 +58,7 @@ class WPML
         global $wpdb;
         $postTable = $wpdb->prefix.'posts';
         $translationTable = $wpdb->prefix.'icl_translations';
-        $q = "SELECT * FROM `{$postTable}` as pt JOIN `{$translationTable}` tt ON pt.ID = tt.element_id WHERE (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND pt.ID = %d AND pt.post_author != 0";
+        $q = "SELECT * FROM `{$postTable}` as pt JOIN `${translationTable}` tt ON pt.ID = tt.element_id WHERE (pt.post_status = 'publish' OR pt.post_status = 'draft') AND (pt.post_type = 'product' OR pt.post_type = 'product_variation') AND pt.ID = %d AND pt.post_author != 0";
         $q = $wpdb->prepare($q,$id);
         $results = $wpdb->get_results($q);
         if(!\is_array($results) || count($results) === 0){

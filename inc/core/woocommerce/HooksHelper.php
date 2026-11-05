@@ -26,10 +26,7 @@ class HooksHelper
     {
     }
 
-    //public e non private: da PHP 8 i metodi magici hanno una visibilità imposta, e un __wakeup()
-    //privato emette un warning a ogni caricamento della classe
-    public function __wakeup()
+    private function __wakeup()
     {
-        throw new \RuntimeException('HooksHelper non può essere deserializzato');
     }
 }

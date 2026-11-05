@@ -42,7 +42,7 @@ class ShippingAddressFactory
      * @return ShippingAddress
      * @throws ShippingAddressFactoryException
      */
-    public function createFromPostedData(?string $shippingId = null): ShippingAddress
+    public function createFromPostedData(string $shippingId = null): ShippingAddress
     {
         if(!$shippingId){
             $shippingId = sanitize_text_field($_POST['shipping_id']);

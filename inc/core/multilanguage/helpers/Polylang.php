@@ -158,7 +158,7 @@ class Polylang
      * @param string|null $lang
      * @return \WP_Term|null
      */
-    public static function getTerm($by, string $taxonomy, string $byFieldName = 'slug', ?string $lang = null): ?\WP_Term
+    public static function getTerm($by, string $taxonomy, string $byFieldName = 'slug', string $lang = null): ?\WP_Term
     {
         $currentLanguage = self::getCurrentLanguage();
         if(is_string($lang) && $lang !== $currentLanguage){

@@ -54,7 +54,7 @@ class Product
      * @param null|int|\WC_Product $product
      * @throws ProductException
      */
-    public function __construct($product = null, ?string $type = null)
+    public function __construct($product = null, string $type = null)
     {
         if(!isset($product)){
             $this->productType = $type ?? ProductType::SIMPLE;

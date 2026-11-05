@@ -58,15 +58,7 @@ class Coupon
     {
         $this->wcOrderItemCoupon = $coupon;
         $this->code = $coupon->get_code();
-        $couponPosts = ( new \WP_Query([
-            'post_type'      => 'shop_coupon',
-            'title'          => $this->code,
-            'post_status'    => 'any',
-            'posts_per_page' => 1,
-            'no_found_rows'  => true,
-            'fields'         => 'all',
-        ]) )->posts;
-        $couponPost = $couponPosts[0] ?? null;
+        $couponPost = get_page_by_title($this->code, OBJECT, 'shop_coupon');
         if($couponPost instanceof \WP_Post){
             $wpPost = $couponPost;
             if(!$wpPost instanceof \WP_Post){

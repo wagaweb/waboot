@@ -20,7 +20,7 @@ class LoggerFactory
      * @return Logger
      * @throws LoggerFactoryException
      */
-    public static function create(string $name, string $logFileName, ?\DateTimeZone $tz = null, array $params = []): Logger
+    public static function create(string $name, string $logFileName, \DateTimeZone $tz = null, array $params = []): Logger
     {
         if(!self::monologExists()){
             throw new LoggerFactoryException('Monolog not installed');
