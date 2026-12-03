@@ -6,7 +6,6 @@ use function Waboot\inc\core\Waboot;
 
 add_action('waboot/layout/header', function () {
     Waboot()->renderView('templates/view-parts/main-header.php');
-    Waboot()->renderView('templates/view-parts/navigation-mobile.php');
 });
 
 add_action('waboot/layout/footer', function () {
@@ -14,7 +13,7 @@ add_action('waboot/layout/footer', function () {
 });
 
 add_action('waboot/layout/page-after', function () {
-    // Waboot()->renderView('templates/view-parts/navigation-mobile.php');
+    Waboot()->renderView('templates/view-parts/navigation-mobile.php');
 });
 
 add_action('waboot/layout/page-after', function () {
