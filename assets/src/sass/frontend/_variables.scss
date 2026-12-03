@@ -56,8 +56,8 @@ $colorInfoLight:       #FFEFE5;
 
 
 /* Fonts */
-/* 'Montserrat Fallback' e' definita in _fonts.scss: stesse metriche, evita il salto durante lo swap */
-$fontStack:            'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+/* 'Inter Fallback' e' definita in _fonts.scss: stesse metriche, evita il salto durante lo swap */
+$fontStack:            'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 $fontPrimary:          $fontStack;
 $fontSecondary:        $fontStack;
 

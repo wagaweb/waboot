@@ -4,60 +4,60 @@ $unicodeLatin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
 
 $unicodeLatinExt: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
                   U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
-                  U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+                  U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('../../src/fonts/montserrat-latin.woff2') format('woff2');
+  src: url('../../src/fonts/inter-latin.woff2') format('woff2');
   unicode-range: $unicodeLatin;
 }
 
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('../../src/fonts/montserrat-latin-ext.woff2') format('woff2');
+  src: url('../../src/fonts/inter-latin-ext.woff2') format('woff2');
   unicode-range: $unicodeLatinExt;
 }
 
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'Inter';
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
-  src: url('../../src/fonts/montserrat-italic-latin.woff2') format('woff2');
+  src: url('../../src/fonts/inter-italic-latin.woff2') format('woff2');
   unicode-range: $unicodeLatin;
 }
 
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'Inter';
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
-  src: url('../../src/fonts/montserrat-italic-latin-ext.woff2') format('woff2');
+  src: url('../../src/fonts/inter-italic-latin-ext.woff2') format('woff2');
   unicode-range: $unicodeLatinExt;
 }
 
 @font-face {
-  font-family: 'Montserrat Fallback';
+  font-family: 'Inter Fallback';
   font-style: normal;
   src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
-  size-adjust: 104.86%;
-  ascent-override: 92.31%;
-  descent-override: 23.94%;
+  size-adjust: 105.01%;
+  ascent-override: 92.25%;
+  descent-override: 22.97%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: 'Montserrat Fallback';
+  font-family: 'Inter Fallback';
   font-style: italic;
   src: local('Arial Italic'), local('Liberation Sans Italic'), local('Helvetica Neue Italic');
-  size-adjust: 104.86%;
-  ascent-override: 92.31%;
-  descent-override: 23.94%;
+  size-adjust: 105.01%;
+  ascent-override: 92.25%;
+  descent-override: 22.97%;
   line-gap-override: 0%;
 }

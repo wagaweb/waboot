@@ -8,7 +8,6 @@
 <?php do_action('waboot/head/start'); ?>
 <title><?php echo \wp_get_document_title(); ?> – Waboot</title>
 <meta name="robots" content="max-image-preview:large">
-<link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//s.w.org">
 <link rel="alternate" type="application/rss+xml" title="Waboot » Feed" href="<?php echo $siteUrl ?>/feed/">
 <link rel="alternate" type="application/rss+xml" title="Waboot » Feed dei commenti" href="<?php echo $siteUrl ?>/comments/feed/">
@@ -21,7 +20,6 @@
     .woocommerce form .form-row .required { visibility: visible; }
 </style>
 <!-- Waboot styles: begin -->
-<link rel="stylesheet" id="google-font-css" href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i&amp;display=swap" type="text/css" media="all">
 <link rel="stylesheet" id="main-style-css" href="<?php echo $themeUrl ?>/assets/dist/css/main.min.css" type="text/css" media="all">
 <link rel="stylesheet" id="owlcarousel-css-css" href="<?php echo $themeUrl ?>/assets/vendor/owlcarousel/owl.carousel.min.css" type="text/css" media="all">
 <link rel="stylesheet" id="venobox-css-css" href="<?php echo $themeUrl ?>/assets/vendor/venobox/venobox.min.css" type="text/css" media="all">

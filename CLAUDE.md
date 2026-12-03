@@ -883,7 +883,13 @@ normal and italic. They are served straight from `src/` — no build step copies
 the source folder has to be deployed. The paths in `_fonts.scss` are relative to
 `assets/dist/css/main.min.css`, which is why they read `../../src/fonts/…`.
 
-Montserrat is a **variable** font (checked: the binary carries `fvar`/`gvar`/`STAT`, axis `wght`
+The family is **Inter**, downloaded once from the Google Fonts css2 API
+(`family=Inter:ital,wght@0,100..900;1,100..900`, modern user agent to get `.woff2`), keeping only
+the `latin` and `latin-ext` blocks; the `unicode-range` values in `_fonts.scss` are copied from
+there. The site never calls Google. `OFL.txt` next to the files is Inter's licence and must ship
+with them. It replaced Montserrat, which was self-hosted the same way.
+
+Inter is a **variable** font (checked: the binary carries `fvar`/`gvar`/`STAT`, axis `wght`
 100–900), so a single file covers every weight and `font-weight: 100 900` on the `@font-face` is
 correct — that declaration is what makes 500 and 600 real instances instead of synthesised ones.
 With a static font that line is a lie and the browser fakes bold.
@@ -891,7 +897,7 @@ With a static font that line is a lie and the browser fakes bold.
 Note the italian accented vowels live in **latin**, not latin-ext (`à` is `U+00E0`, inside
 `U+0000-00FF`). `latin-ext` is Central/Eastern European and on an italian site is never downloaded.
 
-`$fontStack` in `_variables.scss` ends with `'Montserrat Fallback'`, a metric-matched fallback
+`$fontStack` in `_variables.scss` lists `'Inter Fallback'` right after `'Inter'`, a metric-matched fallback
 declared in `_fonts.scss`. Its `size-adjust`/`*-override` values exist to stop the page reflowing
 when the real font arrives.
 
@@ -900,13 +906,16 @@ Reusing them for another font is worse than having no fallback at all, because t
 is then deliberately mis-sized. Recompute them with:
 
 ```
-python3 bin/font-metrics.py assets/src/fonts/<new-font>-latin.woff2
+docker run --rm -v "$PWD":/w -v /System/Library/Fonts/Supplemental:/sys:ro -w /w python:3.12-slim \
+  sh -c "pip install -q fonttools brotli && python bin/font-metrics.py assets/src/fonts/<new-font>-latin.woff2 --fallback /sys/Arial.ttf"
 ```
+
+The slim image has no Arial, hence the macOS folder mounted read-only.
 
 It reports whether the font is variable and its axis range, and prints the `@font-face` fallback
 block and the `$fontStack` line ready to paste. It measures the average advance of a fixed sample of
 76 glyphs on both fonts rather than reading `OS/2.xAvgCharWidth` — that field is computed
-differently across font versions and, on Montserrat vs Arial, is off by 36 percentage points
+differently across font versions and, on Montserrat vs Arial, was off by 36 percentage points
 (141% against the real 104.86%). Requires `fonttools` and `brotli`.
 
 Then also update the family names in `$fontStack` and the filename in `preloadFonts()`

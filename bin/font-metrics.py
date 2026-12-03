@@ -12,12 +12,12 @@ famiglia specifica. Cambiare font e lasciare gli override del font precedente e'
 avere alcun ripiego, perche' il testo provvisorio viene dimensionato male di proposito.
 
 Perche' non basta OS/2.xAvgCharWidth: quel campo e' calcolato con formule diverse a seconda della
-versione della tabella, e confrontando due font puo' sbagliare di parecchio. Su Montserrat/Arial
-dava 141% invece del 104.86% reale. Qui la larghezza media si misura sugli avanzamenti veri di un
+versione della tabella, e confrontando due font puo' sbagliare di parecchio. Su un font del tema
+contro Arial dava 141% invece del 104.86% reale. Qui la larghezza media si misura sugli avanzamenti veri di un
 insieme fisso di caratteri, identico per entrambi i font.
 
 Uso:
-    python3 bin/font-metrics.py assets/src/fonts/montserrat-latin.woff2
+    python3 bin/font-metrics.py assets/src/fonts/inter-latin.woff2
     python3 bin/font-metrics.py <font.woff2> --fallback /percorso/Arial.ttf --name 'Nome Fallback'
 
 Dipendenze: fonttools e brotli (per leggere i .woff2)
@@ -96,8 +96,8 @@ def family_name(font, path):
     """Il nome della famiglia, senza il suffisso dell'istanza predefinita.
 
     ID 16 (typographic family) sarebbe la risposta diretta, ma i .woff2 di Google arrivano con la
-    tabella name ridotta e spesso non ce l'hanno. Li' ID 1 e' il nome dell'istanza predefinita: su
-    Montserrat il default e' wght 100, quindi "Montserrat Thin". Il suffisso va tolto.
+    tabella name ridotta e spesso non ce l'hanno. Li' ID 1 e' il nome dell'istanza predefinita: se
+    il default e' wght 100 diventa "<Famiglia> Thin". Il suffisso va tolto.
     """
     name = font["name"]
     typographic = name.getDebugName(16)

@@ -116,7 +116,7 @@ add_action('init', __NAMESPACE__ . '\\editorStyle');
 function preloadFonts(): void
 {
     $fonts = apply_filters('waboot/assets/fonts/preload', [
-        get_template_directory_uri() . '/assets/src/fonts/montserrat-latin.woff2',
+        get_template_directory_uri() . '/assets/src/fonts/inter-latin.woff2',
     ]);
 
     foreach ($fonts as $font) {
