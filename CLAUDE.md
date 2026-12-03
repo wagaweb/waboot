@@ -2,7 +2,7 @@
 
 Waboot is a WordPress theme for WooCommerce-based ecommerce sites, focused on speed, usability and modularity. See `readme.md` for the general overview (addons, build commands). This file documents the **build systems**, the **template system**, the **addons system**, the **database layer**, **logging**, the **view rendering system**, the **mail system** and the **alert system** in implementation detail — exact files, functions, hooks and fallback chains — as verified against the actual code.
 
-For general coding guidelines (project structure conventions, coding principles, folder responsibilities) see [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) — follow those when writing or modifying code in this theme.
+For general coding guidelines (project structure conventions, coding principles, folder responsibilities) see [`docs/code-guidelines.md`](./docs/code-guidelines.md) — follow those when writing or modifying code in this theme.
 
 ## Build
 
@@ -14,39 +14,29 @@ npm run assets:build && npm run checkout:build:prod && npm run catalog:build:pro
 
 There are **three independent build systems** in this repo — the main theme's own assets, and two addons (`checkout`, `catalog`) that each bundle their own frontend app. They use different tools, have separate `node_modules`/lockfiles, and produce output consumed by PHP in different ways (fixed filenames vs. glob-discovered hashed filenames). See "Build systems in detail" below for each one.
 
-**Watch mode:** `npm run assets:build:watch` (= `npx gulp`) builds once and then watches. It must be started **from this theme's directory**: `gulp` resolves `gulpfile.js` from the working directory, so an instance launched in another project silently watches that project instead. If `assets/dist/` stops updating while sources change, check what the running watchers are actually pointed at before suspecting the build:
-
-```bash
-ps aux | grep "[g]ulp" | awk '{print $2}' | xargs -I{} sh -c 'echo -n "{} → "; lsof -p {} -a -d cwd | tail -1 | awk "{print \$NF}"'
-```
-
 ## Build systems in detail
 
-### 1. Main theme assets — `gulpfile.js` (Gulp + Browserify + dart-sass)
+### 1. Main theme assets — `assets/bin/build-assets.mjs` (esbuild + sass/postcss)
 
-Root `package.json` scripts: `"assets:build": "npx gulp compile_js && npx gulp compile_css"` and `"assets:build:watch": "npx gulp"` (the default task builds everything once, then watches).
+Root `package.json` scripts: `"assets:build": "node assets/bin/build-assets.mjs"` and `"assets:build:watch": "node assets/bin/build-assets.mjs --watch"`.
 
-Four Gulp tasks in `gulpfile.js`, no custom build script:
+This replaced a Gulp + Browserify + Babelify + gulp-terser pipeline (the old `gulpfile.js`, removed) with a single, hand-written Node ESM script that calls esbuild and the `sass`/`postcss` JS APIs directly — no task runner. It has no CLI flags beyond `--watch`; everything else is hardcoded in `PATHS`/`commonJsOptions` inside the script.
 
-- `compileJsBundle` — Browserify over `assets/src/js/main.js` with `babelify` (`@babel/preset-env`), `debug: true` → `assets/dist/js/main.pkg.js` (unminified, inline sourcemap).
-- `minifyJs` — takes that bundle through `gulp-terser` → `assets/dist/js/main.min.js` (+ external `.map`).
-- `compileJs` = `gulp.series(compileJsBundle, minifyJs)` — the two always run in order; `main.min.js` is built **from the bundle file on disk**, not from the source, so a failed `compileJsBundle` leaves the previous `main.min.js` in place instead of erroring out.
-- `compileCss` — two parallel streams (`merge-stream`) through `gulp-sass` (dart-sass) → `gulp-postcss` (`autoprefixer`, `cssnano({zindex: false})`): `assets/src/sass/main.scss` → `main.min.css` and `assets/src/sass/backend/gutenberg.scss` → `gutenberg.min.css`, both with external sourcemaps.
-
-**Why it looks the way it does — output filenames are load-bearing.** `inc/hooks/assets.php` hardcodes the exact output paths with no manifest/content-hash lookup, so the build must keep producing these exact files:
-
-- `assets/dist/js/main.pkg.js` — enqueued only when `WP_DEBUG` is true (`assets.php:13-14`).
-- `assets/dist/js/main.min.js` (+ `.map`) — enqueued when `WP_DEBUG` is false.
+**Why it looks the way it does — output filenames are load-bearing.** `inc/hooks/assets.php` hardcodes the exact output paths with no manifest/content-hash lookup, so the build script must keep producing these exact files:
+- `assets/dist/js/main.pkg.js` — unminified JS bundle, inline sourcemap. Enqueued only when `WP_DEBUG` is true (`assets.php:13-14`).
+- `assets/dist/js/main.min.js` (+ `main.min.js.map`) — minified JS bundle, external sourcemap. Enqueued when `WP_DEBUG` is false.
 - `assets/dist/css/main.min.css` (+ `.map`) — always enqueued as `main-style` (`assets.php:38-39`).
-- `assets/dist/css/gutenberg.min.css` — loaded into the block editor via `add_editor_style()` (`assets.php:69`). `.gitignore` (lines 9-21) excludes **every** build output, this one included, so nothing under `assets/dist/` travels with the repo: a fresh checkout has no styles until someone runs the build.
+- `assets/dist/css/gutenberg.min.css` — loaded into the block editor via `add_editor_style()` (`assets.php:69`). **This one file is actually committed to git** (`git ls-files assets/dist/` confirms it, unlike every other `assets/dist/*` path, which `.gitignore` excludes) — if you change `assets/src/sass/backend/gutenberg.scss`, remember to rebuild *and commit* this file, or the repo's copy silently drifts out of sync with the source (this already happened once before the esbuild migration).
 
-**The jQuery shim — read this before touching JS deps.** `main.js` and 7 other files under `assets/src/js/` do `import $ from 'jquery'`; a handful of others (`cart.js`, `slidein.js`, `catalogFilters.js`) instead assume a bare global `let $ = jQuery`. **The real `jquery` npm package is not installed** and does not need to be: `package.json` carries a `browserify-shim` config (`"jquery": "global:jQuery"`, plus `backbone` and `underscore`) and registers it as a Browserify transform, so the import resolves to the global that WordPress already enqueued (`jquery` is a dependency of the `main-js` handle, `assets.php:22`). Do **not** add `jquery` as a real dependency: jQuery plugins used here (`owlCarousel`, `venobox`, `slick`) attach themselves to that global instance, and a second bundled copy would silently break them (two different `$` on the page).
+**JS pipeline** (`buildJsDev()`/`buildJsProd()` in `build-assets.mjs`): a single esbuild entry point (`assets/src/js/main.js`, `bundle: true`, `format: 'iife'`) built twice — once unminified with `sourcemap: 'inline'` → `main.pkg.js`, once minified with `sourcemap: true` → `main.min.js`. `format: 'iife'` is required because WordPress enqueues this as a classic `<script>` (no `type="module"`); an ESM bundle would silently fail to execute.
 
-**No `?.` or `??` in `assets/src/js/`.** `browserify-shim` parses every file with its own acorn 5.7.4 *before* `babelify` runs, and that parser predates optional chaining and nullish coalescing: one `?.` makes `compileJsBundle` fail with `SyntaxError: Unexpected token`, and since `assets:build` chains `compile_js && compile_css`, the CSS is not rebuilt either. Babel's support for the syntax is irrelevant here, the shim never hands the file over.
+**The jQuery alias — read this before touching JS deps.** `main.js` and 7 other files under `assets/src/js/` do `import $ from 'jquery'`; a handful of others (`cart.js`, `slidein.js`, `catalogFilters.js`) instead assume a bare global `let $ = jQuery`. **The real `jquery` npm package is not actually installed** — it never needs to be, because `commonJsOptions.alias` (`build-assets.mjs`) maps `jquery` → `assets/bin/jquery-global-shim.js`, a one-line module that does `export default window.jQuery`. This reproduces what the old Browserify build did via a `browserify-shim` config (`"jquery": "global:jQuery"`, now removed from `package.json`). Do **not** remove the alias or add `jquery` as a real devDependency: WordPress enqueues its own `jquery` handle as a dependency of `main-js` (`assets.php:22`), and jQuery plugins used here (`owlCarousel`, `venobox`) attach themselves to that global instance — bundling a second, separate copy of jQuery would silently break them (two different `$` instances on the page).
 
-**Browserslist is the single source of truth for both pipelines**: `@babel/preset-env` (JS) and `autoprefixer` (CSS) both read the `browserslist` field in `package.json`.
+**CSS pipeline** (`compileSassEntry()`): for each of `assets/src/sass/main.scss` → `main.min.css` and `assets/src/sass/backend/gutenberg.scss` → `gutenberg.min.css`: `sass.compile()` (dart-sass, `style: 'expanded'`) → `postcss([autoprefixer(), cssnano({zindex: false})])`. Autoprefixer's targets, and esbuild's JS `target` (via the `browserslist-to-esbuild` package, replacing what `@babel/preset-env` used to do), both come from the **same** `browserslist` field in `package.json` — kept as one source of truth for both pipelines.
 
-**Watch gotcha.** `watch()` uses plain `gulp.watch` on `./assets/src/js/**/*.js` and `./assets/src/sass/**/*.scss` — subdirectories included, so a change deep in `assets/src/sass/frontend/woocommerce/` does trigger a rebuild. When `dist/` appears frozen, the cause is almost always **which directory the watcher was started in** (see "Watch mode" above), not the glob.
+**Watch mode gotcha.** `chokidar` (v4) **dropped glob-string support** — `chokidar.watch('assets/src/sass/**/*.scss')` silently watches nothing (no error, no files). `build-assets.mjs` watches the whole `assets/src/sass` directory instead and filters to `.scss` paths inside the event handler (`watchMode()`, see the comment above the `chokidar.watch(...)` call). If you ever touch the watch logic, don't reintroduce a glob string — test it, since the failure mode is silent (watch mode starts fine, logs "Watching...", and simply never rebuilds CSS).
+
+Dead/no-longer-needed npm scripts and config removed as part of the esbuild migration: the `"browserify"`/`"browserify-shim"` blocks in `package.json`, and all `gulp*`/`browserify*`/`babel*`/`vinyl-*`/`merge-stream` devDependencies.
 
 ### 2. Checkout addon — Vite + Vue 3 SPA (`addons/packages/checkout/assets/`)
 
@@ -79,14 +69,14 @@ Assets are registered through `AssetsManager`, filterable via `apply_filters('ca
 
 ### 4. Comparison at a glance
 
-| | Main theme | Checkout addon | Catalog addon |
-|---|---|---|---|
-| Tool | Gulp + Browserify + dart-sass | Vite 6 | Webpack 5 |
-| UI framework | none (plain JS) | Vue 3 (SPA) | Vue 3 + TypeScript |
-| Output filenames | fixed | content-hashed | fixed |
-| PHP asset discovery | hardcoded paths, `WP_DEBUG` branch | `glob()` at request time | hardcoded paths, `SCRIPT_DEBUG` branch |
-| jQuery handling | `browserify-shim` → `global:jQuery` | not needed — code reads `window.jQuery` directly, never `import`s it (the commented-out `inject`/`external` config in `vite.config.ts` is unused leftover) | Webpack `externals` |
-| `node_modules`/lockfile | theme root | own (`addons/packages/checkout/assets/`) | own (`addons/packages/catalog/assets/`) |
+|                         | Main theme                             | Checkout addon                                                                                                                                             | Catalog addon                           |
+|-------------------------|----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| Tool                    | esbuild + sass/postcss (custom script) | Vite 6                                                                                                                                                     | Webpack 5                               |
+| UI framework            | none (plain JS)                        | Vue 3 (SPA)                                                                                                                                                | Vue 3 + TypeScript                      |
+| Output filenames        | fixed                                  | content-hashed                                                                                                                                             | fixed                                   |
+| PHP asset discovery     | hardcoded paths, `WP_DEBUG` branch     | `glob()` at request time                                                                                                                                   | hardcoded paths, `SCRIPT_DEBUG` branch  |
+| jQuery handling         | esbuild `alias` → shim module          | not needed — code reads `window.jQuery` directly, never `import`s it (the commented-out `inject`/`external` config in `vite.config.ts` is unused leftover) | Webpack `externals`                     |
+| `node_modules`/lockfile | theme root                             | own (`addons/packages/checkout/assets/`)                                                                                                                   | own (`addons/packages/catalog/assets/`) |
 
 ## Template system — how it actually works
 
@@ -122,19 +112,19 @@ get_footer();
 
 2. **Template dispatch** (`inc/core/hooks.php:18-51`):
 
-   | Page type | Condition | Template part loaded |
-   |---|---|---|
-   | `default_home` | — | `templates/blog` |
-   | `static_home` | — | `templates/page` |
-   | `blog_page` | — | `templates/blog` |
-   | `common` | `is_attachment() && wp_attachment_is_image()` | `templates/image` |
-   | `common` | `$wp_query->is_single()` | `templates/single` |
-   | `common` | `$wp_query->is_page()` | `templates/page` |
-   | `common` | `$wp_query->is_author()` | `templates/archive` |
-   | `common` | `$wp_query->is_search()` | `templates/search` |
-   | `common` | `$wp_query->is_archive()` | `templates/archive` |
-   | `common` | `$wp_query->is_404()` | `templates/404` |
-   | `common` | none of the above | throws `Exception('Unrecognized content type')` |
+   | Page type      | Condition                                     | Template part loaded                            |
+   |----------------|-----------------------------------------------|-------------------------------------------------|
+   | `default_home` | —                                             | `templates/blog`                                |
+   | `static_home`  | —                                             | `templates/page`                                |
+   | `blog_page`    | —                                             | `templates/blog`                                |
+   | `common`       | `is_attachment() && wp_attachment_is_image()` | `templates/image`                               |
+   | `common`       | `$wp_query->is_single()`                      | `templates/single`                              |
+   | `common`       | `$wp_query->is_page()`                        | `templates/page`                                |
+   | `common`       | `$wp_query->is_author()`                      | `templates/archive`                             |
+   | `common`       | `$wp_query->is_search()`                      | `templates/search`                              |
+   | `common`       | `$wp_query->is_archive()`                     | `templates/archive`                             |
+   | `common`       | `$wp_query->is_404()`                         | `templates/404`                                 |
+   | `common`       | none of the above                             | throws `Exception('Unrecognized content type')` |
 
 3. **The actual "router" extension point** — the filter `waboot/layout/content/template` (`inc/core/hooks.php:55`):
 
@@ -231,12 +221,12 @@ If the selected `_wp_page_template` value looks like a `.php` filename (i.e. it'
 
 ### 7. Hooks/filters reference
 
-| Hook | Type | Where fired | Purpose |
-|---|---|---|---|
-| `waboot/layout/content` | action | `index.php:9` | Triggers main content rendering; `addMainContent()` is the only hooked callback |
-| `waboot/layout/content/template` | filter | `inc/core/hooks.php:55` | Overrides the `[template, name]` pair chosen by `addMainContent()` before `get_template_part()` runs — the actual routing override point |
-| `theme_page_templates` | filter (WP core) | `inc/core/hooks.php:88` | `injectTemplates()` adds `templates/parts-tpl/content-*.php` files to the dashboard's page template dropdown |
-| `waboot/custom_template_parts_directory` | filter | `inc/core/hooks.php:72` | Overrides the directory scanned for custom template partials (default `templates/parts-tpl`) |
+| Hook                                     | Type             | Where fired             | Purpose                                                                                                                                  |
+|------------------------------------------|------------------|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| `waboot/layout/content`                  | action           | `index.php:9`           | Triggers main content rendering; `addMainContent()` is the only hooked callback                                                          |
+| `waboot/layout/content/template`         | filter           | `inc/core/hooks.php:55` | Overrides the `[template, name]` pair chosen by `addMainContent()` before `get_template_part()` runs — the actual routing override point |
+| `theme_page_templates`                   | filter (WP core) | `inc/core/hooks.php:88` | `injectTemplates()` adds `templates/parts-tpl/content-*.php` files to the dashboard's page template dropdown                             |
+| `waboot/custom_template_parts_directory` | filter           | `inc/core/hooks.php:72` | Overrides the directory scanned for custom template partials (default `templates/parts-tpl`)                                             |
 
 ## Addons system
 
@@ -332,8 +322,8 @@ Each folder under `addons/packages/` is a self-contained unit. Conventions obser
 
 ### 5. Hooks/filters reference (addons)
 
-| Hook | Type | Where fired | Purpose |
-|---|---|---|---|
+| Hook                     | Type   | Where fired                                       | Purpose                                                                                                                                                 |
+|--------------------------|--------|---------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `waboot/addons/disabled` | filter | `addons/functions.php:42` (`getDisabledAddons()`) | Returns the list of addon directory names to exclude from loading. Default `[]` (all enabled); the theme itself adds `invoicing` at default priority 10 |
 
 ## Database layer (`illuminate/database`)
@@ -560,11 +550,11 @@ Notes on the refactor:
 
 ### 3. Choosing between the three
 
-| Entry point | Returns | Clean mode | Typical use |
-|---|---|---|---|
-| `Waboot()->renderView($file, $vars, $clean, $pathIsRelative)` | `void` (echoes) | yes (`$clean`) | Rendering layout partials/templates directly into the page (most common; used throughout `templates/`, `inc/hooks/`) |
-| `renderHtmlView($file, $args, $pathIsRelative)` | `void` (echoes) | no | Same as above, callable without going through `Waboot()`, e.g. from contexts where only the helper is imported |
-| `getHtmlView($file, $args, $pathIsRelative)` | `string` | no | When the rendered HTML needs to be captured (e.g. embedded into a larger string, an AJAX/REST response, or passed to another function) instead of echoed immediately |
+| Entry point                                                   | Returns         | Clean mode     | Typical use                                                                                                                                                          |
+|---------------------------------------------------------------|-----------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Waboot()->renderView($file, $vars, $clean, $pathIsRelative)` | `void` (echoes) | yes (`$clean`) | Rendering layout partials/templates directly into the page (most common; used throughout `templates/`, `inc/hooks/`)                                                 |
+| `renderHtmlView($file, $args, $pathIsRelative)`               | `void` (echoes) | no             | Same as above, callable without going through `Waboot()`, e.g. from contexts where only the helper is imported                                                       |
+| `getHtmlView($file, $args, $pathIsRelative)`                  | `string`        | no             | When the rendered HTML needs to be captured (e.g. embedded into a larger string, an AJAX/REST response, or passed to another function) instead of echoed immediately |
 
 All three ultimately build an `HTMLView` through the same `ViewFactory`, so template resolution (child theme → parent theme, or absolute path) and the predefined `page_title`/`wrapper_*` behavior are identical regardless of which one is used.
 
@@ -724,7 +714,7 @@ grep -c "comments__area" assets/dist/css/main.min.css   # 0 = never imported
 
 `addons/packages/catalog/assets/src/sass/main.scss` imports `_variables`, `_media-query` and
 `components/_buttons` from the theme by relative path, then its own three partials. So the addon
-inherits the theme palette — but it has a **separate Webpack build that the gulp watcher does not
+inherits the theme palette — but it has a **separate Webpack build that the theme watcher does not
 cover**.
 
 **Changing the palette therefore leaves the Vue catalog on the old colours until someone runs
@@ -786,7 +776,7 @@ One line, `/* … */`, always. Never `/*! … */`.
 
 Verified against the built `assets/dist/css/main.min.css`: of the 6 `/*` occurrences in 196 KB, five
 are `/*!` licence banners coming from `assets/vendor/fontawesome` and one is the `sourceMappingURL`.
-The guarantee comes from `cssnano({ zindex: false })` in `gulpfile.js` — remove that step from the
+The guarantee comes from `cssnano({ zindex: false })` in `assets/bin/build-assets.mjs` — remove that step from the
 pipeline and every `/* */` comment reappears in the output.
 
 ### Breakpoints
@@ -889,7 +879,7 @@ it depends on whether the layout has a topbar, a navbar, or both.
 ### Fonts
 
 Self-hosted under `assets/src/fonts/`, four `.woff2` per family: `latin` and `latin-ext`, each in
-normal and italic. They are served straight from `src/` — no gulp task copies them into `dist/`, so
+normal and italic. They are served straight from `src/` — no build step copies them into `dist/`, so
 the source folder has to be deployed. The paths in `_fonts.scss` are relative to
 `assets/dist/css/main.min.css`, which is why they read `../../src/fonts/…`.
 
