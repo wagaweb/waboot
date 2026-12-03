@@ -9,7 +9,7 @@
 
     <?php do_action('waboot/layout/page-before'); ?>
 
-    <a class="skip-link sr-only sr-only-focusable" href="#main">
+    <a class="skip-link" href="#main">
         <?php _e('Skip to content', LANG_TEXTDOMAIN); ?>
     </a>
 

@@ -21,6 +21,14 @@ body {
 .main {
   width: 100%;
   max-width: 100vw;
+  padding-top: var(--header-height, 80px);
+
+  /* Riceve il focus dallo skip link, ma non è un controllo: niente anello */
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+
   &__grid {
     padding: 0 $gridGutter;
     margin-left: auto;

@@ -1,9 +1,9 @@
 .slidein {
     background: rgba(255,255,255,1);
-    height: 100%;
     position: fixed;
     transition: transform .3s;
-    top: 0;
+    top: var(--wp-admin--admin-bar--height, 0px);
+    bottom: 0;
     width: 100vw;
     z-index: 100;
     right: 0;
@@ -17,14 +17,21 @@
       transform: translate(0, 0);
     }
     &-overlay {
-      //background: rgba(0,0,0,0.9);
-      display: none;
-      height: 100%;
-      left: 0;
       position: fixed;
-      top: 0;
+      top: var(--wp-admin--admin-bar--height, 0px);
+      bottom: 0;
+      left: 0;
       width: 100%;
-      //z-index: 99;
+      z-index: 99;
+      background-color: rgba(23, 29, 43, .45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+
+      &.is-visible {
+        opacity: 1;
+        visibility: visible;
+      }
     }
     &-no-scroll {
       overflow: hidden !important;
@@ -36,8 +43,8 @@
     background: transparent;
     border: 0;
     position: absolute;
-    right: $gridGutter / 2;
-    top: $gridGutter / 2;
+    right: calc(#{$gridGutter} / 2);
+    top: calc(#{$gridGutter} / 2);
     z-index: 20;
     width: 44px;
     height: 44px;
@@ -46,7 +53,7 @@
     align-items: center;
     justify-content: center;
     color: $colorText;
-    font-size: 1.4em;
+    font-size: 1.5em;
     line-height: 1;
     cursor: pointer;
     border-radius: 4px;

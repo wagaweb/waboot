@@ -1,53 +1,81 @@
 .header {
   width: 100%;
-  position: absolute;
-  top: 0;
+  position: fixed;
+  top: var(--wp-admin--admin-bar--height, 0px);
+  left: 0;
+  right: 0;
   z-index: 20;
+  transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
 
-  .header--fixed & {
-    background-color: #fff;
-    position: fixed;
-    top: -200px;
+  .scroll-down & {
+    background-color: $colorWhite;
+    transform: translate3d(0, -100%, 0);
   }
 
-  .header--animated & {
-    transition: all 1s ease;
-  }
-
-  .header--scrolled & {
-    top: 0;
-    z-index: 101;
-    box-shadow: 0 0 $gridGutter #eee;
+  .scroll-up & {
+    background-color: $colorWhite;
+    transform: none;
+    box-shadow: 0 2px 12px rgba(23, 29, 43, .10);
   }
 
   &__inner {
     max-width: $containerWidth;
     margin: 0 auto;
-    padding: $gridGutter/2 $gridGutter;
-    display         : flex;
-    align-items     : center;
-    justify-content : space-between;
-    @include down($large){
-      flex-wrap: wrap;
+    padding: $gridGutter / 2 $gridGutter;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $gridGutter;
+
+    @include down($large) {
+      gap: $gridGutter / 2;
     }
   }
 
   &__logo {
+    min-width: 0;
+
     @include down($large) {
-      max-width: 85%;
+      flex: 1 1 auto;
+      overflow: hidden;
+
+      a {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
+
+    a {
+      display: inline-block;
+      font-size: .9375em;
+      font-weight: $fontWeightBold;
+      line-height: 1.2;
+      color: $colorText;
+      text-decoration: none;
+
+      @include up($large) {
+        font-size: 1.25em;
+      }
+
+      &:hover {
+        color: $colorPrimary;
+      }
+    }
+
     img {
-      max-width : 100%;
+      max-width: 100%;
       max-height: 60px;
-      @include up($large){
-        max-width : 180px;
+
+      @include up($large) {
+        max-width: 180px;
         max-height: none;
       }
     }
   }
 
   &__toggle {
-    float: none;
     padding: 0;
     margin: 0;
     border: 0;
@@ -55,20 +83,28 @@
     width: 48px;
     height: 48px;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    align-items: flex-end;
+    order: 10;
+    flex: 0 0 auto;
+
+    > span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
     .icon-bar {
       display: block;
-      width: 20px;
+      width: 22px;
       height: 2px;
       border-radius: 1px;
-      background-color: #000;
+      background-color: $colorText;
+    }
 
-      + .icon-bar {
-        margin-top: 4px;
-      }
+    &:focus-visible {
+      outline: 3px solid $colorPrimary;
+      outline-offset: 3px;
     }
 
     @include up($large) {
@@ -76,10 +112,57 @@
     }
   }
 
+  &__icons {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 0;
+    font-size: 1.25em;
+
+    @include up($small) {
+      gap: $gridGutter / 4;
+    }
+
+    .header__link--account,
+    .header__link--wishlist {
+      @include down($small) {
+        display: none;
+      }
+    }
+
+    a,
+    button {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      color: inherit;
+      font-size: inherit;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      transition: color .2s ease;
+      position: relative;
+
+      &:hover {
+        color: $colorPrimary;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $colorPrimary;
+        outline-offset: -3px;
+      }
+    }
+  }
+
   &__navigation {
     background-color: transparent;
     border: 0;
-    border-radius: 0;
     margin: 0;
     padding: 0;
     flex-grow: 1;
@@ -88,12 +171,5 @@
       display: none;
     }
 
-    > ul {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
   }
-
 }

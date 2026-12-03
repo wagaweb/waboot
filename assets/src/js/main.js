@@ -1,18 +1,10 @@
-import Header from './frontend/header';
-import { Slidein } from "./frontend/slidein.js";
-
-jQuery.fn.slidein = function (options) {
-    return this.each(function () {
-        if (!jQuery.data(this, "slidein")) {
-            jQuery.data(this, "slidein", new Slidein(this, options));
-        }
-    });
-};
+import {initHeader} from './frontend/header';
+import "./frontend/slidein.js";
 
 jQuery(document).ready(function($) {
     "use strict";
 
-    new Header('.menu-item-has-children');
+    initHeader('.menu-item-has-children');
 
     asideBodyClass();
     scrollToAnimate();
@@ -47,13 +39,15 @@ function asideBodyClass() {
 
 function scrollToAnimate(){
     let $ = jQuery;
-    let $header = $('.site-header').height();
     $('a[href^="#"]:not(.skip-link)').on('click', function(event) {
         let target = $(this.getAttribute('href'));
         if( target.length ) {
             event.preventDefault();
+            const headerHeight = parseInt(
+                getComputedStyle(document.documentElement).getPropertyValue('--header-height')
+            ) || 0;
             $('html, body').stop().animate({
-                scrollTop: target.offset().top - $header
+                scrollTop: target.offset().top - headerHeight
             }, 1000);
         }
     });
