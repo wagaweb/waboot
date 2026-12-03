@@ -24,11 +24,15 @@
 
   &:focus,
   &:focus-visible {
-    @include focus-ring();
+    @include focus-ring;
+    /* The blue ring is repeated in box-shadow: on filled buttons the outline came out white from a
+       rule not found in the author CSS */
+    box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus;
   }
 
   &:focus:not(:focus-visible) {
     outline: none;
+    box-shadow: none;
   }
 
   &:active,

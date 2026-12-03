@@ -69,8 +69,7 @@
           outline: none;
 
           &::after {
-            outline: 3px solid $colorPrimary;
-            outline-offset: 3px;
+            @include focus-ring;
           }
         }
       }

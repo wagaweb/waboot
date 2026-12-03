@@ -54,8 +54,7 @@
 
   a.page-numbers {
     &:focus-visible {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 3px;
+      @include focus-ring;
       /* Sopra i fratelli, altrimenti il bordo del successivo copre l'anello */
       position: relative;
       z-index: 1;
