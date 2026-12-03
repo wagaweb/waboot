@@ -31,11 +31,10 @@
 
   &:focus,
   &:focus-visible {
-    outline: 3px solid $colorPrimary;
-    outline-offset: 3px;
-    /* Doppio anello con box-shadow: sui pulsanti pieni l'outline usciva bianco e invisibile, e la
-       sovrascrittura non è rintracciabile nel CSS d'autore. Il box-shadow non entra in quella contesa. */
-    box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorPrimary;
+    @include focus-ring;
+    /* The blue ring is repeated in box-shadow: on filled buttons the outline came out white from a
+       rule not found in the author CSS */
+    box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus;
   }
 
   &:focus:not(:focus-visible) {

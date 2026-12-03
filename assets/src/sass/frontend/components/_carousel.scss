@@ -83,9 +83,8 @@ ul.slick-dots li.slick-active button:before {
 
 button.slick-prev,
 button.slick-next {
-  &:focus {
-    outline: 3px solid $colorWhite;
-    outline-offset: 3px;
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 

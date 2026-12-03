@@ -54,6 +54,19 @@ $colorInfo:            #FF9551;
 $colorInfoDark:        #BD4A00;
 $colorInfoLight:       #FFEFE5;
 
+$colorFocus:           #005FCC;
+
+/* The white band between element and blue ring keeps the ring visible on dark and $colorPrimary backgrounds */
+@mixin focus-ring($offset: 3px) {
+  outline: 3px solid $colorFocus;
+  outline-offset: $offset;
+  @if $offset > 0 {
+    box-shadow: 0 0 0 $offset $colorWhite;
+  } @else {
+    box-shadow: inset 0 0 0 (3px - $offset) $colorWhite;
+  }
+}
+
 
 /* Fonts */
 /* 'Inter Fallback' e' definita in _fonts.scss: stesse metriche, evita il salto durante lo swap */

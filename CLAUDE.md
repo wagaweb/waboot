@@ -857,19 +857,33 @@ find a rule that puts white text on a bare `$colorSuccess`/`$colorWarning`/`$col
 
 ### Focus
 
-There is no `$colorFocus` and no `focus-ring()` mixin — both were removed. The focus ring is written
-out where it is needed:
+Every focus ring comes from one token and one mixin in `_variables.scss`: `$colorFocus` (`#005FCC`,
+5.98:1 on white) and `focus-ring($offset: 3px)`. The ring is two-toned: a 3px `$colorFocus` outline
+with a white band between it and the element (`box-shadow`), so it stays visible on white, grey,
+`$colorPrimary` buttons and dark backgrounds. There is no colour parameter: error fields get the same
+blue ring, the error is told by border, icon and message.
 
 ```scss
-outline: 3px solid $colorPrimary;
-outline-offset: 3px;
+&:focus-visible {
+  @include focus-ring;      // ring 3px outside
+}
+&:focus {
+  @include focus-ring(0);   // inputs: ring on the border, white band inside
+}
 ```
 
-`_reset.scss` carries a global `:focus-visible` fallback at specificity (0,1,0) plus
-`:focus:not(:focus-visible) { outline: none }`, so a new component is never left with no focus
-indicator and any component rule still wins. On solid `$colorPrimary` buttons the outline alone
-would be invisible, which is why `_buttons.scss` draws a second ring with
-`box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorPrimary`.
+Use `0` or a negative offset only where a ring outside would be clipped or covered by neighbours
+(fields, header icons, quantity buttons, catalog tiles): with an offset ≤ 0 the white band moves
+inside (`inset`). If the element already has a `box-shadow`, add the ring to it with a comma instead
+of replacing it (see the colour swatches in `_catalog-filters.scss`). Never write an `outline` with
+a colour by hand.
+
+`_reset.scss` carries a global `:focus-visible { @include focus-ring; }` at specificity (0,1,0)
+plus `:focus:not(:focus-visible) { outline: none }`, so a new component is never left with no focus
+indicator and any component rule still wins. Under `forced-colors` the ring becomes `CanvasText`
+with no `box-shadow`. Two exceptions keep a `box-shadow` ring: `_buttons.scss` repeats the blue in
+`0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus` (on filled buttons the outline once came out white),
+and the price slider thumb, which is a pseudo-element.
 
 `--header-height` is set from `header.js` (a `ResizeObserver` on `.header`), which also sets
 `document.documentElement.style.scrollPaddingTop`. The header height is never hardcoded in SCSS:

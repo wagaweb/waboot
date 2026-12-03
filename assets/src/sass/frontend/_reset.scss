@@ -77,10 +77,9 @@ label,
   cursor: pointer;
 }
 
-/* Rete di sicurezza: specificita' (0,1,0), qualunque regola di componente vince su questa */
+/* Safety net at specificity (0,1,0): any component rule wins over it */
 :focus-visible {
-  outline: 3px solid $colorPrimary;
-  outline-offset: 3px;
+  @include focus-ring;
 }
 
 :focus:not(:focus-visible) {
@@ -147,6 +146,7 @@ pre {
   :focus-visible {
     outline: 3px solid CanvasText;
     outline-offset: 3px;
+    box-shadow: none;
   }
 }
 

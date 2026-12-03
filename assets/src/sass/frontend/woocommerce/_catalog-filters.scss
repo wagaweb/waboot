@@ -16,8 +16,7 @@
 
 /* Il pannello è focalizzabile (tabindex="0") perché da $large in su scorre al proprio interno */
   &:focus-visible {
-    outline: 3px solid $colorPrimary;
-    outline-offset: 3px;
+    @include focus-ring;
   }
 
   &:focus:not(:focus-visible) {
@@ -62,8 +61,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 3px;
+      @include focus-ring;
     }
 
     &:focus:not(:focus-visible) {
@@ -112,8 +110,7 @@
     line-height: 1.3;
 
     &:focus-visible {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 0;
+      @include focus-ring(0);
     }
 
     &:focus:not(:focus-visible) {
@@ -164,8 +161,11 @@
     }
 
     &:focus-visible {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 3px;
+      @include focus-ring;
+    }
+
+    &:checked:focus-visible {
+      box-shadow: inset 0 0 0 2px $colorWhite, 0 0 0 3px $colorWhite;
     }
 
     &:focus:not(:focus-visible) {
@@ -188,8 +188,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 3px;
+      @include focus-ring;
     }
 
     &:focus:not(:focus-visible) {
@@ -332,10 +331,10 @@ body.has-catalog-filters {
 
     &:focus-visible {
       &::-webkit-slider-thumb {
-        box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorPrimary;
+        box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus;
       }
       &::-moz-range-thumb {
-        box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorPrimary;
+        box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus;
       }
     }
   }
@@ -397,8 +396,7 @@ body.catalog-filters-js {
       cursor: pointer;
 
       &:focus-visible {
-        outline: 3px solid $colorPrimary;
-        outline-offset: 0;
+        @include focus-ring(0);
       }
 
       &:focus:not(:focus-visible) {

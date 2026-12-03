@@ -105,8 +105,7 @@
       }
 
       &:focus-visible {
-        outline: 3px solid $colorPrimary;
-        outline-offset: 0;
+        @include focus-ring(0);
       }
 
       &:focus:not(:focus-visible) {
@@ -141,8 +140,7 @@
         }
 
         &:focus-visible {
-          outline: 3px solid $colorPrimary;
-          outline-offset: -3px;
+          @include focus-ring(-3px);
         }
       }
     }
@@ -171,8 +169,7 @@
       }
 
       &:focus-visible {
-        outline: 3px solid $colorPrimary;
-        outline-offset: -3px;
+        @include focus-ring(-3px);
       }
 
       &:focus:not(:focus-visible) {
@@ -233,8 +230,7 @@
     }
 
     &:has(.variation-choice__input:focus-visible) {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 3px;
+      @include focus-ring;
     }
 
     &.is-unavailable {
@@ -292,8 +288,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid $colorPrimary;
-      outline-offset: 2px;
+      @include focus-ring(2px);
     }
 
     &:focus:not(:focus-visible) {

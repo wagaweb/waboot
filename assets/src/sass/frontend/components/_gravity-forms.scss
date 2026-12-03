@@ -206,9 +206,7 @@
       border-color: $colorErrorDark;
 
       &:focus {
-        outline: 3px solid $colorErrorDark;
-        outline-offset: 0;
-        outline-offset: 0;
+        @include focus-ring(0);
       }
     }
 
