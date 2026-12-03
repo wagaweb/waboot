@@ -2,7 +2,7 @@
 
 namespace Waboot\inc\hooks;
 
-function setup() {
+function setup(): void {
 	//Make theme available for translation.
 	load_theme_textdomain( LANG_TEXTDOMAIN, get_template_directory() . '/languages' );
 
@@ -43,9 +43,6 @@ function setup() {
 
 	// Custom logo
 	add_theme_support('custom-logo');
-
-    // WooCommerce
-    add_theme_support('woocommerce');
 }
 add_action('after_setup_theme', __NAMESPACE__."\\setup", 11);
 
