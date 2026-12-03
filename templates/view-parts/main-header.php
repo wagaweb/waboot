@@ -12,11 +12,11 @@
 
     </div>
 
-    <button type="button" class="header__toggle header__link--nav slidein-nav__toggle" aria-label="<?php esc_attr_e('Menu di navigazione', LANG_TEXTDOMAIN); ?>" aria-haspopup="dialog" aria-expanded="false" aria-controls="navigation-mobile-panel">
+    <button type="button" class="header__toggle header__link--nav slidein-nav__toggle" aria-label="<?php esc_attr_e('Navigation menu', LANG_TEXTDOMAIN); ?>" aria-haspopup="dialog" aria-expanded="false" aria-controls="navigation-mobile-panel">
         <span aria-hidden="true"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></span>
     </button>
 
-    <nav class="header__navigation" aria-label="<?php esc_attr_e('Menu principale', LANG_TEXTDOMAIN); ?>">
+    <nav class="header__navigation" aria-label="<?php esc_attr_e('Main Menu', LANG_TEXTDOMAIN); ?>">
         <?php wp_nav_menu([
             'theme_location' => 'main',
             'depth' => 0,

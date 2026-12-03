@@ -1,5 +1,5 @@
 <div id="navigation-mobile-panel" class="slidein navigation-mobile" data-slidein-nav
-     role="dialog" aria-modal="true" aria-label="<?php esc_attr_e('Menu di navigazione', LANG_TEXTDOMAIN); ?>">
+     role="dialog" aria-modal="true" aria-label="<?php esc_attr_e('Navigation menu', LANG_TEXTDOMAIN); ?>">
 
     <?php if (\Waboot\inc\getLogo() !== '') : ?>
         <a class="logo--mobile" href="<?php echo home_url('/'); ?>">
@@ -7,11 +7,11 @@
         </a>
     <?php endif; ?>
 
-    <button type="button" data-slidein-close aria-label="<?php esc_attr_e('Chiudi menu', LANG_TEXTDOMAIN); ?>">
+    <button type="button" data-slidein-close aria-label="<?php esc_attr_e('Close menu', LANG_TEXTDOMAIN); ?>">
         <i class="far fa-times" aria-hidden="true"></i>
     </button>
 
-    <nav class="navigation-mobile__inner" aria-label="<?php esc_attr_e('Menu principale mobile', LANG_TEXTDOMAIN); ?>">
+    <nav class="navigation-mobile__inner" aria-label="<?php esc_attr_e('Mobile main menu', LANG_TEXTDOMAIN); ?>">
 
         <?php
         wp_nav_menu([
@@ -30,12 +30,12 @@
     $wabootDrawerLinks = apply_filters('waboot/navigation/mobile/links', function_exists('wc_get_page_permalink') ? [
         [
             'url'   => wc_get_page_permalink('myaccount'),
-            'label' => __('Il mio account', LANG_TEXTDOMAIN),
+            'label' => __('My account', LANG_TEXTDOMAIN),
             'icon'  => 'fa-user',
         ],
         [
             'url'   => \Waboot\inc\getWishlistUrl(),
-            'label' => __('Lista dei desideri', LANG_TEXTDOMAIN),
+            'label' => __('Wishlist', LANG_TEXTDOMAIN),
             'icon'  => 'fa-heart',
         ],
     ] : []);

@@ -14,7 +14,7 @@ use function Waboot\inc\core\Waboot;/**
  *@throws \Exception
  *
  */
-function renderPostNavigation($nav_id, $show_pagination = true, $query = false, $current_page = false, $paged_var_name = 'paged'){
+function renderPostNavigation($nav_id, $show_pagination = true, $query = false, $current_page = false, $paged_var_name = 'paged'): void {
     //Setting up the query
     if(!$query){
         global $wp_query;
@@ -69,8 +69,8 @@ function renderPostNavigation($nav_id, $show_pagination = true, $query = false, 
             'format' => '?'.$paged_var_name.'=%#%',
             'current' => $current_page,
             'total' => $query->max_num_pages,
-            'prev_text' => '<span aria-hidden="true">&larr;</span> '.__('Precedente', LANG_TEXTDOMAIN),
-            'next_text' => __('Successivo', LANG_TEXTDOMAIN).' <span aria-hidden="true">&rarr;</span>',
+            'prev_text' => '<span aria-hidden="true">&larr;</span> '.__('Previous', LANG_TEXTDOMAIN),
+            'next_text' => __('Next', LANG_TEXTDOMAIN).' <span aria-hidden="true">&rarr;</span>',
         ]);
         $paginate_array = explode("\n",$paginate);
         foreach($paginate_array as $k => $link){
@@ -95,14 +95,14 @@ function renderPostNavigation($nav_id, $show_pagination = true, $query = false, 
  *
  * @return bool|string
  */
-function displayPostGallery() {
+function displayPostGallery(): void {
     $attachments_ids = [];
     $srcs = [];
 
     if ( function_exists( 'get_post_galleries' ) ) {
         $galleries = get_post_galleries( get_the_ID(), false );
 
-        if ( empty( $galleries ) ) return false;
+        if ( empty( $galleries ) ) return;
 
         /* Le gallerie a blocchi non espongono 'ids' ma 'src': senza questo ramo si finiva sempre
            sul ripiego per post_parent, che e' vuoto per le immagini caricate in libreria. */
@@ -133,7 +133,7 @@ function displayPostGallery() {
         if ( isset( $atts['ids'] ) ) {
             $attachments_ids = explode( ',', $atts['ids'] );
         } else {
-            return false;
+            return;
         }
     }
 
@@ -145,9 +145,9 @@ function displayPostGallery() {
     $attachments_ids = array_unique( array_filter( $attachments_ids ) );
 
     /* Niente immagini, niente contenitore: una region ARIA vuota viene comunque annunciata */
-    if ( empty( $attachments_ids ) ) return false;
+    if ( empty( $attachments_ids ) ) return;
 
-    echo '<div class="gallery-format-carousel" role="region" aria-label="' . esc_attr__('Galleria immagini', LANG_TEXTDOMAIN) . '">';
+    echo '<div class="gallery-format-carousel" role="region" aria-label="' . esc_attr__('Image gallery', LANG_TEXTDOMAIN) . '">';
     foreach ( $attachments_ids as $attachment_id ) {
         $alt = trim( strip_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
         printf( '<div>%s</div>', wp_get_attachment_image( $attachment_id, 'large', false, [ 'alt' => $alt ] ) );

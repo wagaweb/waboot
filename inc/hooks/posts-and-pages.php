@@ -49,7 +49,7 @@ function displayStickyLabel(): void
     if (!is_sticky() || !is_home() || is_paged()) {
         return;
     }
-    printf('<span class="sticky-label">%s</span>', esc_html__('In evidenza', LANG_TEXTDOMAIN));
+    printf('<span class="sticky-label">%s</span>', esc_html__('Featured', LANG_TEXTDOMAIN));
 }
 function articleListMetaEnd(){ echo '</div>'; }
 function articleListBylineStart(){ echo '<div class="article__byline">'; }
@@ -78,7 +78,7 @@ function displayReadingTime(): void
         '<span class="reading-time">%s</span>',
         esc_html(sprintf(
             /* translators: %d: minuti di lettura stimati */
-            _n('%d minuto di lettura', '%d minuti di lettura', $minutes, LANG_TEXTDOMAIN),
+            _n('%d minute read', '%d minutes read', $minutes, LANG_TEXTDOMAIN),
             $minutes
         ))
     );
@@ -95,7 +95,7 @@ function displayCommentCount(): void
         esc_url(get_comments_link()),
         esc_html(sprintf(
             /* translators: %d: numero di commenti */
-            _n('%d commento', '%d commenti', $count, LANG_TEXTDOMAIN),
+            _n('%d comment', '%d comments', $count, LANG_TEXTDOMAIN),
             $count
         ))
     );

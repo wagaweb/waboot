@@ -18,11 +18,11 @@ function assets()
         'i10n' => [
             'name'   => 'wabootI18n',
             'params' => [
-                'openSubmenu' => __( 'apri sottomenu', LANG_TEXTDOMAIN ),
-                'backLevel'   => __( 'Torna al livello precedente', LANG_TEXTDOMAIN ),
-                'prevSlide'   => __( 'Diapositiva precedente', LANG_TEXTDOMAIN ),
-                'nextSlide'   => __( 'Diapositiva successiva', LANG_TEXTDOMAIN ),
-                'slideOf'     => __( 'Diapositiva %1$s di %2$s', LANG_TEXTDOMAIN ),
+                'openSubmenu' => __( 'open submenu', LANG_TEXTDOMAIN ),
+                'backLevel'   => __( 'Back to previous level', LANG_TEXTDOMAIN ),
+                'prevSlide'   => __( 'Previous slide', LANG_TEXTDOMAIN ),
+                'nextSlide'   => __( 'Next slide', LANG_TEXTDOMAIN ),
+                'slideOf'     => __( 'Slide %1$s of %2$s', LANG_TEXTDOMAIN ),
             ],
         ],
     ];

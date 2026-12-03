@@ -1,27 +1,46 @@
-#, fuzzy
+# Copyright (C) 2026 Waga team
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Project-Id-Version: Waboot\n"
-"POT-Creation-Date: 2021-03-23 12:27+0100\n"
-"PO-Revision-Date: 2021-03-23 12:27+0100\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: Waboot 4.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/waboot\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.2\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: style.css\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
-"X-Poedit-SearchPathExcluded-1: vendor\n"
-"X-Poedit-SearchPathExcluded-2: node_modules\n"
+"POT-Creation-Date: 2026-12-03T16:07:19+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Waboot"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://www.waboot.io"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A WordPress general-purpose theme with a modular structure."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Waga team"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://www.waga.it"
+msgstr ""
+
+#: header.php:13
+msgid "Skip to content"
+msgstr ""
 
 #: inc/core/hooks.php:84
 msgctxt "Waboot Template Partials"
@@ -33,7 +52,49 @@ msgstr ""
 msgid "Error locating %s for inclusion"
 msgstr ""
 
+#: inc/hooks/assets.php:21
+msgid "open submenu"
+msgstr ""
+
+#: inc/hooks/assets.php:22
+msgid "Back to previous level"
+msgstr ""
+
+#: inc/hooks/assets.php:23
+msgid "Previous slide"
+msgstr ""
+
+#: inc/hooks/assets.php:24
+msgid "Next slide"
+msgstr ""
+
+#: inc/hooks/assets.php:25
+#, php-format
+msgid "Slide %1$s of %2$s"
+msgstr ""
+
+#: inc/hooks/hooks.php:43
+msgid "forbidden - number in author name not allowed = "
+msgstr ""
+
+#: inc/hooks/hooks.php:82
+msgid "<strong>ERROR</strong>: Invalid username/password combination."
+msgstr ""
+
+#: inc/hooks/hooks.php:85
+msgid "Password Lost and Found"
+msgstr ""
+
+#: inc/hooks/hooks.php:86
+msgid "Lost Password"
+msgstr ""
+
+#: inc/hooks/hooks.php:95
+msgid "No feed available, please visit the homepage!"
+msgstr ""
+
 #: inc/hooks/init.php:57
+#: templates/view-parts/main-header.php:19
 msgid "Main Menu"
 msgstr ""
 
@@ -45,20 +106,39 @@ msgstr ""
 msgid "Bottom Menu"
 msgstr ""
 
-#: inc/hooks/posts-and-pages.php:39
+#: inc/hooks/init.php:108
+msgid "No DB connection"
+msgstr ""
+
+#: inc/hooks/posts-and-pages.php:52
+msgid "Featured"
+msgstr ""
+
+#. translators: %d: minuti di lettura stimati
+#: inc/hooks/posts-and-pages.php:81
+#, php-format
+msgid "%d minute read"
+msgid_plural "%d minutes read"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: numero di commenti
+#: inc/hooks/posts-and-pages.php:98
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/hooks/posts-and-pages.php:127
 #, php-format
 msgid "Search Results for: %s"
 msgstr ""
 
-#: inc/hooks/posts-and-pages.php:91
+#: inc/hooks/posts-and-pages.php:193
 #, php-format
 msgctxt "Relative date output for entry footer"
 msgid "%s ago"
-msgstr ""
-
-#: inc/hooks/posts-and-pages.php:102
-#, php-format
-msgid "View all posts by %s"
 msgstr ""
 
 #: inc/template-functions.php:15
@@ -123,6 +203,7 @@ msgstr ""
 msgid "Year: %s"
 msgstr ""
 
+#. translators: Yearly archive title. 1: Year
 #: inc/template-functions.php:85
 msgctxt "yearly archives date format"
 msgid "Y"
@@ -134,6 +215,7 @@ msgstr ""
 msgid "Month: %s"
 msgstr ""
 
+#. translators: Monthly archive title. 1: Month name and year
 #: inc/template-functions.php:88
 msgctxt "monthly archives date format"
 msgid "F Y"
@@ -145,6 +227,7 @@ msgstr ""
 msgid "Day: %s"
 msgstr ""
 
+#. translators: Daily archive title. 1: Date
 #: inc/template-functions.php:91
 msgctxt "daily archives date format"
 msgid "F j, Y"
@@ -199,14 +282,24 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
+#: inc/template-rendering.php:72
+msgid "Previous"
+msgstr ""
+
+#: inc/template-rendering.php:73
+msgid "Next"
+msgstr ""
+
+#: inc/template-rendering.php:150
+msgid "Image gallery"
+msgstr ""
+
 #: templates/404.php:5
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
 #: templates/404.php:8
-msgid ""
-"It looks like nothing was found at this location. Maybe try a search or one "
-"of the links below?"
+msgid "It looks like nothing was found at this location. Maybe try a search or one of the links below?"
 msgstr ""
 
 #: templates/404.php:10
@@ -221,41 +314,66 @@ msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/comments.php:21 templates/comments.php:40
-msgid "Comment navigation"
+#: templates/comments.php:20
+msgid "Comments navigation, top"
 msgstr ""
 
-#: templates/comments.php:23
+#: templates/comments.php:22
 msgid "&laquo; Older Comments"
 msgstr ""
 
-#: templates/comments.php:24
+#: templates/comments.php:23
 msgid "Newer Comments &raquo;"
 msgstr ""
 
-#: templates/comments.php:42
+#: templates/comments.php:38
+msgid "Comments navigation, bottom"
+msgstr ""
+
+#: templates/comments.php:40
 msgid "Older Comments &raquo;"
 msgstr ""
 
-#: templates/comments.php:43
+#: templates/comments.php:41
 msgid "&laquo; Newer Comments"
 msgstr ""
 
-#: templates/comments.php:53
+#: templates/comments.php:51
 msgid "Comments are closed."
 msgstr ""
 
-#: templates/parts/content-audio.php:12 templates/parts/content-gallery.php:11
-#: templates/parts/content-quote.php:12 templates/parts/content-search.php:14
-#: templates/parts/content-video.php:17 templates/parts/content.php:15
+#: templates/comments.php:56
+msgid "Required fields are marked"
+msgstr ""
+
+#: templates/comments.php:57
+msgid "Comment"
+msgstr ""
+
+#: templates/comments.php:59
+msgid "Name"
+msgstr ""
+
+#: templates/comments.php:60
+msgid "Email"
+msgstr ""
+
+#: templates/comments.php:61
+msgid "Website"
+msgstr ""
+
+#: templates/parts/content-audio.php:19
+#: templates/parts/content-gallery.php:18
+#: templates/parts/content-quote.php:21
+#: templates/parts/content-search.php:15
+#: templates/parts/content-video.php:24
+#: templates/parts/content.php:17
 #: templates/view-parts/entry-content.php:4
 msgid "Continue reading"
 msgstr ""
 
-#: templates/parts/content-image.php:12 templates/parts/content-link.php:9
-#: templates/parts/content-search.php:5 templates/parts/content.php:5
-#, php-format
-msgid "Link to %s"
+#: templates/parts/content-link.php:14
+msgid "opens in a new window"
 msgstr ""
 
 #: templates/parts/content-none.php:1
@@ -263,9 +381,7 @@ msgid "Nothing Found"
 msgstr ""
 
 #: templates/parts/content-none.php:2
-msgid ""
-"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
-"searching can help."
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
 #: templates/view-parts/comment-link.php:2
@@ -283,18 +399,45 @@ msgstr ""
 msgid " % Comments"
 msgstr ""
 
-#: templates/view-parts/main-header.php:16
-msgid "Toggle navigation"
+#: templates/view-parts/main-footer.php:2
+msgid "All Rights Reserved"
 msgstr ""
 
-#: templates/view-parts/pagination.php:4
-msgctxt "Previous post link"
-msgid "&laquo;"
+#: templates/view-parts/main-footer.php:4
+msgid "Footer menu"
 msgstr ""
 
-#: templates/view-parts/pagination.php:5
-msgctxt "Next post link"
-msgid "&raquo;"
+#: templates/view-parts/main-header.php:15
+#: templates/view-parts/navigation-mobile.php:2
+msgid "Navigation menu"
+msgstr ""
+
+#: templates/view-parts/navigation-mobile.php:10
+msgid "Close menu"
+msgstr ""
+
+#: templates/view-parts/navigation-mobile.php:14
+msgid "Mobile main menu"
+msgstr ""
+
+#: templates/view-parts/navigation-mobile.php:33
+msgid "My account"
+msgstr ""
+
+#: templates/view-parts/navigation-mobile.php:38
+msgid "Wishlist"
+msgstr ""
+
+#: templates/view-parts/pagination.php:1
+msgid "Post navigation"
+msgstr ""
+
+#: templates/view-parts/pagination.php:6
+msgid "Previous post"
+msgstr ""
+
+#: templates/view-parts/pagination.php:10
+msgid "Next post"
 msgstr ""
 
 #: templates/view-parts/single-comment.php:4
@@ -302,41 +445,20 @@ msgid "Pingback:"
 msgstr ""
 
 #: templates/view-parts/single-comment.php:4
-#: templates/view-parts/single-comment.php:22
+#: templates/view-parts/single-comment.php:25
 msgid "Edit"
 msgstr ""
 
-#: templates/view-parts/single-comment.php:13
-#, php-format
-msgid "%s <span class=\"says\">says:</span>"
+#: templates/view-parts/single-comment.php:16
+msgid "says:"
 msgstr ""
 
-#: templates/view-parts/single-comment.php:19
+#: templates/view-parts/single-comment.php:22
 #, php-format
 msgctxt "1: date, 2: time"
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: templates/view-parts/single-comment.php:26
+#: templates/view-parts/single-comment.php:29
 msgid "Your comment is awaiting moderation."
-msgstr ""
-
-#. Theme Name of the plugin/theme
-msgid "Waboot"
-msgstr ""
-
-#. Theme URI of the plugin/theme
-msgid "https://www.waboot.io"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "A WordPress general-purpose theme with a modular structure."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Waga team"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://www.waga.it"
 msgstr ""
