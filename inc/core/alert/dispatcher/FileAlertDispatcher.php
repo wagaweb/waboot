@@ -15,9 +15,9 @@ class FileAlertDispatcher extends AbstractAlertDispatcher
     /**
      * @param string $name
      * @param string $dispatchTo
-     * @param string|null $tz
+     * @param \DateTimeZone|null $tz
      */
-    public function __construct(string $name, string $dispatchTo, string $tz = null)
+    public function __construct(string $name, string $dispatchTo, ?\DateTimeZone $tz = null)
     {
         parent::__construct($name,$tz);
         $this->name = $name;
@@ -41,7 +41,7 @@ class FileAlertDispatcher extends AbstractAlertDispatcher
         } catch (\Exception $e) {
             throw new AlertDispatcherException($e->getMessage());
         }
-        $fileName = $now->format('Y-m-d_h-i_').sanitize_title($this->name).'.alerts';
+        $fileName = $now->format('Y-m-d_H-i_').sanitize_title($this->name).'.alerts';
         $filePath = $this->dispatchTo.'/'.$fileName;
         $r = file_put_contents($filePath,$fileContent,FILE_APPEND);
         if($r ===  false){

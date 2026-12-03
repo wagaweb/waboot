@@ -8,7 +8,7 @@ use Waboot\inc\core\mail\MailException;
 use Waboot\inc\core\utils\Dates;
 
 /**
- * @depecated
+ * @deprecated
  */
 class AlertDispatcher
 {
@@ -43,9 +43,9 @@ class AlertDispatcher
      * @param string $name
      * @param string $dispatchMethod
      * @param string $dispatchTo
-     * @param string|null $tz
+     * @param \DateTimeZone|null $tz
      */
-    public function __construct(string $name, string $dispatchMethod, string $dispatchTo, string $tz = null)
+    public function __construct(string $name, string $dispatchMethod, string $dispatchTo, ?\DateTimeZone $tz = null)
     {
         $this->name = $name;
         if(!\in_array($dispatchMethod,[self::DISPATCH_METHOD_FILE,self::DISPATCH_METHOD_EMAIL],true)){
@@ -53,12 +53,7 @@ class AlertDispatcher
         }
         $this->dispatchMethod = $dispatchMethod;
         $this->dispatchTo = $dispatchTo;
-        if(isset($tz)){
-            $timeZone = Dates::getDateTimeZoneFromString($tz);
-        }else{
-            $timeZone = Dates::getDefaultDateTimeZone();
-        }
-        $this->timeZone = $timeZone;
+        $this->timeZone = $tz ?? Dates::getDefaultDateTimeZone();
     }
 
     /**
@@ -116,7 +111,7 @@ class AlertDispatcher
                 } catch (\Exception $e) {
                     throw new AlertDispatcherException($e->getMessage());
                 }
-                $fileName = $now->format('Y-m-d_h-i_').sanitize_title($this->name).'.alerts';
+                $fileName = $now->format('Y-m-d_H-i_').sanitize_title($this->name).'.alerts';
                 $filePath = $this->dispatchTo.'/'.$fileName;
                 $r = file_put_contents($filePath,$fileContent,FILE_APPEND);
                 if($r ===  false){
