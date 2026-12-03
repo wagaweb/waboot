@@ -63,9 +63,14 @@ $colorFocus: #005FCC;
 }
 
 /* Fonts */
-$fontPrimary : 'Montserrat', sans-serif;
-$fontSecondary : 'Montserrat', sans-serif;
-$fontWeightNormal : 400;
-$fontWeightMedium : 500;
-$fontWeightSemiBold : 600;
-$fontWeightBold : 700;
+/* 'Inter Fallback' e' definita in _fonts.scss: stesse metriche, evita il salto durante lo swap */
+$fontStack:            'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$fontPrimary:          $fontStack;
+$fontSecondary:        $fontStack;
+
+$fontWeightNormal:     400;
+$fontWeightMedium:     500;
+$fontWeightSemiBold:   600;
+/* The checkout addon spells it this way */
+$fontWeightSemibold:   $fontWeightSemiBold;
+$fontWeightBold:       700;
