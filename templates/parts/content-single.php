@@ -1,18 +1,22 @@
 <?php if(is_singular('post')) : ?>
+
+    <?php do_action('waboot/article/header'); ?>
+
     <?php if(has_post_thumbnail()) : ?>
         <figure class="article__image">
-            <?php
-            $large_image_url = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
-            echo '<a href="' . $large_image_url[0] . '" title="' . the_title_attribute( 'echo=0' ) . '">';
-            echo get_the_post_thumbnail( get_the_id(), 'large', array( 'class' => 'img-responsive', 'title' => "" ) );
-            echo '</a>';
-            ?>
+            <?php echo get_the_post_thumbnail($post->ID, 'large', ['alt' => '']); ?>
+            <?php if($caption = get_the_post_thumbnail_caption()) : ?>
+                <figcaption><?php echo esc_html($caption); ?></figcaption>
+            <?php endif; ?>
         </figure>
     <?php endif ?>
+
     <div class="article__content">
         <?php the_content(); ?>
     </div>
-    <?php do_action( 'waboot/article/footer' ); ?>
+
+    <?php do_action('waboot/article/footer'); ?>
+
 <?php else : ?>
     <?php the_content(); ?>
 <?php endif; ?>

@@ -2,12 +2,16 @@
     <?php the_content(); ?>
     <?php do_action( 'waboot/article/footer' ); ?>
 <?php else : ?>
-    <article role="article" id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+    <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
         <div class="article__inner">
+        <?php \Waboot\inc\displayArticleCover(); ?>
             <div class="article__content">
-                <h2>
-                    <a title="<?php printf( esc_attr__( 'Link to %s', LANG_TEXTDOMAIN ), the_title_attribute( 'echo=0' ) ); ?>" rel="bookmark" href="<?php echo \Waboot\inc\getFilteredLinkPostContent( 'link' ); ?>" target="_blank">
+                <?php do_action('waboot/article/list/header'); ?>
+
+                <h2 class="article__title">
+                    <a rel="bookmark noopener" href="<?php echo \Waboot\inc\getFilteredLinkPostContent( 'link' ); ?>" target="_blank">
                     <?php the_title(); ?> &rarr;
+                        <span class="screen-reader-text"><?php _e('si apre in una nuova finestra', LANG_TEXTDOMAIN); ?></span>
                     </a>
                 </h2>
                 <?php echo \Waboot\inc\getFilteredLinkPostContent( 'post_content' ); ?>
