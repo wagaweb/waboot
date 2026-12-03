@@ -24,6 +24,12 @@ body {
   flex-grow: 1;
   padding-top: var(--header-height, 80px);
 
+  /* Riceve il focus dallo skip link, ma non è un controllo: niente anello */
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+
   &__grid {
     @include wbcontainer();
     /* Il titolo di pagina partiva a filo della testata fissa: serve respiro sopra e sotto */

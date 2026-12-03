@@ -43,6 +43,7 @@
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -58,12 +59,13 @@
   &:focus,
   &:focus-visible {
     position: fixed;
-    top: 10px;
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + 10px);
     left: 10px;
     z-index: 10000;
     width: auto;
     height: auto;
     clip: auto;
+    clip-path: none;
     margin: 0;
     padding: 10px 20px;
     background-color: $colorPrimary;
