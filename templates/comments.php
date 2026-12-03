@@ -17,8 +17,7 @@ if ( post_password_required() )
 		</h2>
 
 		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>
-			<nav id="comment__nav--above" class="comment__navigation" role="navigation">
-				<span class="screen-reader-text"><?php _e( 'Comment navigation', LANG_TEXTDOMAIN ); ?></span>
+			<nav id="comment__nav--above" class="comment__navigation" aria-label="<?php esc_attr_e( 'Comments navigation, top', LANG_TEXTDOMAIN ); ?>">
 				<ul class="pager">
 					<li class="previous"><?php previous_comments_link( __( '&laquo; Older Comments', LANG_TEXTDOMAIN ) ); ?></li>
 					<li class="next"><?php next_comments_link( __( 'Newer Comments &raquo;', LANG_TEXTDOMAIN ) ); ?></li>
@@ -36,8 +35,7 @@ if ( post_password_required() )
 		</ol><!-- .comment-list -->
 
 		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>
-			<nav id="comment__nav--below" class="comment__navigation" role="navigation">
-				<h2 class="screen-reader-text"><?php _e( 'Comment navigation', LANG_TEXTDOMAIN ); ?></h2>
+			<nav id="comment__nav--below" class="comment__navigation" aria-label="<?php esc_attr_e( 'Comments navigation, bottom', LANG_TEXTDOMAIN ); ?>">
 				<ul class="pager">
 					<li class="prev__link"><?php previous_comments_link( __( 'Older Comments &raquo;', LANG_TEXTDOMAIN ) ); ?></li>
 					<li class="next__link"><?php next_comments_link( __( '&laquo; Newer Comments', LANG_TEXTDOMAIN ) ); ?></li>
