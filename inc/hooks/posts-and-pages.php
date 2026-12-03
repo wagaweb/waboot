@@ -104,17 +104,24 @@ function displayCommentCount(): void
 /**
  * Display the main title of page
  */
-function displayTitle(){
+function displayTitle(): void {
+    if(is_404()) return;
+
     global $post;
     $page_type = Utilities::getCurrentPageType();
 
     $can_display_title = true;
+    $classes = '';
 
     if($page_type === Utilities::PAGE_TYPE_DEFAULT_HOME || $page_type === Utilities::PAGE_TYPE_BLOG_PAGE){
         $title = getIndexPageTitle();
         if(!isset($title)){
             //We are in the "default_home" case
             $title = apply_filters('waboot/blog/title','');
+        }
+        if(empty($title)){
+            $title = get_bloginfo('name');
+            $classes = 'screen-reader-text';
         }
     }elseif(is_search()){
         $title = sprintf( __( 'Search Results for: %s', LANG_TEXTDOMAIN ), '<span>' . get_search_query() . '</span>' );
@@ -137,7 +144,7 @@ function displayTitle(){
 
     $tpl_args = [
         'title' => $title,
-        'classes' => ''
+        'classes' => $classes
     ];
 
     if(is_archive()){
