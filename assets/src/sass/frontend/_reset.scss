@@ -1,35 +1,189 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-kerning: auto;
+}
+
+:root {
+  color-scheme: light;
 }
 
 html {
-  font-family: sans-serif;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: auto;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
 }
 
 img,
-video {
+svg,
+video,
+canvas,
+audio,
+iframe,
+picture {
+  max-width: 100%;
   vertical-align: middle;
 }
 
-figure {
-	height: auto;
-  max-width: 100%;
-  margin: 0;
-	padding: 0;
+img,
+svg,
+video,
+canvas {
+  height: auto;
 }
 
+figure {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
 
-@-webkit-viewport{width:device-width}
-@-moz-viewport{width:device-width}
-@-ms-viewport{width:device-width}
-@-o-viewport{width:device-width}
-@viewport{width:device-width}
+/* Safari toglie la semantica di lista quando list-style e' none: il role la riporta */
+:where(ul, ol)[role='list'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Senza, i controlli di modulo usano il default del browser: 13,3333px Arial */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button,
+select,
+summary,
+label,
+[type='button'],
+[type='submit'],
+[type='reset'],
+[type='checkbox'],
+[type='radio'] {
+  cursor: pointer;
+}
+
+/* Rete di sicurezza: specificita' (0,1,0), qualunque regola di componente vince su questa */
+:focus-visible {
+  outline: 3px solid $colorPrimary;
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background-color: $colorPrimary;
+  color: $colorWhite;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid $colorBorder;
+  margin: $gridGutter * 2 0;
+}
+
+/* Senza line-height: 0 apice e pedice allargano la riga che li contiene */
+sub,
+sup {
+  position: relative;
+  font-size: .75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -.25em;
+}
+
+sup {
+  top: -.5em;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1em;
+}
+
+/* WCAG 2.3.3 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: -1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* In alto contrasto i colori del tema spariscono: l'anello va ridichiarato con un colore di sistema */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 3px;
+  }
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .header,
+  .footer,
+  .skip-link,
+  .main__aside {
+    display: none !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  img,
+  tr,
+  blockquote,
+  pre {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+}

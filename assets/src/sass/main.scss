@@ -1,8 +1,9 @@
-@import "frontend/reset";
 @import "frontend/variables";
 @import "frontend/media-query";
-@import "frontend/grid";
+@import "frontend/reset";
 @import "frontend/typography";
+@import "frontend/components/fontawesome";
+@import "frontend/grid";
 @import "frontend/blog";
 @import "frontend/postsformat";
 @import "frontend/gutenberg";
@@ -13,14 +14,13 @@
 @import "frontend/components/tables";
 @import "frontend/components/buttons";
 @import "frontend/components/pagination";
+@import "frontend/components/comments";
 @import "frontend/components/gallery";
 @import "frontend/components/forms";
 @import "frontend/components/search";
 @import "frontend/components/carousel";
-@import "frontend/components/fontawesome";
 @import "frontend/components/venobox";
 
-@import "frontend/global";
 @import "frontend/header";
 @import "frontend/navigation";
 @import "frontend/aside";

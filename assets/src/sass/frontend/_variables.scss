@@ -1,13 +1,17 @@
-/* BreakPoints */
-$xlarge: 1200px;
-$large: 992px;
-$medium: 768px;
-$small: 480px;
-$xsmall: 320px;
+/* Breakpoints */
+$xxsmall: 320px;
+$xsmall:  480px;
+$small:   600px;
+$medium:  768px;
+$large:   992px;
+$xlarge:  1200px;
+$xxlarge: 1400px;
+
 
 /* Grid */
 $containerWidth: 1400px;
-$gridGutter: 20px;
+$gridGutter:     20px;
+
 
 /* Colors — brand */
 $colorPrimary:         #085CF0;
@@ -59,4 +63,6 @@ $colorFocus: #005FCC;
 $fontPrimary : 'Montserrat', sans-serif;
 $fontSecondary : 'Montserrat', sans-serif;
 $fontWeightNormal : 400;
+$fontWeightMedium : 500;
+$fontWeightSemiBold : 600;
 $fontWeightBold : 700;
