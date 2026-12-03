@@ -1,6 +1,3 @@
-/* Ordine crescente: serve a only() per trovare il breakpoint successivo */
-$breakpointScale: ($xxsmall, $xsmall, $small, $medium, $large, $xlarge, $xxlarge);
-
 @mixin up($breakpoint) {
   @media screen and (min-width: $breakpoint) {
     @content;
@@ -21,6 +18,8 @@ $breakpointScale: ($xxsmall, $xsmall, $small, $medium, $large, $xlarge, $xxlarge
 
 /* Sull'ultimo breakpoint della scala degrada a up(): non esiste un limite superiore */
 @mixin only($breakpoint) {
+  /* Ascending order: the loop below takes the first breakpoint above $breakpoint */
+  $breakpointScale: ($xxsmall, $xsmall, $small, $medium, $large, $xlarge, $xxlarge);
   $next: null;
 
   @each $bp in $breakpointScale {

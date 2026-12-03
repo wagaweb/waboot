@@ -24,17 +24,20 @@ $colorSecondary:       $colorPrimary;
 
 
 /* Colors — neutrals */
+/* $colorBorder stays >= 3:1 on every light grey below (WCAG 1.4.11) */
 $colorWhite:           #FFFFFF;
-$colorText:            #171D2B;
+$colorBlack:           #000000;
+$colorText:            #212121;
 $colorGreyDarkest:     #2C3344;
 $colorGreyDark:        #454C5F;
-$colorGrey:            #5D6679;
-$colorBorder:          #89909F;
-$colorGreyLight:       #EAEBEE;
-$colorGreyLightest:    #F7F8F9;
+$colorGrey:            #5C6475;
+$colorBorder:          #7A8291;
+$colorGreyLight:       #E3E6EA;
+$colorGreyLightest:    #F1F3F6;
 
 
 /* Colors — status */
+/* Base colours are fills only: use the Dark variant for text */
 $colorSuccess:         #6DBF73;
 $colorSuccessDark:     #377E3D;
 $colorSuccessLight:    #EDF7EE;
@@ -61,4 +64,6 @@ $fontSecondary:        $fontStack;
 $fontWeightNormal:     400;
 $fontWeightMedium:     500;
 $fontWeightSemiBold:   600;
+/* The checkout addon spells it this way */
+$fontWeightSemibold:   $fontWeightSemiBold;
 $fontWeightBold:       700;

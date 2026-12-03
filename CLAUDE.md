@@ -815,18 +815,18 @@ large text and for non-text UI (WCAG 1.4.11); AAA needs 7:1.
 
 `$colorSecondary` is an alias of `$colorPrimary`, not a second brand colour.
 
-**Neutrals** — tinted towards the primary's hue (218°) rather than pure grey, so they sit with the
-blue instead of fighting it.
+**Neutrals** — Exe Digital's values; `$colorBorder` is an a11y addition.
 
 | token | value | on white | notes |
 |---|---|---|---|
-| `$colorText` | `#171D2B` | 16.84:1 | AAA. Not `#000`: pure black on white (21:1) is more contrast than text needs and reads as glare on long passages |
+| `$colorText` | `#212121` | 16.10:1 | AAA |
+| `$colorBlack` | `#000000` | 21:1 | used by the `checkout` addon; prefer `$colorText` for text |
 | `$colorGreyDarkest` | `#2C3344` | 12.62:1 | AAA |
-| `$colorGreyDark` | `#454C5F` | 8.56:1 | AAA |
-| `$colorGrey` | `#5D6679` | 5.77:1 | AA. Also 4.84:1 on `$colorGreyLight` and 5.42:1 on `$colorGreyLightest` |
-| `$colorBorder` | `#89909F` | 3.20:1 | AA for **non-text** only. 3.01:1 on `$colorGreyLightest` |
-| `$colorGreyLight` | `#EAEBEE` | — | background only |
-| `$colorGreyLightest` | `#F7F8F9` | — | background only |
+| `$colorGreyDark` | `#454C5F` | 8.56:1 | AAA. 6.84:1 on `$colorGreyLight` |
+| `$colorGrey` | `#5C6475` | 5.94:1 | AA. Also 5.34:1 on `$colorGreyLightest` and 4.75:1 on `$colorGreyLight` |
+| `$colorBorder` | `#7A8291` | 3.87:1 | AA for **non-text** only. 3.48:1 on `$colorGreyLightest`, 3.09:1 on `$colorGreyLight` |
+| `$colorGreyLight` | `#E3E6EA` | — | background only. `$colorPrimary` text on it is 4.41:1: **fails** |
+| `$colorGreyLightest` | `#F1F3F6` | — | background only |
 
 **Status — this is the part that bites.** The four base colours are fills, *not* text colours:
 
