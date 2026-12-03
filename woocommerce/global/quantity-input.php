@@ -27,7 +27,7 @@ $label = !empty($args['product_name']) ? sprintf(esc_html__('%s quantity', 'wooc
     <?php if(!$readonly): ?>
         <button type="button" class="quantity__step quantity__step--down" data-quantity-step="-1"
                 aria-controls="<?php echo esc_attr($input_id); ?>"
-                aria-label="<?php esc_attr_e('Diminuisci la quantità', LANG_TEXTDOMAIN); ?>" hidden>
+                aria-label="<?php esc_attr_e('Decrease quantity', LANG_TEXTDOMAIN); ?>" hidden>
             <span aria-hidden="true">&minus;</span>
         </button>
     <?php endif; ?>
@@ -57,7 +57,7 @@ $label = !empty($args['product_name']) ? sprintf(esc_html__('%s quantity', 'wooc
     <?php if(!$readonly): ?>
         <button type="button" class="quantity__step quantity__step--up" data-quantity-step="1"
                 aria-controls="<?php echo esc_attr($input_id); ?>"
-                aria-label="<?php esc_attr_e('Aumenta la quantità', LANG_TEXTDOMAIN); ?>" hidden>
+                aria-label="<?php esc_attr_e('Increase quantity', LANG_TEXTDOMAIN); ?>" hidden>
             <span aria-hidden="true">&plus;</span>
         </button>
     <?php endif; ?>

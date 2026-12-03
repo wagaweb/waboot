@@ -20,7 +20,7 @@ add_action('woocommerce_before_single_product_summary',function(){
 
 //Le immagini della galleria uscivano con alt="" (vuoto, non assente): per uno screen reader sono
 //decorative. Ripiego sul nome del prodotto più la posizione; se l'alt in libreria c'è, vince quello.
-add_filter('wp_get_attachment_image_attributes', function($attr, $attachment){
+add_filter('wp_get_attachment_image_attributes', function($attr, $attachment): array {
     if(!is_singular('product') || !empty($attr['alt'])){
         return $attr;
     }
@@ -39,7 +39,7 @@ add_filter('wp_get_attachment_image_attributes', function($attr, $attachment){
 
     $attr['alt'] = \count($images) > 1
         /* translators: 1: product name, 2: image position, 3: number of images */
-        ? sprintf(__('%1$s — immagine %2$d di %3$d', LANG_TEXTDOMAIN), $product->get_name(), $position + 1, \count($images))
+        ? sprintf(__('%1$s — image %2$d of %3$d', LANG_TEXTDOMAIN), $product->get_name(), $position + 1, \count($images))
         : $product->get_name();
 
     return $attr;
@@ -109,7 +109,7 @@ add_action( 'woocommerce_single_product_summary', function(){
 
 //È un <button> e non un link: apre una finestra nella stessa pagina. modal.js gli dà
 //aria-haspopup/aria-expanded e gestisce focus ed Esc.
-add_action('woocommerce_after_add_to_cart_form', function(){
+add_action('woocommerce_after_add_to_cart_form', function(): void {
     if(!\function_exists('Waboot\addons\packages\sizeguide\getProductSizeGuide')){
         return;
     }
@@ -119,7 +119,7 @@ add_action('woocommerce_after_add_to_cart_form', function(){
     ?>
     <button type="button" class="sizeguide__toggle">
         <i class="fal fa-ruler" aria-hidden="true"></i>
-        <span class="sizeguide__toggle-label"><?php esc_html_e('Guida alle taglie', LANG_TEXTDOMAIN); ?></span>
+        <span class="sizeguide__toggle-label"><?php esc_html_e('Size Guide', LANG_TEXTDOMAIN); ?></span>
     </button>
     <?php
 }, 40);

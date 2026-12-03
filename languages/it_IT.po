@@ -1,51 +1,35 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Waboot\n"
-"POT-Creation-Date: 2021-03-22 11:01+0100\n"
-"PO-Revision-Date: 2021-03-22 11:05+0100\n"
+"Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-03-22 11:01+0100\n"
+"PO-Revision-Date: 2021-03-22 11:05+0100\n"
+"Language: it_IT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 2.4.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: style.css\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;"
-"_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 "X-Poedit-SearchPathExcluded-2: node_modules\n"
 
-#: addons/packages/attributes/templates/attributes-size.php:3
-msgid "Size"
-msgstr "Taglia"
-
-#: addons/packages/checkout/bootstrap.php:15
+#: addons/packages/checkout/hooks/coupons.php:14
+#: woocommerce/loop/orderby.php:38
 msgid "Apply"
 msgstr "Applica"
 
-#: addons/packages/checkout/bootstrap.php:18
+#: addons/packages/checkout/hooks/coupons.php:17
 msgid "Applica"
 msgstr "Applica"
-
-#: addons/packages/checkout/templates/login-step.php:1
-msgid "Login"
-msgstr "Accedi"
-
-#: addons/packages/checkout/templates/login-step.php:5
-msgid "Already have an account?"
-msgstr "Hai già un account?"
-
-#: addons/packages/checkout/templates/login-step.php:16
-msgid "Is this the first time that you purchase?"
-msgstr "È la prima volta che acquisti?"
 
 #: addons/packages/checkout/templates/thankyou-order-buttons.php:2
 msgid "Go to Homepage"
@@ -59,6 +43,8 @@ msgstr "Torna allo Shop"
 #: addons/packages/sizeguide/bootstrap.php:28
 #: addons/packages/sizeguide/bootstrap.php:29
 #: addons/packages/sizeguide/bootstrap.php:30
+#: addons/packages/sizeguide/templates/size-guide-modal.php:5
+#: inc/hooks/woocommerce/woocommerce-product.php:122
 msgid "Size Guide"
 msgstr "Guida alle taglie"
 
@@ -76,7 +62,7 @@ msgstr "Aggiungi una nuova guida alle taglie"
 
 #: addons/packages/sizeguide/bootstrap.php:33
 #: templates/view-parts/single-comment.php:4
-#: templates/view-parts/single-comment.php:22
+#: templates/view-parts/single-comment.php:25
 msgid "Edit"
 msgstr "Modifica"
 
@@ -120,6 +106,7 @@ msgid "Error locating %s for inclusion"
 msgstr "Errore nell’individuazione %s dell’inclusione"
 
 #: inc/hooks/init.php:57
+#: templates/view-parts/main-header.php:19
 msgid "Main Menu"
 msgstr "Menu principale"
 
@@ -131,21 +118,16 @@ msgstr "Menu Mobile"
 msgid "Bottom Menu"
 msgstr "Menu inferiore"
 
-#: inc/hooks/posts-and-pages.php:39
+#: inc/hooks/posts-and-pages.php:127
 #, php-format
 msgid "Search Results for: %s"
 msgstr "Risultati della ricerca per: %s"
 
-#: inc/hooks/posts-and-pages.php:91
+#: inc/hooks/posts-and-pages.php:193
 #, php-format
 msgctxt "Relative date output for entry footer"
 msgid "%s ago"
 msgstr "%s fa"
-
-#: inc/hooks/posts-and-pages.php:102
-#, php-format
-msgid "View all posts by %s"
-msgstr "Visualizza tutti i post di %s"
 
 #: inc/template-functions.php:15
 msgid "Header"
@@ -209,6 +191,7 @@ msgstr "L'area principale dei widget visualizzata nel footer."
 msgid "Year: %s"
 msgstr "Anno: %s"
 
+#. translators: Yearly archive title. 1: Year
 #: inc/template-functions.php:85
 msgctxt "yearly archives date format"
 msgid "Y"
@@ -220,6 +203,7 @@ msgstr "Y"
 msgid "Month: %s"
 msgstr "Mese: %s"
 
+#. translators: Monthly archive title. 1: Month name and year
 #: inc/template-functions.php:88
 msgctxt "monthly archives date format"
 msgid "F Y"
@@ -231,6 +215,7 @@ msgstr "F Y"
 msgid "Day: %s"
 msgstr "Giorno: %s"
 
+#. translators: Daily archive title. 1: Date
 #: inc/template-functions.php:91
 msgctxt "daily archives date format"
 msgid "F j, Y"
@@ -290,12 +275,8 @@ msgid "Oops! That page can&rsquo;t be found."
 msgstr "Oops! Pagina non trovata."
 
 #: templates/404.php:8
-msgid ""
-"It looks like nothing was found at this location. Maybe try a search or one "
-"of the links below?"
-msgstr ""
-"Sembra che non sia stato trovato nulla in questa posizione. Forse provare "
-"una ricerca o uno dei link qui sotto?"
+msgid "It looks like nothing was found at this location. Maybe try a search or one of the links below?"
+msgstr "Sembra che non sia stato trovato nulla in questa posizione. Forse provare una ricerca o uno dei link qui sotto?"
 
 #: templates/404.php:10
 msgid "Let's return to the"
@@ -309,54 +290,43 @@ msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
 msgstr[0] "Un commento su &ldquo;%2$s&rdquo;"
 msgstr[1] "%1$s commenti su &ldquo;%2$s&rdquo;"
 
-#: templates/comments.php:21 templates/comments.php:40
-msgid "Comment navigation"
-msgstr "Navigazione commenti"
-
-#: templates/comments.php:23
+#: templates/comments.php:22
 msgid "&laquo; Older Comments"
 msgstr "&laquo; Commenti più vecchi"
 
-#: templates/comments.php:24
+#: templates/comments.php:23
 msgid "Newer Comments &raquo;"
 msgstr "Commenti più recenti &raquo;"
 
-#: templates/comments.php:42
+#: templates/comments.php:40
 msgid "Older Comments &raquo;"
 msgstr "Commenti più vecchi &raquo;"
 
-#: templates/comments.php:43
+#: templates/comments.php:41
 msgid "&laquo; Newer Comments"
 msgstr "&laquo; Commenti più recenti"
 
-#: templates/comments.php:53
+#: templates/comments.php:51
 msgid "Comments are closed."
 msgstr "I commenti sono chiusi."
 
-#: templates/parts/content-audio.php:12 templates/parts/content-gallery.php:11
-#: templates/parts/content-quote.php:12 templates/parts/content-search.php:14
-#: templates/parts/content-video.php:17 templates/parts/content.php:15
+#: templates/parts/content-audio.php:19
+#: templates/parts/content-gallery.php:18
+#: templates/parts/content-quote.php:21
+#: templates/parts/content-search.php:15
+#: templates/parts/content-video.php:24
+#: templates/parts/content.php:17
 #: templates/view-parts/entry-content.php:4
 msgid "Continue reading"
 msgstr "Leggi tutto"
-
-#: templates/parts/content-image.php:12 templates/parts/content-link.php:9
-#: templates/parts/content-search.php:5 templates/parts/content.php:5
-#, php-format
-msgid "Link to %s"
-msgstr "Link a %s"
 
 #: templates/parts/content-none.php:1
 msgid "Nothing Found"
 msgstr "Nessun risultato"
 
 #: templates/parts/content-none.php:2
-msgid ""
-"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
-"searching can help."
-msgstr ""
-"Sembra che non possiamo trovare quello che stai cercando. Forse la ricerca "
-"ti pu&ograve; aiutare."
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr "Sembra che non possiamo trovare quello che stai cercando. Forse la ricerca ti pu&ograve; aiutare."
 
 #: templates/view-parts/comment-link.php:2
 #: templates/view-parts/entry-comment-link.php:2
@@ -373,25 +343,13 @@ msgstr " 1 Commento"
 msgid " % Comments"
 msgstr " % Commenti"
 
-#: templates/view-parts/main-header.php:16
-msgid "Toggle navigation"
-msgstr "Navigazione Toggle"
-
-#: templates/view-parts/pagination.php:4
-msgctxt "Previous post link"
-msgid "&laquo;"
-msgstr "&laquo;"
-
-#: templates/view-parts/pagination.php:5
-msgctxt "Next post link"
-msgid "&raquo;"
-msgstr "&raquo;"
-
-#: templates/view-parts/sidesearch.php:6
+#: templates/view-parts/sidesearch.php:15
 msgid "Search &hellip;"
 msgstr "Cerca &hellip;"
 
-#: templates/view-parts/sidesearch.php:7
+#: templates/view-parts/main-header.php:41
+#: templates/view-parts/sidesearch.php:13
+#: templates/view-parts/sidesearch.php:19
 msgid "Search"
 msgstr "Cerca"
 
@@ -399,59 +357,886 @@ msgstr "Cerca"
 msgid "Pingback:"
 msgstr "Pingback:"
 
-#: templates/view-parts/single-comment.php:13
-#, php-format
-
-#: templates/view-parts/single-comment.php:19
+#: templates/view-parts/single-comment.php:22
 #, php-format
 msgctxt "1: date, 2: time"
 msgid "%1$s at %2$s"
 msgstr "%1$s a %2$s"
 
-#: templates/view-parts/single-comment.php:26
+#: templates/view-parts/single-comment.php:29
 msgid "Your comment is awaiting moderation."
 msgstr "Il tuo commento è in attesa di moderazione."
 
-#. Theme Name of the plugin/theme
+#. Theme Name of the theme
+#: style.css
 msgid "Waboot"
 msgstr ""
 
-#. Theme URI of the plugin/theme
+#. Theme URI of the theme
+#: style.css
 msgid "https://www.waboot.io"
 msgstr ""
 
-#. Description of the plugin/theme
+#. Description of the theme
+#: style.css
 msgid "A WordPress general-purpose theme with a modular structure."
 msgstr ""
 
-#. Author of the plugin/theme
+#. Author of the theme
+#: style.css
 msgid "Waga team"
 msgstr "Waga team"
 
-#. Author URI of the plugin/theme
+#. Author URI of the theme
+#: style.css
 msgid "https://www.waga.it"
 msgstr "https://www.waga.it"
 
-#: templates/comments.php:58
+#: templates/comments.php:56
 msgid "Required fields are marked"
 msgstr "I campi obbligatori sono contrassegnati con"
 
-#: templates/comments.php:59
+#: templates/comments.php:57
 msgid "Comment"
 msgstr "Commento"
 
-#: templates/comments.php:61
+#: templates/comments.php:59
 msgid "Name"
 msgstr "Nome"
 
-#: templates/comments.php:62
+#: templates/comments.php:60
 msgid "Email"
 msgstr "Email"
 
-#: templates/comments.php:63
+#: templates/comments.php:61
 msgid "Website"
 msgstr "Sito web"
 
-#: templates/view-parts/single-comment.php:14
-msgid "dice:"
+#: addons/packages/cart/templates/minicart.php:3
+#: inc/hooks/assets.php:87
+#: templates/view-parts/main-header.php:55
+msgid "Cart"
+msgstr "Carrello"
+
+#: addons/packages/cart/templates/minicart.php:7
+#: inc/hooks/assets.php:86
+msgid "Close cart"
+msgstr "Chiudi carrello"
+
+#: addons/packages/checkout/functions.php:33
+msgid "If you have a coupon code, please apply it below."
+msgstr ""
+
+#: addons/packages/checkout/functions.php:35
+msgid "Coupon:"
+msgstr ""
+
+#: addons/packages/checkout/functions.php:36
+msgid "Coupon code"
+msgstr ""
+
+#: addons/packages/checkout/functions.php:39
+msgid "Apply coupon"
+msgstr ""
+
+#: addons/packages/checkout/hooks/fields.php:91
+#: addons/packages/invoicing/backend.php:103
+msgid "Customer Type"
+msgstr "Tipo di cliente"
+
+#: addons/packages/checkout/hooks/fields.php:96
+msgid "Private"
+msgstr "Privato"
+
+#: addons/packages/checkout/hooks/fields.php:97
+msgid "Company"
+msgstr "Società"
+
+#: addons/packages/checkout/hooks/layout.php:16
+msgid "Order review"
+msgstr ""
+
+#: addons/packages/invoicing/backend.php:109
+#: addons/packages/invoicing/templates/order-custom-meta.php:3
+msgid "Company name"
+msgstr "Ragione sociale"
+
+#: addons/packages/invoicing/backend.php:115
+#: addons/packages/invoicing/templates/order-custom-meta.php:4
+msgid "VAT"
+msgstr "Partita IVA"
+
+#: addons/packages/invoicing/backend.php:120
+#: addons/packages/invoicing/Validator.php:28
+msgid "Fiscal code"
+msgstr "Codice fiscale"
+
+#: addons/packages/invoicing/frontend.php:76
+msgctxt "WC Field"
+msgid "Request invoice"
+msgstr "Richiedi la fattura"
+
+#: addons/packages/invoicing/frontend.php:85
+#: addons/packages/invoicing/frontend.php:100
+msgctxt "WC Field"
+msgid "Customer type"
+msgstr "Tipo di cliente"
+
+#: addons/packages/invoicing/frontend.php:115
+msgctxt "WC Field"
+msgid "VAT"
+msgstr "Partita IVA"
+
+#: addons/packages/invoicing/frontend.php:127
+msgctxt "WC Field"
+msgid "Fiscal code"
+msgstr "Codice fiscale"
+
+#: addons/packages/invoicing/frontend.php:136
+msgctxt "WC Field"
+msgid "Recipient code"
+msgstr "Codice destinatario"
+
+#: addons/packages/invoicing/frontend.php:144
+msgctxt "WC Field"
+msgid "PEC"
+msgstr "PEC"
+
+#: addons/packages/invoicing/frontend.php:152
+msgctxt "WC Field"
+msgid "My VAT is VIES Valid"
+msgstr "La mia partita IVA è registrata nel VIES"
+
+#: addons/packages/invoicing/frontend.php:292
+#, php-format
+msgctxt "WC Validation Message"
+msgid "%s is required."
+msgstr "%s è obbligatorio."
+
+#: addons/packages/invoicing/frontend.php:293
+#: addons/packages/invoicing/templates/order-custom-meta.php:2
+msgid "Customer type"
+msgstr "Tipo di cliente"
+
+#: addons/packages/invoicing/frontend.php:338
+#, php-format
+msgctxt "WC Validation Message"
+msgid "%s is not valid."
+msgstr "%s non è valido."
+
+#: addons/packages/invoicing/frontend.php:339
+#: addons/packages/invoicing/templates/order-custom-meta.php:5
+msgid "Fiscal Code"
+msgstr "Codice fiscale"
+
+#: addons/packages/invoicing/frontend.php:367
+#, php-format
+msgid "%s is a required field."
+msgstr ""
+
+#: addons/packages/invoicing/frontend.php:367
+#: addons/packages/invoicing/frontend.php:382
+msgid "VAT Number"
+msgstr "Partita IVA"
+
+#: addons/packages/invoicing/frontend.php:381
+#, php-format
+msgctxt "WC Validation Message"
+msgid "%s is not a valid."
+msgstr "%s non è valido."
+
+#: addons/packages/invoicing/frontend.php:432
+msgid "Fiscal code is not valid"
+msgstr "Il codice fiscale non è valido"
+
+#: addons/packages/invoicing/frontend.php:456
+#: addons/packages/invoicing/frontend.php:463
+msgid "No valid VAT provided"
+msgstr "Partita IVA non valida"
+
+#: addons/packages/invoicing/template-functions.php:40
+msgctxt "WC Field"
+msgid "Private"
+msgstr "Privato"
+
+#: addons/packages/invoicing/template-functions.php:43
+msgctxt "WC Field"
+msgid "Company"
+msgstr "Società"
+
+#: addons/packages/invoicing/templates/order-custom-meta.php:6
+msgid "Recipient code"
+msgstr "Codice destinatario"
+
+#: addons/packages/invoicing/templates/order-custom-meta.php:7
+msgid "PEC"
+msgstr "PEC"
+
+#: addons/packages/invoicing/Validator.php:27
+#, php-format
+msgctxt "WC Field Validation"
+msgid "%s is required"
+msgstr "%s è obbligatorio"
+
+#: addons/packages/invoicing/Validator.php:34
+#, php-format
+msgctxt "WC Field Validation"
+msgid "%s. Must have 16 character."
+msgstr "%s. Deve avere 16 caratteri."
+
+#: addons/packages/invoicing/Validator.php:35
+msgctxt "WC Field Validation"
+msgid "Incorrect fiscal code length"
+msgstr "Lunghezza del codice fiscale errata"
+
+#: addons/packages/invoicing/Validator.php:42
+#, php-format
+msgctxt "WC Field Validation"
+msgid "%s. Only letters and numbers are valid."
+msgstr "%s. Sono ammessi solo lettere e numeri."
+
+#: addons/packages/invoicing/Validator.php:43
+#: addons/packages/invoicing/Validator.php:99
+#: addons/packages/invoicing/Validator.php:109
+msgctxt "WC Field Validation"
+msgid "Invalid fiscal code"
+msgstr "Codice fiscale non valido"
+
+#: addons/packages/invoicing/Validator.php:98
+#, php-format
+msgctxt "WC Field Validation"
+msgid "%s. Wrong control code detected."
+msgstr "%s. Il carattere di controllo non è corretto."
+
+#: addons/packages/invoicing/Validator.php:108
+#, php-format
+msgctxt "WC Field Validation"
+msgid "%s. Unexpected error occurred. Please contact the administration."
+msgstr "%s. Si è verificato un errore imprevisto. Contatta l'amministrazione."
+
+#: addons/packages/manage_personal_data/bootstrap.php:23
+#, php-format
+msgctxt "manage_personal_data"
+msgid "An error occured processing your request: %s"
+msgstr "Si è verificato un errore durante l'elaborazione della richiesta: %s"
+
+#: addons/packages/manage_personal_data/bootstrap.php:28
+msgctxt "manage_personal_data"
+msgid "Your request has been inserted successfully. You will get notified when it gets processed."
+msgstr "La richiesta è stata registrata. Riceverai una notifica quando verrà elaborata."
+
+#: addons/packages/manage_personal_data/bootstrap.php:64
+msgctxt "manage_personal_data"
+msgid "Erase your data"
+msgstr "Cancella i tuoi dati"
+
+#: addons/packages/manage_personal_data/bootstrap.php:65
+msgctxt "manage_personal_data"
+msgid "Export your data"
+msgstr "Esporta i tuoi dati"
+
+#: addons/packages/product_gallery/templates/productGallery.php:9
+msgid "Product image gallery"
+msgstr "Galleria immagini prodotto"
+
+#. translators: %1$s: current image number, %2$s: total images
+#: addons/packages/product_gallery/templates/productGallery.php:27
+#, php-format
+msgid "Zoom image %1$s of %2$s"
+msgstr "Ingrandisci immagine %1$s di %2$s"
+
+#. translators: %1$s: image number, %2$s: total
+#: addons/packages/product_gallery/templates/productGallery.php:46
+#, php-format
+msgid "Image %1$s of %2$s"
+msgstr "Immagine %1$s di %2$s"
+
+#: addons/packages/product_gallery/templates/productGallery.php:68
+msgid "Zoom image"
+msgstr "Ingrandisci immagine"
+
+#: addons/packages/sizeguide/templates/size-guide-modal.php:8
+msgid "Close"
+msgstr "Chiudi"
+
+#: header.php:13
+msgid "Skip to content"
+msgstr "Vai al contenuto"
+
+#: inc/feeds/functions.php:13
+msgid "No feeds found"
+msgstr "Nessun feed trovato"
+
+#: inc/feeds/functions.php:15
+msgid "Registered feeds"
+msgstr "Feed registrati"
+
+#: inc/feeds/hooks.php:21
+#: inc/feeds/hooks.php:40
+msgid "Exclude from feeds"
+msgstr "Escludi dai feed"
+
+#: inc/feeds/hooks.php:104
+#: inc/feeds/hooks.php:134
+msgctxt "WaWoo Feeds"
+msgid "Google Product Category"
+msgstr "Categoria prodotto Google"
+
+#: inc/feeds/hooks.php:108
+#: inc/feeds/hooks.php:141
+msgctxt "WaWoo Feeds"
+msgid "Specify a custom category mapping for this term"
+msgstr "Indica una categoria personalizzata per questo termine"
+
+#: inc/feeds/hooks.php:117
+msgid "Google Shipping Label"
+msgstr "Etichetta di spedizione Google"
+
+#: inc/feeds/hooks.php:121
+#: inc/feeds/hooks.php:158
+msgctxt "WaWoo Feeds"
+msgid "Specify a custom shipping label for this term"
+msgstr "Indica un'etichetta di spedizione personalizzata per questo termine"
+
+#: inc/feeds/hooks.php:151
+msgctxt "WaWoo Feeds"
+msgid "Google Shipping Label"
+msgstr "Etichetta di spedizione Google"
+
+#: inc/hooks/assets.php:81
+msgid "open submenu"
+msgstr "apri sottomenu"
+
+#: inc/hooks/assets.php:82
+msgid "Back to previous level"
+msgstr "Torna al livello precedente"
+
+#: inc/hooks/assets.php:83
+msgid "Previous slide"
+msgstr "Diapositiva precedente"
+
+#: inc/hooks/assets.php:84
+msgid "Next slide"
+msgstr "Diapositiva successiva"
+
+#: inc/hooks/assets.php:85
+#, php-format
+msgid "Slide %1$s of %2$s"
+msgstr "Diapositiva %1$s di %2$s"
+
+#: inc/hooks/assets.php:88
+#, php-format
+msgid "1 product added. %s products shown."
+msgstr "1 prodotto aggiunto. %s prodotti mostrati."
+
+#: inc/hooks/assets.php:89
+#, php-format
+msgid "%1$s products added. %2$s products shown."
+msgstr "%1$s prodotti aggiunti. %2$s prodotti mostrati."
+
+#: inc/hooks/assets.php:90
+msgid "These are all the available products."
+msgstr "Sono tutti i prodotti disponibili."
+
+#: inc/hooks/assets.php:91
+msgid "Loading failed. Use the page numbers below."
+msgstr "Caricamento non riuscito. Usa i numeri di pagina qui sotto."
+
+#. translators: 1: products shown, 2: total products
+#: inc/hooks/assets.php:93
+#, php-format
+msgid "Showing 1-%1$s of %2$s results"
+msgstr "Visualizzazione di 1-%1$s di %2$s risultati"
+
+#. translators: %s: total products
+#: inc/hooks/assets.php:95
+#, php-format
+msgid "Showing all %s results"
+msgstr "Visualizzazione di tutti i %s risultati"
+
+#: inc/hooks/hooks.php:43
+msgid "forbidden - number in author name not allowed = "
+msgstr "vietato - numeri non ammessi nel nome dell'autore = "
+
+#: inc/hooks/hooks.php:82
+msgid "<strong>ERROR</strong>: Invalid username/password combination."
+msgstr "<strong>ERRORE</strong>: combinazione di nome utente e password non valida."
+
+#: inc/hooks/hooks.php:85
+msgid "Password Lost and Found"
+msgstr ""
+
+#: inc/hooks/hooks.php:86
+msgid "Lost Password"
+msgstr ""
+
+#: inc/hooks/hooks.php:95
+msgid "No feed available, please visit the homepage!"
+msgstr ""
+
+#: inc/hooks/init.php:108
+msgid "No DB connection"
+msgstr ""
+
+#: inc/hooks/posts-and-pages.php:52
+msgid "Featured"
+msgstr "In evidenza"
+
+#. translators: %d: minuti di lettura stimati
+#: inc/hooks/posts-and-pages.php:81
+#, php-format
+msgid "%d minute read"
+msgid_plural "%d minutes read"
+msgstr[0] "%d minuto di lettura"
+msgstr[1] "%d minuti di lettura"
+
+#. translators: %d: numero di commenti
+#: inc/hooks/posts-and-pages.php:98
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] "%d commento"
+msgstr[1] "%d commenti"
+
+#: inc/hooks/woocommerce/addresses.php:35
+#: inc/hooks/woocommerce/addresses.php:46
+msgid "Address name"
+msgstr "Nome dell'indirizzo"
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:40
+#: inc/hooks/woocommerce/woocommerce-coupon.php:256
+msgid "Include"
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:41
+#: inc/hooks/woocommerce/woocommerce-coupon.php:257
+msgid "Exclude"
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:78
+#: inc/hooks/woocommerce/woocommerce-coupon.php:128
+msgid "Taxonomy"
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:79
+msgid "Product taxonomies that the coupon will be applicable for, or its availability in the cart in order for the \"Fixed cart discount\" to be applied, based on whether the taxonomies are included or excluded. All the taxonomies selected here, should be valid, for this coupon to be valid."
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:86
+#: inc/hooks/woocommerce/woocommerce-coupon.php:89
+#: inc/hooks/woocommerce/woocommerce-coupon.php:169
+msgid "Add taxonomy restriction"
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:129
+msgid "Product taxonomies that the coupon will be applicable for, or its availability in the cart in order for the \"Fixed cart discount\" to be applied, based on whether the taxonomies are included or excluded."
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:175
+msgid "Remove taxonomy restriction"
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:640
+msgid "Sorry, this coupon is not applicable to selected products."
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:678
+#, php-format
+msgid "Sorry, this coupon is not applicable to the %1$s: %2$s."
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-coupon.php:682
+msgid "product"
+msgid_plural "products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: rating in stars
+#: inc/hooks/woocommerce/woocommerce-filters.php:209
+#: inc/hooks/woocommerce/woocommerce-filters.php:926
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d stella"
+msgstr[1] "%d stelle"
+
+#. translators: %s: formatted price
+#: inc/hooks/woocommerce/woocommerce-filters.php:213
+#, php-format
+msgid "From %s"
+msgstr "Da %s"
+
+#. translators: %s: formatted price
+#: inc/hooks/woocommerce/woocommerce-filters.php:217
+#, php-format
+msgid "Up to %s"
+msgstr "Fino a %s"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:253
+msgid "On sale only"
+msgstr "Solo in offerta"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:254
+msgid "In stock only"
+msgstr "Solo disponibili"
+
+#. translators: %d: number of products
+#: inc/hooks/woocommerce/woocommerce-filters.php:682
+#: inc/hooks/woocommerce/woocommerce-filters.php:754
+#: inc/hooks/woocommerce/woocommerce-filters.php:933
+#: inc/hooks/woocommerce/woocommerce-filters.php:974
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d prodotto"
+msgstr[1] "%d prodotti"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:700
+msgid "Category"
+msgstr "Categoria"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:734
+msgid "Subcategories"
+msgstr "Sottocategorie"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:777
+#: inc/hooks/woocommerce/woocommerce-filters.php:797
+msgid "Filter products"
+msgstr "Filtra i prodotti"
+
+#. translators: %d: number of active filters
+#: inc/hooks/woocommerce/woocommerce-filters.php:783
+#, php-format
+msgid "%d active filter"
+msgid_plural "%d active filters"
+msgstr[0] "%d filtro attivo"
+msgstr[1] "%d filtri attivi"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:795
+msgid "Close filters"
+msgstr "Chiudi i filtri"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:801
+msgid "Active filters"
+msgstr "Filtri attivi"
+
+#. translators: %s: filter label
+#: inc/hooks/woocommerce/woocommerce-filters.php:812
+#, php-format
+msgid "Remove filter %s"
+msgstr "Rimuovi il filtro %s"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:821
+msgid "Remove all filters"
+msgstr "Rimuovi tutti i filtri"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:856
+msgid "Price"
+msgstr "Prezzo"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:863
+msgid "Price range"
+msgstr "Intervallo di prezzo"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:873
+msgid "Minimum price"
+msgstr "Prezzo minimo"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:880
+msgid "Maximum price"
+msgstr "Prezzo massimo"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:909
+#: inc/hooks/woocommerce/woocommerce-filters.php:911
+msgid "Rating"
+msgstr "Valutazione"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:954
+#: inc/hooks/woocommerce/woocommerce-filters.php:956
+msgid "Offers and availability"
+msgstr "Offerte e disponibilità"
+
+#: inc/hooks/woocommerce/woocommerce-filters.php:987
+msgid "Apply filters"
+msgstr "Applica filtri"
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:34
+msgid "Load more products"
+msgstr "Carica altri prodotti"
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:53
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:55
+msgid "Next page"
+msgstr "Pagina successiva"
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:63
+msgid "Product pagination"
+msgstr "Impaginazione prodotti"
+
+#. translators: %d: discount percentage
+#: inc/hooks/woocommerce/woocommerce-listing.php:124
+#, php-format
+msgid "%d%% off"
+msgstr "Sconto del %d%%"
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:135
+msgid "Sale!"
+msgstr ""
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:216
+#, php-format
+msgid "Rated %1$s out of 5 based on %2$d review"
+msgid_plural "Rated %1$s out of 5 based on %2$d reviews"
+msgstr[0] "Valutato %1$s su 5 in base a %2$d recensione"
+msgstr[1] "Valutato %1$s su 5 in base a %2$d recensioni"
+
+#. translators: %s: comma separated list of colours
+#: inc/hooks/woocommerce/woocommerce-listing.php:236
+#, php-format
+msgid "Colors: %s"
+msgstr "Colori: %s"
+
+#. translators: %s: comma separated list of sizes
+#: inc/hooks/woocommerce/woocommerce-listing.php:282
+#, php-format
+msgid "Available sizes: %s"
+msgstr "Taglie disponibili: %s"
+
+#: inc/hooks/woocommerce/woocommerce-listing.php:329
+#, php-format
+msgid "%1$sfrom%2$s %3$s"
+msgstr "%1$sda%2$s %3$s"
+
+#. translators: 1: lowest price 2: highest price
+#: inc/hooks/woocommerce/woocommerce-listing.php:337
+#, php-format
+msgid "Price range: from %1$s to %2$s"
+msgstr "Fascia di prezzo: da %1$s a %2$s"
+
+#. translators: 1: product name, 2: image position, 3: number of images
+#: inc/hooks/woocommerce/woocommerce-product.php:42
+#, php-format
+msgid "%1$s — image %2$d of %3$d"
+msgstr "%1$s — immagine %2$d di %3$d"
+
+#: inc/hooks/woocommerce/woocommerce.php:16
+msgid "<strong>Error:</strong> Invalid username, email address or incorrect password."
+msgstr ""
+
+#: inc/template-rendering.php:72
+msgid "Previous"
+msgstr "Precedente"
+
+#: inc/template-rendering.php:73
+msgid "Next"
+msgstr "Successivo"
+
+#: inc/template-rendering.php:150
+msgid "Image gallery"
+msgstr "Galleria immagini"
+
+#: inc/woocommerce-helpers.php:317
+msgid "No products in the cart."
+msgstr ""
+
+#: inc/woocommerce-helpers.php:350
+msgid "Remove this item"
+msgstr ""
+
+#: inc/woocommerce-helpers.php:414
+msgid "View cart"
+msgstr ""
+
+#: inc/woocommerce-helpers.php:416
+msgid "Checkout"
+msgstr ""
+
+#: templates/comments.php:20
+msgid "Comments navigation, top"
+msgstr "Navigazione dei commenti, in alto"
+
+#: templates/comments.php:38
+msgid "Comments navigation, bottom"
+msgstr "Navigazione dei commenti, in basso"
+
+#: templates/parts/content-link.php:14
+msgid "opens in a new window"
+msgstr "si apre in una nuova finestra"
+
+#: templates/view-parts/main-footer.php:2
+msgid "All Rights Reserved"
+msgstr "Tutti i diritti riservati"
+
+#: templates/view-parts/main-footer.php:10
+msgid "Footer menu"
+msgstr "Menu del footer"
+
+#: templates/view-parts/main-header.php:15
+#: templates/view-parts/navigation-mobile.php:2
+msgid "Navigation menu"
+msgstr "Menu di navigazione"
+
+#: templates/view-parts/main-header.php:33
+#: templates/view-parts/main-header.php:35
+msgid "Back to cart"
+msgstr "Torna al carrello"
+
+#: templates/view-parts/main-header.php:46
+#: templates/view-parts/navigation-mobile.php:33
+msgid "My account"
+msgstr "Il mio account"
+
+#: templates/view-parts/main-header.php:49
+#: templates/view-parts/navigation-mobile.php:38
+msgid "Wishlist"
+msgstr "Lista dei desideri"
+
+#: templates/view-parts/navigation-mobile.php:10
+msgid "Close menu"
+msgstr "Chiudi menu"
+
+#: templates/view-parts/navigation-mobile.php:14
+msgid "Mobile main menu"
+msgstr "Menu principale mobile"
+
+#: templates/view-parts/pagination.php:1
+msgid "Post navigation"
+msgstr "Navigazione articoli"
+
+#: templates/view-parts/pagination.php:6
+msgid "Previous post"
+msgstr "Articolo precedente"
+
+#: templates/view-parts/pagination.php:10
+msgid "Next post"
+msgstr "Articolo successivo"
+
+#: templates/view-parts/sidesearch.php:3
+msgid "Search the site"
+msgstr "Cerca nel sito"
+
+#: templates/view-parts/sidesearch.php:6
+msgid "Close search"
+msgstr "Chiudi ricerca"
+
+#: templates/view-parts/sidesearch.php:11
+msgid "Site search"
+msgstr "Ricerca nel sito"
+
+#: templates/view-parts/single-comment.php:16
+msgid "says:"
 msgstr "dice:"
+
+#: templates/view-parts/woocommerce/product-share.php:14
+msgid "Share"
+msgstr "Condividi"
+
+#: templates/view-parts/woocommerce/product-share.php:17
+#: templates/view-parts/woocommerce/product-share.php:26
+#: templates/view-parts/woocommerce/product-share.php:32
+#: templates/view-parts/woocommerce/product-share.php:37
+#: templates/view-parts/woocommerce/product-share.php:40
+#, php-format
+msgid "Share on %s"
+msgstr "Condividi su %s"
+
+#: templates/view-parts/woocommerce/product-share.php:50
+msgid "Share via email"
+msgstr "Condividi via e-mail"
+
+#: templates/view-parts/woocommerce/shipping-conditions.php:8
+msgid "Delivery"
+msgstr "Consegna"
+
+#: templates/view-parts/woocommerce/shipping-conditions.php:9
+msgid "Free shipping over €50"
+msgstr "Spedizione gratuita sopra i 50 €"
+
+#: templates/view-parts/woocommerce/shipping-conditions.php:13
+msgid "Returns"
+msgstr "Resi"
+
+#: templates/view-parts/woocommerce/shipping-conditions.php:14
+msgid "Free returns within 30 days"
+msgstr "Resi gratuiti entro 30 giorni"
+
+#: woocommerce/archive-product.php:65
+msgid "Product categories"
+msgstr "Categorie prodotto"
+
+#: woocommerce/cart/cross-sells.php:13
+msgid "You may be interested in&hellip;"
+msgstr ""
+
+#: woocommerce/global/breadcrumb.php:29
+msgid "Breadcrumb"
+msgstr ""
+
+#. translators: %s: Quantity.
+#: woocommerce/global/quantity-input.php:19
+#, php-format
+msgid "%s quantity"
+msgstr ""
+
+#. translators: %s: Quantity.
+#: woocommerce/global/quantity-input.php:19
+msgid "Quantity"
+msgstr ""
+
+#: woocommerce/global/quantity-input.php:30
+msgid "Decrease quantity"
+msgstr "Diminuisci la quantità"
+
+#: woocommerce/global/quantity-input.php:60
+msgid "Increase quantity"
+msgstr "Aumenta la quantità"
+
+#: woocommerce/loop/orderby.php:26
+msgid "Sort by"
+msgstr ""
+
+#: woocommerce/loop/result-count.php:27
+msgid "Showing the single result"
+msgstr ""
+
+#. translators: 1: total results 2: sorted by
+#: woocommerce/loop/result-count.php:31
+#, php-format
+msgid "Showing all %1$d result"
+msgid_plural "Showing all %1$d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: first result 2: last result 3: total results 4: sorted by
+#: woocommerce/loop/result-count.php:37
+#, php-format
+msgctxt "with first and last result"
+msgid "Showing %1$d&ndash;%2$d of %3$d result"
+msgid_plural "Showing %1$d&ndash;%2$d of %3$d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: woocommerce/single-product/related.php:11
+msgid "Related products"
+msgstr ""
+
+#: woocommerce/single-product/tabs/description.php:19
+msgid "Description"
+msgstr ""
+
+#: woocommerce/single-product/up-sells.php:13
+msgid "You may also like&hellip;"
+msgstr ""
+
+#: templates/view-parts/woocommerce/product-share.php:39
+msgid "Check out this item:"
+msgstr "Guarda questo articolo:"
+
+#. translators: 1: site name 2: product title
+#: templates/view-parts/woocommerce/product-share.php:48
+#, php-format
+msgid "Check out this item on %1$s: %2$s"
+msgstr "Guarda questo articolo su %1$s: %2$s"

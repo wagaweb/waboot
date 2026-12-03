@@ -13,8 +13,8 @@ function productCarousel(selector, args) {
     const $dotsContainer = $(args.dotsContainer);
     const $dotItems      = $dotsContainer.find('.product-images__dot');
     const i18n           = window.wabootI18n || {};
-    const prevLabel      = i18n.prevSlide || 'Diapositiva precedente';
-    const nextLabel      = i18n.nextSlide  || 'Diapositiva successiva';
+    const prevLabel      = i18n.prevSlide || 'Previous slide';
+    const nextLabel      = i18n.nextSlide  || 'Next slide';
 
     const prevArrow = `<button type="button" class="slick-prev" aria-label="${prevLabel}"><svg width="20px" viewBox="0 0 50 94.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m49.1 93.1c1.2-1.3 1.3-3.3 0-4.5-1.4-1.5-2.9-2.9-4.4-4.4-3.5-3.5-6.9-7-10.4-10.4-4.2-4.2-8.4-8.5-12.6-12.7l-10.9-10.9c-1-1-2.1-2.1-3.1-3.2l2.1-2.1c3.5-3.5 6.9-7 10.4-10.4 4.2-4.2 8.4-8.5 12.6-12.7l10.9-10.9c1.8-1.8 3.6-3.5 5.3-5.3l0.1-0.1c1.2-1.2 1.3-3.4 0-4.5-1.3-1.2-3.2-1.3-4.5 0-1.4 1.5-2.9 2.9-4.4 4.4-3.5 3.5-6.9 7-10.4 10.4-4.2 4.2-8.4 8.5-12.6 12.7l-10.9 10.9c-1.8 1.8-3.6 3.5-5.3 5.3l-0.1 0.1c-1.2 1.2-1.2 3.3 0 4.5 1.4 1.5 2.9 2.9 4.4 4.4 3.5 3.5 6.9 7 10.4 10.4 4.2 4.2 8.4 8.5 12.6 12.7l10.9 10.9c1.8 1.8 3.5 3.6 5.3 5.3l0.1 0.1c1.2 1.2 3.3 1.3 4.5 0z"/></svg></button>`;
     const nextArrow = `<button type="button" class="slick-next" aria-label="${nextLabel}"><svg width="20px" viewBox="0 0 50 94.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m0.9 0.9c-1.2 1.3-1.3 3.3 0 4.5 1.4 1.5 2.9 2.9 4.4 4.4 3.5 3.5 6.9 7 10.4 10.4 4.2 4.2 8.4 8.5 12.6 12.7l10.9 10.9c1 1 2.1 2.1 3.1 3.2l-2.1 2.1c-3.5 3.5-6.9 7-10.4 10.4-4.2 4.2-8.4 8.5-12.6 12.7l-10.9 10.9c-1.8 1.9-3.6 3.6-5.3 5.5l-0.1 0.1c-1.2 1.2-1.3 3.4 0 4.5 1.3 1.2 3.2 1.3 4.5 0 1.4-1.5 2.9-2.9 4.4-4.4 3.5-3.5 6.9-7 10.4-10.4 4.2-4.2 8.4-8.5 12.6-12.7l10.9-10.9c1.8-1.8 3.6-3.5 5.3-5.3l0.1-0.1c1.2-1.2 1.2-3.3 0-4.5-1.4-1.5-2.9-2.9-4.4-4.4-3.5-3.5-6.9-7-10.4-10.4-4.2-4.2-8.4-8.5-12.6-12.7l-10.9-10.9c-1.8-1.9-3.5-3.8-5.3-5.5l-0.1-0.1c-1.2-1.2-3.3-1.3-4.5 0z"/></svg></button>`;
@@ -36,7 +36,7 @@ function productCarousel(selector, args) {
                     dots:   true,
                     customPaging: function (slider, i) {
                         const i18n    = window.wabootI18n || {};
-                        const slideOf = i18n.slideOf || 'Diapositiva %1$s di %2$s';
+                        const slideOf = i18n.slideOf || 'Slide %1$s of %2$s';
                         const label   = slideOf.replace('%1$s', i + 1).replace('%2$s', slider.slideCount);
                         return $('<button type="button">').attr('aria-label', label);
                     },

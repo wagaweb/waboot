@@ -75,24 +75,24 @@ function assets()
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\assets', 11);
 
-function localizeAssets()
+function localizeAssets(): void
 {
     wp_localize_script('main-js', 'wabootI18n', [
-        'openSubmenu'   => __('apri sottomenu', LANG_TEXTDOMAIN),
-        'backLevel'     => __('Torna al livello precedente', LANG_TEXTDOMAIN),
-        'prevSlide'     => __('Diapositiva precedente', LANG_TEXTDOMAIN),
-        'nextSlide'     => __('Diapositiva successiva', LANG_TEXTDOMAIN),
-        'slideOf'       => __('Diapositiva %1$s di %2$s', LANG_TEXTDOMAIN),
-        'closeCart'     => __('Chiudi carrello', LANG_TEXTDOMAIN),
-        'openCart'      => __('Carrello', LANG_TEXTDOMAIN),
-        'loadMoreOne'   => __('1 prodotto aggiunto. %s prodotti mostrati.', LANG_TEXTDOMAIN),
-        'loadMoreMany'  => __('%1$s prodotti aggiunti. %2$s prodotti mostrati.', LANG_TEXTDOMAIN),
-        'loadMoreEnd'   => __('Sono tutti i prodotti disponibili.', LANG_TEXTDOMAIN),
-        'loadMoreError' => __('Caricamento non riuscito. Usa i numeri di pagina qui sotto.', LANG_TEXTDOMAIN),
+        'openSubmenu'   => __('open submenu', LANG_TEXTDOMAIN),
+        'backLevel'     => __('Back to previous level', LANG_TEXTDOMAIN),
+        'prevSlide'     => __('Previous slide', LANG_TEXTDOMAIN),
+        'nextSlide'     => __('Next slide', LANG_TEXTDOMAIN),
+        'slideOf'       => __('Slide %1$s of %2$s', LANG_TEXTDOMAIN),
+        'closeCart'     => __('Close cart', LANG_TEXTDOMAIN),
+        'openCart'      => __('Cart', LANG_TEXTDOMAIN),
+        'loadMoreOne'   => __('1 product added. %s products shown.', LANG_TEXTDOMAIN),
+        'loadMoreMany'  => __('%1$s products added. %2$s products shown.', LANG_TEXTDOMAIN),
+        'loadMoreEnd'   => __('These are all the available products.', LANG_TEXTDOMAIN),
+        'loadMoreError' => __('Loading failed. Use the page numbers below.', LANG_TEXTDOMAIN),
         /* translators: 1: products shown, 2: total products */
-        'resultCountRange' => __('Visualizzazione di 1-%1$s di %2$s risultati', LANG_TEXTDOMAIN),
+        'resultCountRange' => __('Showing 1-%1$s of %2$s results', LANG_TEXTDOMAIN),
         /* translators: %s: total products */
-        'resultCountAll'   => __('Visualizzazione di tutti i %s risultati', LANG_TEXTDOMAIN),
+        'resultCountAll'   => __('Showing all %s results', LANG_TEXTDOMAIN),
     ]);
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\localizeAssets', 20);

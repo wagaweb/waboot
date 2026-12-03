@@ -52,7 +52,7 @@ function initMobileMenu(childSelector) {
     const $nav = $('.navigation-mobile');
     if (!$nav.length) return;
 
-    const { backLevel = 'Torna al livello precedente', openSubmenu = 'apri sottomenu' } = i18n();
+    const { backLevel = 'Back to previous level', openSubmenu = 'open submenu' } = i18n();
 
     $nav.find('.sub-menu').prepend(
         `<button type="button" class="backlevel__icon" aria-label="${backLevel}">
@@ -119,7 +119,7 @@ function initDesktopSubmenu() {
     const $nav = $('.header__navigation');
     if (!$nav.length) return;
 
-    const { openSubmenu = 'apri sottomenu' } = i18n();
+    const { openSubmenu = 'open submenu' } = i18n();
 
     $nav.find('.menu-item-has-children').each((i, el) => {
         const $item = $(el);

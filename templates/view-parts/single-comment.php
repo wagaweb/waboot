@@ -13,7 +13,7 @@
 				<?php /* Il markup fuori dalla stringa tradotta: nel catalogo it_IT le virgolette
 				         dell'attributo erano diventate tipografiche e la classe non agganciava piu' */ ?>
 				<cite class="fn"><?php echo get_comment_author_link(); ?></cite>
-				<span class="says"><?php esc_html_e( 'dice:', LANG_TEXTDOMAIN ); ?></span>
+				<span class="says"><?php esc_html_e( 'says:', LANG_TEXTDOMAIN ); ?></span>
 			</div><!-- .comment-author -->
 
 			<div class="comment__metadata">

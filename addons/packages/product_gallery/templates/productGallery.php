@@ -6,7 +6,7 @@ $total  = count($images);
 ?>
 
 <div class="woocommerce-product-gallery" role="region"
-     aria-label="<?php esc_attr_e('Galleria immagini prodotto', LANG_TEXTDOMAIN); ?>">
+     aria-label="<?php esc_attr_e('Product image gallery', LANG_TEXTDOMAIN); ?>">
 
     <div class="product-images">
 
@@ -24,7 +24,7 @@ $total  = count($images);
                                    data-gall="product-images__carousel"
                                    aria-label="<?php echo esc_attr(sprintf(
                                        /* translators: %1$s: current image number, %2$s: total images */
-                                       __('Ingrandisci immagine %1$s di %2$s', LANG_TEXTDOMAIN),
+                                       __('Zoom image %1$s of %2$s', LANG_TEXTDOMAIN),
                                        $i + 1,
                                        $total
                                    )); ?>">
@@ -43,7 +43,7 @@ $total  = count($images);
                                     class="product-images__dot <?php echo $i === 0 ? 'active' : ''; ?>"
                                     aria-label="<?php echo esc_attr(sprintf(
                                         /* translators: %1$s: image number, %2$s: total */
-                                        __('Immagine %1$s di %2$s', LANG_TEXTDOMAIN),
+                                        __('Image %1$s of %2$s', LANG_TEXTDOMAIN),
                                         $i + 1,
                                         $total
                                     )); ?>"
@@ -65,7 +65,7 @@ $total  = count($images);
                                class="venobox"
                                rel="product-images__carousel"
                                data-gall="product-images__carousel"
-                               aria-label="<?php esc_attr_e('Ingrandisci immagine', LANG_TEXTDOMAIN); ?>">
+                               aria-label="<?php esc_attr_e('Zoom image', LANG_TEXTDOMAIN); ?>">
                                 <?php echo wp_get_attachment_image($image, 'large', false, ['class' => 'product-images__image']); ?>
                             </a>
                         </div>

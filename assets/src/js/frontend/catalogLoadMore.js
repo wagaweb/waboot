@@ -161,8 +161,8 @@ export function initCatalogLoadMore() {
             return;
         }
         expectedCountText = shown >= total
-            ? format(i18n.resultCountAll || 'Visualizzazione di tutti i %s risultati', total)
-            : format(i18n.resultCountRange || 'Visualizzazione di 1-%1$s di %2$s risultati', shown, total);
+            ? format(i18n.resultCountAll || 'Showing all %s results', total)
+            : format(i18n.resultCountRange || 'Showing 1-%1$s of %2$s results', shown, total);
         writeResultCount(expectedCountText);
     }
 
@@ -233,14 +233,14 @@ export function initCatalogLoadMore() {
                     //Singolare e plurale hanno stringhe distinte: "1 prodotti aggiunti" è sciatto
                     //proprio dove la frase esiste solo per essere letta ad alta voce
                     const template = added.length === 1
-                        ? (i18n.loadMoreOne || '1 prodotto aggiunto. %s prodotti mostrati.')
-                        : (i18n.loadMoreMany || '%1$s prodotti aggiunti. %2$s prodotti mostrati.');
+                        ? (i18n.loadMoreOne || '1 product added. %s products shown.')
+                        : (i18n.loadMoreMany || '%1$s products added. %2$s products shown.');
                     const message = added.length === 1
                         ? format(template, total)
                         : format(template, added.length, total);
                     status.textContent = stillMore
                         ? message
-                        : `${message} ${i18n.loadMoreEnd || 'Sono tutti i prodotti disponibili.'}`;
+                        : `${message} ${i18n.loadMoreEnd || 'These are all the available products.'}`;
                 }
 
                 if (!stillMore) {
@@ -269,7 +269,7 @@ export function initCatalogLoadMore() {
                 }
                 if (status) {
                     status.textContent = i18n.loadMoreError
-                        || 'Caricamento non riuscito. Usa i numeri di pagina qui sotto.';
+                        || 'Loading failed. Use the page numbers below.';
                 }
             });
     });

@@ -206,15 +206,15 @@ function getFilterLabel(string $key, string $value): string
     }
     if($key === 'rating_filter'){
         /* translators: %d: rating in stars */
-        return sprintf(_n('%d stella', '%d stelle', (int) $value, LANG_TEXTDOMAIN), (int) $value);
+        return sprintf(_n('%d star', '%d stars', (int) $value, LANG_TEXTDOMAIN), (int) $value);
     }
     if($key === 'min_price'){
         /* translators: %s: formatted price */
-        return sprintf(__('Da %s', LANG_TEXTDOMAIN), wp_strip_all_tags(wc_price((float) $value)));
+        return sprintf(__('From %s', LANG_TEXTDOMAIN), wp_strip_all_tags(wc_price((float) $value)));
     }
     if($key === 'max_price'){
         /* translators: %s: formatted price */
-        return sprintf(__('Fino a %s', LANG_TEXTDOMAIN), wp_strip_all_tags(wc_price((float) $value)));
+        return sprintf(__('Up to %s', LANG_TEXTDOMAIN), wp_strip_all_tags(wc_price((float) $value)));
     }
     $taxonomy = $key === 'product_cat' ? 'product_cat' : wc_attribute_taxonomy_name(str_replace('filter_', '', $key));
     $term = get_term_by('slug', $value, $taxonomy);
@@ -250,8 +250,8 @@ const STATUS_FILTERS = [
 function getStatusFilterLabels(): array
 {
     return [
-        'on_sale' => __('Solo in offerta', LANG_TEXTDOMAIN),
-        'in_stock' => __('Solo disponibili', LANG_TEXTDOMAIN),
+        'on_sale' => __('On sale only', LANG_TEXTDOMAIN),
+        'in_stock' => __('In stock only', LANG_TEXTDOMAIN),
     ];
 }
 
@@ -679,7 +679,7 @@ function renderTermsGroup(string $taxonomy, string $queryKey, string $legend, ar
                             <span class="screen-reader-text">
                                 <?php
                                 /* translators: %d: number of products */
-                                printf(esc_html(_n('%d prodotto', '%d prodotti', $count, LANG_TEXTDOMAIN)), $count);
+                                printf(esc_html(_n('%d product', '%d products', $count, LANG_TEXTDOMAIN)), $count);
                                 ?>
                             </span>
                         </label>
@@ -697,7 +697,7 @@ function renderTermsGroup(string $taxonomy, string $queryKey, string $legend, ar
 function renderCategoryGroup(array $active): void
 {
     if(is_shop()){
-        renderTermsGroup('product_cat', 'product_cat', __('Categoria', LANG_TEXTDOMAIN), $active['product_cat'] ?? []);
+        renderTermsGroup('product_cat', 'product_cat', __('Category', LANG_TEXTDOMAIN), $active['product_cat'] ?? []);
         return;
     }
 
@@ -731,7 +731,7 @@ function renderCategoryGroup(array $active): void
     $carried = getActiveFilterArgs(['product_cat']);
     ?>
     <details class="catalog-filters__group" open>
-        <summary class="catalog-filters__summary"><?php esc_html_e('Sottocategorie', LANG_TEXTDOMAIN); ?></summary>
+        <summary class="catalog-filters__summary"><?php esc_html_e('Subcategories', LANG_TEXTDOMAIN); ?></summary>
         <ul class="catalog-filters__list">
             <?php foreach($children as $child): ?>
                 <?php
@@ -751,7 +751,7 @@ function renderCategoryGroup(array $active): void
                         <span class="screen-reader-text">
                             <?php
                             /* translators: %d: number of products */
-                            printf(esc_html(_n('%d prodotto', '%d prodotti', $count, LANG_TEXTDOMAIN)), $count);
+                            printf(esc_html(_n('%d product', '%d products', $count, LANG_TEXTDOMAIN)), $count);
                             ?>
                         </span>
                     </a>
@@ -774,13 +774,13 @@ function renderCatalogFilters(): void
     <?php //Comando e pulsante di chiusura sono stampati hidden e li scopre il JS: senza JavaScript
           //il pannello resta nel flusso, aperto, invece che chiuso dietro un comando inerte ?>
     <button type="button" class="catalog-filters__toggle button" aria-expanded="false" aria-controls="catalog-filters" hidden>
-        <?php esc_html_e('Filtra i prodotti', LANG_TEXTDOMAIN); ?>
+        <?php esc_html_e('Filter products', LANG_TEXTDOMAIN); ?>
         <?php if($activeCount > 0): ?>
             <span class="catalog-filters__toggle-count" aria-hidden="true">(<?php echo (int) $activeCount; ?>)</span>
             <span class="screen-reader-text">
                 <?php
                 /* translators: %d: number of active filters */
-                printf(esc_html(_n('%d filtro attivo', '%d filtri attivi', $activeCount, LANG_TEXTDOMAIN)), (int) $activeCount);
+                printf(esc_html(_n('%d active filter', '%d active filters', $activeCount, LANG_TEXTDOMAIN)), (int) $activeCount);
                 ?>
             </span>
         <?php endif; ?>
@@ -792,13 +792,13 @@ function renderCatalogFilters(): void
     <section id="catalog-filters" class="catalog-filters" tabindex="0" aria-labelledby="catalog-filters-title">
         <button type="button" class="catalog-filters__close" data-catalog-filters-close hidden>
             <span aria-hidden="true">&times;</span>
-            <span class="screen-reader-text"><?php esc_html_e('Chiudi i filtri', LANG_TEXTDOMAIN); ?></span>
+            <span class="screen-reader-text"><?php esc_html_e('Close filters', LANG_TEXTDOMAIN); ?></span>
         </button>
-        <h2 id="catalog-filters-title" class="catalog-filters__title"><?php esc_html_e('Filtra i prodotti', LANG_TEXTDOMAIN); ?></h2>
+        <h2 id="catalog-filters-title" class="catalog-filters__title"><?php esc_html_e('Filter products', LANG_TEXTDOMAIN); ?></h2>
 
         <?php if(\count($active) > 0): ?>
             <div class="catalog-filters__active">
-                <h3 class="screen-reader-text"><?php esc_html_e('Filtri attivi', LANG_TEXTDOMAIN); ?></h3>
+                <h3 class="screen-reader-text"><?php esc_html_e('Active filters', LANG_TEXTDOMAIN); ?></h3>
                 <ul class="catalog-filters__chips">
                     <?php foreach($active as $key => $values): ?>
                         <?php foreach($values as $value): ?>
@@ -809,7 +809,7 @@ function renderCatalogFilters(): void
                                     <span class="screen-reader-text">
                                         <?php
                                         /* translators: %s: filter label */
-                                        printf(esc_html__('Rimuovi il filtro %s', LANG_TEXTDOMAIN), esc_html(getFilterLabel($key, $value)));
+                                        printf(esc_html__('Remove filter %s', LANG_TEXTDOMAIN), esc_html(getFilterLabel($key, $value)));
                                         ?>
                                     </span>
                                 </a>
@@ -818,7 +818,7 @@ function renderCatalogFilters(): void
                     <?php endforeach; ?>
                 </ul>
                 <a class="catalog-filters__reset" href="<?php echo esc_url(getFilterBaseUrl()); ?>">
-                    <?php esc_html_e('Rimuovi tutti i filtri', LANG_TEXTDOMAIN); ?>
+                    <?php esc_html_e('Remove all filters', LANG_TEXTDOMAIN); ?>
                 </a>
             </div>
         <?php endif; ?>
@@ -853,14 +853,14 @@ function renderCatalogFilters(): void
 
                 <?php [$priceMin, $priceMax] = getFilteredPriceBounds(); ?>
                 <details class="catalog-filters__group" open>
-                    <summary class="catalog-filters__summary"><?php esc_html_e('Prezzo', LANG_TEXTDOMAIN); ?></summary>
+                    <summary class="catalog-filters__summary"><?php esc_html_e('Price', LANG_TEXTDOMAIN); ?></summary>
                     <fieldset class="catalog-filters__fieldset catalog-filters__price"
                               data-price-min="<?php echo esc_attr($priceMin); ?>"
                               data-price-max="<?php echo esc_attr($priceMax); ?>"
                               data-price-decimals="<?php echo esc_attr(wc_get_price_decimals()); ?>"
                               data-decimal-separator="<?php echo esc_attr(wc_get_price_decimal_separator()); ?>"
                               data-thousand-separator="<?php echo esc_attr(wc_get_price_thousand_separator()); ?>">
-                        <legend class="screen-reader-text"><?php esc_html_e('Intervallo di prezzo', LANG_TEXTDOMAIN); ?></legend>
+                        <legend class="screen-reader-text"><?php esc_html_e('Price range', LANG_TEXTDOMAIN); ?></legend>
                         <?php
                         //Due controlli distinti, uno per estremo: ognuno è uno slider nativo, quindi
                         //già utilizzabile da tastiera e annunciato con il proprio valore. Un unico
@@ -870,14 +870,14 @@ function renderCatalogFilters(): void
                             <div class="price-range__track" aria-hidden="true">
                                 <span class="price-range__connect"></span>
                             </div>
-                            <label class="screen-reader-text" for="catalog-filter-min-price"><?php esc_html_e('Prezzo minimo', LANG_TEXTDOMAIN); ?></label>
+                            <label class="screen-reader-text" for="catalog-filter-min-price"><?php esc_html_e('Minimum price', LANG_TEXTDOMAIN); ?></label>
                             <input type="range"
                                    class="price-range__input price-range__input--min"
                                    id="catalog-filter-min-price" name="min_price"
                                    min="<?php echo esc_attr($priceMin); ?>" max="<?php echo esc_attr($priceMax); ?>" step="1"
                                    value="<?php echo esc_attr($active['min_price'][0] ?? $priceMin); ?>"
                                    data-output="catalog-filter-min-price-output">
-                            <label class="screen-reader-text" for="catalog-filter-max-price"><?php esc_html_e('Prezzo massimo', LANG_TEXTDOMAIN); ?></label>
+                            <label class="screen-reader-text" for="catalog-filter-max-price"><?php esc_html_e('Maximum price', LANG_TEXTDOMAIN); ?></label>
                             <input type="range"
                                    class="price-range__input price-range__input--max"
                                    id="catalog-filter-max-price" name="max_price"
@@ -906,9 +906,9 @@ function renderCatalogFilters(): void
                 ?>
                 <?php if(\count($visibleRatings) > 0): ?>
                     <details class="catalog-filters__group" open>
-                        <summary class="catalog-filters__summary"><?php esc_html_e('Valutazione', LANG_TEXTDOMAIN); ?></summary>
+                        <summary class="catalog-filters__summary"><?php esc_html_e('Rating', LANG_TEXTDOMAIN); ?></summary>
                         <fieldset class="catalog-filters__fieldset">
-                            <legend class="screen-reader-text"><?php esc_html_e('Valutazione', LANG_TEXTDOMAIN); ?></legend>
+                            <legend class="screen-reader-text"><?php esc_html_e('Rating', LANG_TEXTDOMAIN); ?></legend>
                             <ul class="catalog-filters__list">
                                 <?php foreach($visibleRatings as $rating): ?>
                                     <?php $count = (int) ($ratingCounts[$rating] ?? 0); ?>
@@ -923,14 +923,14 @@ function renderCatalogFilters(): void
                                             <span class="catalog-filters__label">
                                                 <?php
                                                 /* translators: %d: rating in stars */
-                                                printf(esc_html(_n('%d stella', '%d stelle', $rating, LANG_TEXTDOMAIN)), (int) $rating);
+                                                printf(esc_html(_n('%d star', '%d stars', $rating, LANG_TEXTDOMAIN)), (int) $rating);
                                                 ?>
                                             </span>
                                             <span class="catalog-filters__count" aria-hidden="true"><?php echo $count; ?></span>
                                             <span class="screen-reader-text">
                                                 <?php
                                                 /* translators: %d: number of products */
-                                                printf(esc_html(_n('%d prodotto', '%d prodotti', $count, LANG_TEXTDOMAIN)), $count);
+                                                printf(esc_html(_n('%d product', '%d products', $count, LANG_TEXTDOMAIN)), $count);
                                                 ?>
                                             </span>
                                         </label>
@@ -951,9 +951,9 @@ function renderCatalogFilters(): void
                 ?>
                 <?php if(\count($visibleStatus) > 0): ?>
                     <details class="catalog-filters__group" open>
-                        <summary class="catalog-filters__summary"><?php esc_html_e('Offerte e disponibilità', LANG_TEXTDOMAIN); ?></summary>
+                        <summary class="catalog-filters__summary"><?php esc_html_e('Offers and availability', LANG_TEXTDOMAIN); ?></summary>
                         <fieldset class="catalog-filters__fieldset">
-                            <legend class="screen-reader-text"><?php esc_html_e('Offerte e disponibilità', LANG_TEXTDOMAIN); ?></legend>
+                            <legend class="screen-reader-text"><?php esc_html_e('Offers and availability', LANG_TEXTDOMAIN); ?></legend>
                             <ul class="catalog-filters__list">
                                 <?php foreach($visibleStatus as $key): ?>
                                     <?php $count = (int) ($statusCounts[$key] ?? 0); ?>
@@ -971,7 +971,7 @@ function renderCatalogFilters(): void
                                             <span class="screen-reader-text">
                                                 <?php
                                                 /* translators: %d: number of products */
-                                                printf(esc_html(_n('%d prodotto', '%d prodotti', $count, LANG_TEXTDOMAIN)), $count);
+                                                printf(esc_html(_n('%d product', '%d products', $count, LANG_TEXTDOMAIN)), $count);
                                                 ?>
                                             </span>
                                         </label>
@@ -984,7 +984,7 @@ function renderCatalogFilters(): void
             </div>
 
             <div class="catalog-filters__actions">
-                <button type="submit" class="catalog-filters__submit button"><?php esc_html_e('Applica filtri', LANG_TEXTDOMAIN); ?></button>
+                <button type="submit" class="catalog-filters__submit button"><?php esc_html_e('Apply filters', LANG_TEXTDOMAIN); ?></button>
             </div>
         </form>
     </section>

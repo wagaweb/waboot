@@ -5,13 +5,13 @@ defined('ABSPATH') || exit;
 $conditions = apply_filters('waboot/woocommerce/product/reassurance', [
     [
         'icon' => 'fal fa-shipping-timed',
-        'label' => __('Consegna', LANG_TEXTDOMAIN),
-        'text' => __('Spedizione gratuita sopra i 50 €', LANG_TEXTDOMAIN),
+        'label' => __('Delivery', LANG_TEXTDOMAIN),
+        'text' => __('Free shipping over €50', LANG_TEXTDOMAIN),
     ],
     [
         'icon' => 'fal fa-undo',
-        'label' => __('Resi', LANG_TEXTDOMAIN),
-        'text' => __('Resi gratuiti entro 30 giorni', LANG_TEXTDOMAIN),
+        'label' => __('Returns', LANG_TEXTDOMAIN),
+        'text' => __('Free returns within 30 days', LANG_TEXTDOMAIN),
     ],
 ]);
 

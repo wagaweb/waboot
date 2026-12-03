@@ -24,14 +24,14 @@ remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_ad
 //paginazione solo quando può davvero sostituirla: senza JavaScript il catalogo resta navigabile.
 //Il pulsante non porta un URL: lo script legge il link "successivo" dalla paginazione, così
 //continua a funzionare con qualsiasi ordinamento o filtro nella query string.
-add_action( 'woocommerce_after_shop_loop', static function(){
+add_action( 'woocommerce_after_shop_loop', static function(): void {
     if((int) wc_get_loop_prop('total_pages') <= 1){
         return;
     }
     ?>
     <div class="catalog-loadmore" hidden>
         <button type="button" class="catalog-loadmore__button button">
-            <?php esc_html_e('Carica altri prodotti', LANG_TEXTDOMAIN); ?>
+            <?php esc_html_e('Load more products', LANG_TEXTDOMAIN); ?>
         </button>
         <p class="catalog-loadmore__status screen-reader-text" role="status"></p>
     </div>
@@ -48,19 +48,19 @@ add_filter( 'woocommerce_product_loop_start', static function($html){
 
 //WooCommerce stampa le frecce come solo "←"/"→": il glifo resta ma nascosto agli screen reader,
 //il nome vero lo porta il testo accanto
-add_filter( 'woocommerce_pagination_args', static function($args){
+add_filter( 'woocommerce_pagination_args', static function($args): array {
     $args['prev_text'] = '<span aria-hidden="true">&larr;</span><span class="screen-reader-text">'
-        . esc_html__('Pagina precedente', LANG_TEXTDOMAIN) . '</span>';
+        . esc_html__('Previous page', LANG_TEXTDOMAIN) . '</span>';
     $args['next_text'] = '<span aria-hidden="true">&rarr;</span><span class="screen-reader-text">'
-        . esc_html__('Pagina successiva', LANG_TEXTDOMAIN) . '</span>';
+        . esc_html__('Next page', LANG_TEXTDOMAIN) . '</span>';
     return $args;
 });
 
 //La traduzione it_IT di WooCommerce rende "Product Pagination" con "Imaginazione del prodotto"
 //(refuso per "Impaginazione"): è il nome accessibile del <nav>. Toppa fino alla correzione a monte.
-add_filter( 'gettext', static function($translated, $text, $domain){
+add_filter( 'gettext', static function($translated, $text, $domain): string {
     if($domain === 'woocommerce' && $text === 'Product Pagination'){
-        return __('Impaginazione prodotti', LANG_TEXTDOMAIN);
+        return __('Product pagination', LANG_TEXTDOMAIN);
     }
     return $translated;
 }, 10, 3);
@@ -121,7 +121,7 @@ function renderSaleBadge(\WC_Product $product): string
         esc_attr($sizeClass),
         $percentage,
         /* translators: %d: discount percentage */
-        esc_html(sprintf(__('Sconto del %d%%', LANG_TEXTDOMAIN), $percentage))
+        esc_html(sprintf(__('%d%% off', LANG_TEXTDOMAIN), $percentage))
     );
 }
 
@@ -175,7 +175,7 @@ add_action( 'woocommerce_shop_loop_item_title', function(){
 
 
 //Stessa avvertenza: tutta la card è un solo <a>, quindi qui dentro niente link
-add_action( 'woocommerce_shop_loop_item_title', function(){
+add_action( 'woocommerce_shop_loop_item_title', function(): void {
     global $product;
     if(!$product instanceof \WC_Product){
         return;
@@ -214,8 +214,8 @@ add_action( 'woocommerce_shop_loop_item_title', function(){
                     /* translators: 1: average rating, 2: number of reviews */
                     printf(
                         esc_html(_n(
-                            'Valutato %1$s su 5 in base a %2$d recensione',
-                            'Valutato %1$s su 5 in base a %2$d recensioni',
+                            'Rated %1$s out of 5 based on %2$d review',
+                            'Rated %1$s out of 5 based on %2$d reviews',
                             $count,
                             LANG_TEXTDOMAIN
                         )),
@@ -233,7 +233,7 @@ add_action( 'woocommerce_shop_loop_item_title', function(){
                 <span class="screen-reader-text">
                     <?php
                     /* translators: %s: comma separated list of colours */
-                    printf(esc_html__('Colori: %s', LANG_TEXTDOMAIN), esc_html(implode(', ', wp_list_pluck($colors, 'name'))));
+                    printf(esc_html__('Colors: %s', LANG_TEXTDOMAIN), esc_html(implode(', ', wp_list_pluck($colors, 'name'))));
                     ?>
                 </span>
                 <?php foreach($shownColors as $term): ?>
@@ -255,7 +255,7 @@ add_action( 'woocommerce_shop_loop_item_title', function(){
     <?php
 }, 11); //11: subito dopo il titolo (10)
 
-add_action( 'woocommerce_after_shop_loop_item_title', function(){
+add_action( 'woocommerce_after_shop_loop_item_title', function(): void {
     global $product;
     if(!$product instanceof \WC_Product){
         return;
@@ -279,7 +279,7 @@ add_action( 'woocommerce_after_shop_loop_item_title', function(){
         <span class="screen-reader-text">
             <?php
             /* translators: %s: comma separated list of sizes */
-            printf(esc_html__('Taglie disponibili: %s', LANG_TEXTDOMAIN), esc_html(implode(', ', wp_list_pluck($sizes, 'name'))));
+            printf(esc_html__('Available sizes: %s', LANG_TEXTDOMAIN), esc_html(implode(', ', wp_list_pluck($sizes, 'name'))));
             ?>
         </span>
         <?php foreach($shownSizes as $term): ?>
@@ -308,7 +308,7 @@ function getLoopSizeTaxonomies(): array
 //Il range resta per gli screen reader: WooCommerce marca gli importi visibili come aria-hidden ed
 //espone l'intervallo completo in uno .screen-reader-text (wc_format_price_range()). Togliere il
 //prezzo massimo dal testo visibile non deve toglierlo dal nome accessibile.
-add_filter( 'woocommerce_variable_price_html', function($priceHtml, $product){
+add_filter( 'woocommerce_variable_price_html', function($priceHtml, $product): string {
     if(!$product instanceof \WC_Product_Variable){
         return $priceHtml;
     }
@@ -326,7 +326,7 @@ add_filter( 'woocommerce_variable_price_html', function($priceHtml, $product){
     }
     /* translators: %1$s: opening tag 2: closing tag 3: lowest price among the product variations */
     $html = sprintf(
-        __('%1$sda%2$s %3$s', LANG_TEXTDOMAIN),
+        __('%1$sfrom%2$s %3$s', LANG_TEXTDOMAIN),
         '<span class="price__from" aria-hidden="true">',
         '</span>',
         wc_price($minPrice, ['aria-hidden' => true])
@@ -334,7 +334,7 @@ add_filter( 'woocommerce_variable_price_html', function($priceHtml, $product){
     $html .= '<span class="screen-reader-text">';
     $html .= sprintf(
     /* translators: 1: lowest price 2: highest price */
-        __('Fascia di prezzo: da %1$s a %2$s', LANG_TEXTDOMAIN),
+        __('Price range: from %1$s to %2$s', LANG_TEXTDOMAIN),
         wp_strip_all_tags(wc_price($minPrice)),
         wp_strip_all_tags(wc_price($maxPrice))
     );

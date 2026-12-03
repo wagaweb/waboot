@@ -35,7 +35,7 @@ $id_suffix = wp_unique_id();
         <?php endforeach; ?>
     </select>
     <button type="submit" class="woocommerce-ordering__submit button">
-        <?php esc_html_e( 'Applica', LANG_TEXTDOMAIN ); ?>
+        <?php esc_html_e( 'Apply', LANG_TEXTDOMAIN ); ?>
     </button>
     <input type="hidden" name="paged" value="1" />
     <?php wc_query_string_form_fields( null, array( 'orderby', 'submit', 'paged', 'product-page' ) ); ?>

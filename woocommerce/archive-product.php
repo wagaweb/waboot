@@ -62,7 +62,7 @@ if (defined('WB_CATALOG_BASEURL')) {
     $taxonomies = [
         'product_cat' => [
             'taxonomy' => 'product_cat',
-            'title' => __('Categorie prodotto', LANG_TEXTDOMAIN),
+            'title' => __('Product categories', LANG_TEXTDOMAIN),
 //            'type' => 'permalink',
 //            'enableFilter' => false,
 //            'selectedParent' => 12345,

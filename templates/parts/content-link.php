@@ -11,7 +11,7 @@
                 <h2 class="article__title">
                     <a rel="bookmark noopener" href="<?php echo \Waboot\inc\getFilteredLinkPostContent( 'link' ); ?>" target="_blank">
                     <?php the_title(); ?> &rarr;
-                        <span class="screen-reader-text"><?php _e('si apre in una nuova finestra', LANG_TEXTDOMAIN); ?></span>
+                        <span class="screen-reader-text"><?php _e('opens in a new window', LANG_TEXTDOMAIN); ?></span>
                     </a>
                 </h2>
                 <?php echo \Waboot\inc\getFilteredLinkPostContent( 'post_content' ); ?>

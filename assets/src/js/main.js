@@ -149,9 +149,9 @@ function initGalleryFormatCarousel() {
   if (!$gallery.length) return;
 
   const i18n      = window.wabootI18n || {};
-  const prevLabel = i18n.prevSlide || 'Diapositiva precedente';
-  const nextLabel = i18n.nextSlide || 'Diapositiva successiva';
-  const slideOf   = i18n.slideOf  || 'Diapositiva %1$s di %2$s';
+  const prevLabel = i18n.prevSlide || 'Previous slide';
+  const nextLabel = i18n.nextSlide || 'Next slide';
+  const slideOf   = i18n.slideOf  || 'Slide %1$s of %2$s';
 
   $gallery.slick({
     adaptiveHeight: true,
@@ -176,9 +176,9 @@ function initCarousels() {
     if (windowWidth < 1024) {
       if (!$carousel.hasClass('slick-initialized')) {
         var i18n     = window.wabootI18n || {};
-        var prevLabel = i18n.prevSlide || 'Diapositiva precedente';
-        var nextLabel = i18n.nextSlide || 'Diapositiva successiva';
-        var slideOf   = i18n.slideOf  || 'Diapositiva %1$s di %2$s';
+        var prevLabel = i18n.prevSlide || 'Previous slide';
+        var nextLabel = i18n.nextSlide || 'Next slide';
+        var slideOf   = i18n.slideOf  || 'Slide %1$s of %2$s';
 
         $carousel.slick({
           infinite: false,

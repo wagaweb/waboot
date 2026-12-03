@@ -8,10 +8,10 @@ use function Waboot\addons\getAddonDirectory;
 /*
  *  Register CPT Size Guide
  */
-add_action('init', function () {
+add_action('init', function (): void {
     register_post_type('sizeguide', array(
-        "label" => __('Size Guide', 'daviparis'),
-        "description" => __('Add new Size Guide', 'daviparis'),
+        "label" => __('Size Guide', LANG_TEXTDOMAIN),
+        "description" => __('Add new Size Guide', LANG_TEXTDOMAIN),
         'menu_icon' => 'dashicons-list-view',
         'public' => false,
         'show_ui' => true,
@@ -25,20 +25,20 @@ add_action('init', function () {
         'rest_base' => 'size-charts',
         'rest_controller_class' => 'WP_REST_Posts_Controller',
         'labels' => array(
-            'name' => __('Size Guide', 'daviparis'),
-            'singular_name' => __('Size Guide', 'daviparis'),
-            'menu_name' => __('Size Guide', 'daviparis'),
-            'add_new' => __('Add Size Guide', 'daviparis'),
-            'add_new_item' => __('Add New Size Guide', 'daviparis'),
-            'edit' => __('Edit', 'daviparis'),
-            'edit_item' => __('Edit Size Guide', 'daviparis'),
-            'new_item' => __('New Size Guide', 'daviparis'),
-            'view' => __('View Size Guide', 'daviparis'),
-            'view_item' => __('View Size Guide', 'daviparis'),
-            'search_items' => __('Search Size Guides', 'daviparis'),
-            'not_found' => __('No Size Guide Found', 'daviparis'),
-            'not_found_in_trash' => __('No Size Guide Found in Trash', 'daviparis'),
-            'parent' => __('Parent Size Guide', 'daviparis'),
+            'name' => __('Size Guide', LANG_TEXTDOMAIN),
+            'singular_name' => __('Size Guide', LANG_TEXTDOMAIN),
+            'menu_name' => __('Size Guide', LANG_TEXTDOMAIN),
+            'add_new' => __('Add Size Guide', LANG_TEXTDOMAIN),
+            'add_new_item' => __('Add New Size Guide', LANG_TEXTDOMAIN),
+            'edit' => __('Edit', LANG_TEXTDOMAIN),
+            'edit_item' => __('Edit Size Guide', LANG_TEXTDOMAIN),
+            'new_item' => __('New Size Guide', LANG_TEXTDOMAIN),
+            'view' => __('View Size Guide', LANG_TEXTDOMAIN),
+            'view_item' => __('View Size Guide', LANG_TEXTDOMAIN),
+            'search_items' => __('Search Size Guides', LANG_TEXTDOMAIN),
+            'not_found' => __('No Size Guide Found', LANG_TEXTDOMAIN),
+            'not_found_in_trash' => __('No Size Guide Found in Trash', LANG_TEXTDOMAIN),
+            'parent' => __('Parent Size Guide', LANG_TEXTDOMAIN),
         )
     ));
 

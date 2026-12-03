@@ -37,10 +37,10 @@ function mustForceDisplayInvoiceFieldsOnCheckout(): bool {
 function getCustomerTypeLabel($slug): string {
     switch($slug){
         case "individual":
-            return _x("Privato","WC Field",'waboot');
+            return _x("Private","WC Field",'waboot');
             break;
         case "company":
-            return _x("Società","WC Field",'waboot');
+            return _x("Company","WC Field",'waboot');
             break;
     }
     return '';

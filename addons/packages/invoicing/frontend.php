@@ -133,7 +133,7 @@ function addBillingFields($address_fields, $country): array{
     ];
     $code = [
         FIELD_UNIQUE_CODE => [
-            'label' => _x("Codice destinatario", "WC Field", 'waboot').$req, //todo: trovare traduzione inglese
+            'label' => _x("Recipient code", "WC Field", 'waboot').$req,
             'type' => 'text',
             'class' => ['wbeut-hidden'],
             'priority' => 126
