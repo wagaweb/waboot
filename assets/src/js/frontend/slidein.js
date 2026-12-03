@@ -25,7 +25,7 @@ export class Slidein {
         $(document).on('click', ({ target }) => {
             if (!this.isOpen) return;
             if (this.$el[0].contains(target)) return;
-            if (this.$toggler[0]?.contains(target)) return;
+            if (this.$toggler[0] && this.$toggler[0].contains(target)) return;
             this.close(false);
         });
     }
