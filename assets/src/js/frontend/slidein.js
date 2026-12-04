@@ -9,12 +9,15 @@ const FOCUSABLE = [
     '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+const reachable = (i, el) => el.tabIndex >= 0 && !el.closest('[inert]');
+
 export class Slidein {
     constructor(element, { toggler = '#slidein-toggle' } = {}) {
         this.$el = $(element);
         this.$toggler = $(toggler);
         this.isOpen = false;
         this.onKeydown = null;
+        this.$inertPage = $();
 
         this.$el.attr({ inert: '', 'aria-hidden': 'true' });
 
@@ -33,6 +36,12 @@ export class Slidein {
     open() {
         this.isOpen = true;
         this.$el.addClass('show').removeAttr('inert').attr('aria-hidden', 'false');
+        // Closed panels are already inert: only what was live gets restored on close.
+        this.$inertPage = $('body')
+            .children()
+            .not(this.$el)
+            .not('[data-slidein-overlay], script, style, [inert]')
+            .attr('inert', '');
         $('body').addClass('slidein-no-scroll');
         this.$toggler.attr('aria-expanded', 'true');
         Slidein.overlay().addClass('is-visible');
@@ -42,6 +51,8 @@ export class Slidein {
     close(returnFocus = true) {
         this.isOpen = false;
         this.$el.removeClass('show').attr({ inert: '', 'aria-hidden': 'true' });
+        this.$inertPage.removeAttr('inert');
+        this.$inertPage = $();
         $('body').removeClass('slidein-no-scroll');
         this.$toggler.attr('aria-expanded', 'false');
         Slidein.overlay().removeClass('is-visible');
@@ -50,7 +61,7 @@ export class Slidein {
 
     trapFocus() {
         const $wanted = this.$el.find('[data-slidein-focus]').filter(':visible');
-        const $start = $wanted.length ? $wanted : this.$el.find(FOCUSABLE).filter(':visible');
+        const $start = $wanted.length ? $wanted : this.$el.find(FOCUSABLE).filter(':visible').filter(reachable);
         $start.first().trigger('focus');
 
         this.onKeydown = (e) => {
@@ -62,7 +73,7 @@ export class Slidein {
 
             const $openSub = this.$el.find('.sub-menu.is-open');
             const $context = $openSub.length ? $openSub.last() : this.$el;
-            const $items = $context.find(FOCUSABLE).filter(':visible');
+            const $items = $context.find(FOCUSABLE).filter(':visible').filter(reachable);
             if (!$items.length) return;
 
             const first = $items.first()[0];
@@ -93,7 +104,7 @@ export class Slidein {
         if (!$sub.length) return false;
 
         const $item = $sub.closest('.menu-item-has-children');
-        $sub.removeClass('is-open').find('a, button').attr('tabindex', '-1');
+        $sub.removeClass('is-open').attr('inert', '');
         $item.children('.sublevel__icon').attr('aria-expanded', 'false');
         $item.siblings('li').removeClass('is-sibling-hidden');
         $item.children('.sublevel__icon').trigger('focus');
