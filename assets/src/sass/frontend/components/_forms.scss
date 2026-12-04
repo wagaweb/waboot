@@ -39,6 +39,11 @@ form {
 
 }
 
+::placeholder {
+  color: $colorGrey;
+  opacity: 1;
+}
+
 .select2-container {
 
   .select2-selection {
