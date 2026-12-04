@@ -15,6 +15,10 @@ import {initCatalogFiltersDrawer} from './frontend/catalogFiltersDrawer.js';
 import {initCatalogFiltersForm} from './frontend/catalogFiltersForm.js';
 import {initQuantitySteppers} from './frontend/quantity.js';
 import {isCartPage, isCheckOutPage, isSingleProductPage} from "./utils/wp";
+import {prefersReducedMotion, onReducedMotionChange} from "./utils/utils";
+
+$.fx.off = prefersReducedMotion();
+onReducedMotionChange(() => { $.fx.off = prefersReducedMotion(); });
 
 $(window).on('load',function(){
     if(isSingleProductPage()) {
@@ -131,14 +135,14 @@ document.addEventListener('DOMContentLoaded', function () {
     prev.addEventListener('click', function () {
       scroller.scrollBy({
         left: -getScrollAmount(),
-        behavior: 'smooth',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       });
     });
 
     next.addEventListener('click', function () {
       scroller.scrollBy({
         left: getScrollAmount(),
-        behavior: 'smooth',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       });
     });
   });
