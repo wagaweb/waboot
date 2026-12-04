@@ -48,7 +48,7 @@ add_action('woocommerce_after_edit_account_form', static function () {
         .manage-personal-data-actions--list li a {
             text-decoration: none;
             color: #333;
-            font-size: 16px;
+            font-size: 1em;
             font-weight: 500;
             padding: 5px 0;
             border-bottom: 2px solid transparent;

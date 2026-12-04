@@ -72,7 +72,17 @@ button.slick-next {
   }
 }
 
+/* slick-theme draws 20px dots: the hit area goes to 24px (WCAG 2.5.8), the dot stays the same */
+ul.slick-dots li,
+ul.slick-dots li button {
+  width: 24px;
+  height: 24px;
+}
+
 ul.slick-dots li button:before {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
   font-size: 1em;
   transition: color .3s;
 }

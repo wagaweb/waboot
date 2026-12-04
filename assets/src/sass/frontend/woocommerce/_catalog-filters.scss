@@ -264,8 +264,8 @@ body.has-catalog-filters {
   &__track {
     position: absolute;
     top: 50%;
-    left: 10px;
-    right: 10px;
+    left: 12px;
+    right: 12px;
     height: 4px;
     transform: translateY(-50%);
     background-color: $colorGreyLight;
@@ -305,22 +305,27 @@ body.has-catalog-filters {
     &::-webkit-slider-thumb {
       pointer-events: auto;
       appearance: none;
-      width: 20px;
-      height: 20px;
-      margin-top: 10px;
-      border: 0;
+      box-sizing: border-box;
+      width: 24px;
+      height: 24px;
+      margin-top: 8px;
+      /* 24px to grab (WCAG 2.5.8), 20px drawn: the border stays transparent */
+      border: 2px solid transparent;
       border-radius: 50%;
       background-color: $colorPrimary;
+      background-clip: content-box;
       cursor: pointer;
     }
 
     &::-moz-range-thumb {
       pointer-events: auto;
-      width: 20px;
-      height: 20px;
-      border: 0;
+      box-sizing: border-box;
+      width: 24px;
+      height: 24px;
+      border: 2px solid transparent;
       border-radius: 50%;
       background-color: $colorPrimary;
+      background-clip: content-box;
       cursor: pointer;
     }
 
@@ -331,10 +336,12 @@ body.has-catalog-filters {
 
     &:focus-visible {
       &::-webkit-slider-thumb {
-        box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus;
+        border-color: $colorWhite;
+        box-shadow: 0 0 0 1px $colorWhite, 0 0 0 4px $colorFocus;
       }
       &::-moz-range-thumb {
-        box-shadow: 0 0 0 3px $colorWhite, 0 0 0 6px $colorFocus;
+        border-color: $colorWhite;
+        box-shadow: 0 0 0 1px $colorWhite, 0 0 0 4px $colorFocus;
       }
     }
   }
