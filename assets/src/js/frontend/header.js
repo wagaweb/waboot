@@ -4,6 +4,16 @@ const i18n = () => window.wabootI18n || {};
 
 const ownText = ($link) => $link.clone().children().remove().end().text().trim();
 
+let submenuCount = 0;
+
+const linkSubmenu = ($btn, $sub, prefix) => {
+    if (!$sub.length) return;
+    submenuCount += 1;
+    const id = `${prefix}-${submenuCount}`;
+    $sub.attr('id', id);
+    $btn.attr('aria-controls', id);
+};
+
 export function initHeader(childSelector) {
     initHeaderHeight();
     initScrollBehavior();
@@ -62,23 +72,19 @@ function initMobileMenu(childSelector) {
 
     $nav.find('.menu-item-has-children').each((i, el) => {
         const $item = $(el);
-        $item.append(
-            $('<button>', {
-                type: 'button',
-                class: 'sublevel__icon',
-                'aria-expanded': 'false',
-                'aria-label': `${ownText($item.children('a'))}: ${openSubmenu}`,
-            }).html('<i class="far fa-angle-right" aria-hidden="true"></i>'),
-        );
+        const $btn = $('<button>', {
+            type: 'button',
+            class: 'sublevel__icon',
+            'aria-expanded': 'false',
+            'aria-label': `${ownText($item.children('a'))}: ${openSubmenu}`,
+        }).html('<i class="far fa-angle-right" aria-hidden="true"></i>');
+        $item.append($btn);
+        linkSubmenu($btn, $item.children('.sub-menu'), 'mobile-submenu');
     });
 
-    const lock = ($subs) => $subs.find('a, button').attr('tabindex', '-1');
+    const lock = ($subs) => $subs.attr('inert', '');
 
-    const unlock = ($sub) => {
-        $sub.children('.backlevel__icon').attr('tabindex', '0');
-        $sub.children('li').children('a, .sublevel__icon').attr('tabindex', '0');
-        lock($sub.children('li').children('.sub-menu'));
-    };
+    const unlock = ($sub) => $sub.removeAttr('inert');
 
     lock($nav.find('.sub-menu'));
 
@@ -128,14 +134,14 @@ function initDesktopSubmenu() {
 
         $link.removeAttr('role aria-expanded aria-haspopup tabindex');
 
-        $link.after(
-            $('<button>', {
-                type: 'button',
-                class: 'submenu-toggle',
-                'aria-expanded': 'false',
-                'aria-label': `${ownText($link)}: ${openSubmenu}`,
-            }).html(`<i class="far ${nested ? 'fa-angle-right' : 'fa-angle-down'}" aria-hidden="true"></i>`),
-        );
+        const $btn = $('<button>', {
+            type: 'button',
+            class: 'submenu-toggle',
+            'aria-expanded': 'false',
+            'aria-label': `${ownText($link)}: ${openSubmenu}`,
+        }).html(`<i class="far ${nested ? 'fa-angle-right' : 'fa-angle-down'}" aria-hidden="true"></i>`);
+        $link.after($btn);
+        linkSubmenu($btn, $item.children('.sub-menu'), 'submenu');
 
         $item.children('.sub-menu').find('a, .submenu-toggle').attr('tabindex', '-1');
     });
@@ -149,9 +155,9 @@ function initDesktopSubmenu() {
 
     const close = ($btn, returnFocus = false) => {
         const $item = $btn.parent();
-        $item.removeClass('is-hovered');
+        $item.removeClass('is-hovered is-pinned');
         $item.find('.submenu-toggle').attr('aria-expanded', 'false');
-        $item.find('.menu-item-has-children').removeClass('is-hovered');
+        $item.find('.menu-item-has-children').removeClass('is-hovered is-pinned');
         $item.children('.sub-menu').find('a, .submenu-toggle').attr('tabindex', '-1');
         if (returnFocus) $btn.trigger('focus');
     };
@@ -159,23 +165,38 @@ function initDesktopSubmenu() {
     $nav.on('click', '.submenu-toggle', function toggle(e) {
         e.stopPropagation();
         const $btn = $(this);
-        const wasOpen = $btn.attr('aria-expanded') === 'true';
+        const $item = $btn.parent();
 
-        $btn
-            .parent()
+        $item
             .siblings('.menu-item-has-children')
             .find('> .submenu-toggle[aria-expanded="true"]')
             .each((i, other) => close($(other)));
 
-        if (wasOpen) close($btn);
-        else open($btn);
+        // A click on a submenu opened by hover pins it instead of closing it.
+        if ($item.hasClass('is-pinned')) {
+            close($btn);
+        } else {
+            open($btn);
+            $item.addClass('is-pinned');
+        }
+    });
+
+    // Safari does not focus a clicked button, so focusout alone cannot close the submenu.
+    $(document).on('click', ({ target }) => {
+        if ($nav[0].contains(target)) return;
+        $nav.find('.submenu-toggle[aria-expanded="true"]').each((i, btn) => close($(btn)));
     });
 
     $nav.on('keydown', '.submenu-toggle, .sub-menu a', function onEscape(e) {
         if (e.key !== 'Escape') return;
+        const $el = $(this);
+        const $btn = $el.is('.submenu-toggle[aria-expanded="true"]')
+            ? $el
+            : $el.closest('.sub-menu').siblings('.submenu-toggle');
+        if (!$btn.length) return;
         e.preventDefault();
         e.stopPropagation();
-        close($(this).closest('.menu-item-has-children').children('.submenu-toggle'), true);
+        close($btn, true);
     });
 
     $nav.find('.menu-item-has-children').each((i, el) => {
@@ -190,6 +211,8 @@ function initDesktopSubmenu() {
         });
 
         $item.on('mouseenter', () => open($btn));
-        $item.on('mouseleave', () => close($btn));
+        $item.on('mouseleave', () => {
+            if (!$item.hasClass('is-pinned')) close($btn);
+        });
     });
 }
