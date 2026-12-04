@@ -478,6 +478,14 @@ msgstr "%1$s a %2$s"
 msgid "Your comment is awaiting moderation."
 msgstr "Il tuo commento è in attesa di moderazione."
 
+#: searchform.php:8
+msgid "Search the site"
+msgstr "Cerca nel sito"
+
+#: searchform.php:20
+msgid "Search"
+msgstr "Cerca"
+
 #, php-format
 #~ msgid "View all posts by %s"
 #~ msgstr "Visualizza tutti i post di %s"
