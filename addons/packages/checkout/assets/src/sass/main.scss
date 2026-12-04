@@ -471,8 +471,8 @@ form
       margin-bottom: 5px;
     }
     &--error {
-      background-color: lighten(variables.$colorError, 35%);
-      color: variables.$colorError;
+      background-color: variables.$colorErrorLight;
+      color: variables.$colorErrorDark;
     }
   }
 
@@ -496,7 +496,7 @@ form
 
   .form-row span[role="alert"],
   .form-row select span[role="alert"] {
-    color: variables.$colorError;
+    color: variables.$colorErrorDark;
     font-size: .875em;
     font-weight: variables.$fontWeightMedium;
     margin-top: 4px;

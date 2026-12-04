@@ -95,7 +95,7 @@
       transition: background-color 0.2s ease, color 0.2s ease;
 
       &:hover {
-        background-color: rgba($colorError, 0.08);
+        background-color: $colorErrorLight;
         color: $colorErrorDark;
       }
 

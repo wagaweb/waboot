@@ -1240,3 +1240,15 @@ msgstr "Guarda questo articolo:"
 #, php-format
 msgid "Check out this item on %1$s: %2$s"
 msgstr "Guarda questo articolo su %1$s: %2$s"
+
+#: woocommerce/notices/error.php:28
+msgid "Error:"
+msgstr "Errore:"
+
+#: woocommerce/notices/notice.php:28
+msgid "Information:"
+msgstr "Informazione:"
+
+#: woocommerce/notices/success.php:28
+msgid "Success:"
+msgstr "Fatto:"

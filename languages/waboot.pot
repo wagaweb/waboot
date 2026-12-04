@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T16:03:19+01:00\n"
+"POT-Creation-Date: 2026-12-04T13:26:02+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -1219,6 +1219,18 @@ msgid "Showing %1$d&ndash;%2$d of %3$d result"
 msgid_plural "Showing %1$d&ndash;%2$d of %3$d results"
 msgstr[0] ""
 msgstr[1] ""
+
+#: woocommerce/notices/error.php:28
+msgid "Error:"
+msgstr ""
+
+#: woocommerce/notices/notice.php:28
+msgid "Information:"
+msgstr ""
+
+#: woocommerce/notices/success.php:28
+msgid "Success:"
+msgstr ""
 
 #: woocommerce/single-product/related.php:11
 msgid "Related products"
