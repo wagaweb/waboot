@@ -1,22 +1,5 @@
-.search {
-  &-form,
-  &--form,
-  &__form {
-    display: grid;
-    grid-gap: calc(#{$gridGutter} / 2);
-    grid-template-columns: 1fr auto;
-
-    label {
-      margin: 0;
-      input[type="search"] {
-        height: 100%;
-      }
-    }
-
-    input[type=text],
-    .search-field {
-      height: auto;
-    }
-  }
-
+.search__form {
+  display: grid;
+  grid-gap: calc(#{$gridGutter} / 2);
+  grid-template-columns: 1fr auto;
 }

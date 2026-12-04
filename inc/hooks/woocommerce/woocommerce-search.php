@@ -15,3 +15,5 @@ add_filter('pre_get_posts', function ($query) {
     }
     return $query;
 });
+
+add_filter('waboot/search/label', fn(): string => __('Search products', LANG_TEXTDOMAIN));

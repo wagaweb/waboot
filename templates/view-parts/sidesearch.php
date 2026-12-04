@@ -7,17 +7,6 @@
         <i class="fal fa-times" aria-hidden="true"></i>
     </button>
 
-    <form id="searchform" class="search__form" role="search"
-          aria-label="<?php esc_attr_e('Site search', LANG_TEXTDOMAIN); ?>"
-          action="<?php echo site_url(); ?>" method="get">
-        <label for="s" class="sr-only"><?php esc_html_e('Search', LANG_TEXTDOMAIN); ?></label>
-        <input id="s" name="s" type="search" data-slidein-focus
-               placeholder="<?php esc_attr_e('Search &hellip;', LANG_TEXTDOMAIN); ?>"
-               value="<?php echo esc_attr( get_search_query() ); ?>"
-               autocomplete="off">
-        <button class="btn" id="searchsubmit" type="submit" name="submit">
-            <?php esc_html_e('Search', LANG_TEXTDOMAIN); ?>
-        </button>
-    </form>
+    <?php get_search_form(['input_attrs' => ['data-slidein-focus' => '']]); ?>
 
 </div>

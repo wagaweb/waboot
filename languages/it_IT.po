@@ -343,13 +343,8 @@ msgstr " 1 Commento"
 msgid " % Comments"
 msgstr " % Commenti"
 
-#: templates/view-parts/sidesearch.php:15
-msgid "Search &hellip;"
-msgstr "Cerca &hellip;"
-
+#: searchform.php:20
 #: templates/view-parts/main-header.php:41
-#: templates/view-parts/sidesearch.php:13
-#: templates/view-parts/sidesearch.php:19
 msgid "Search"
 msgstr "Cerca"
 
@@ -1114,6 +1109,7 @@ msgstr "Articolo precedente"
 msgid "Next post"
 msgstr "Articolo successivo"
 
+#: searchform.php:8
 #: templates/view-parts/sidesearch.php:3
 msgid "Search the site"
 msgstr "Cerca nel sito"
@@ -1121,10 +1117,6 @@ msgstr "Cerca nel sito"
 #: templates/view-parts/sidesearch.php:6
 msgid "Close search"
 msgstr "Chiudi ricerca"
-
-#: templates/view-parts/sidesearch.php:11
-msgid "Site search"
-msgstr "Ricerca nel sito"
 
 #: templates/view-parts/single-comment.php:16
 msgid "says:"
@@ -1241,7 +1233,7 @@ msgstr "Guarda questo articolo:"
 msgid "Check out this item on %1$s: %2$s"
 msgstr "Guarda questo articolo su %1$s: %2$s"
 
-#: woocommerce/notices/error.php:28
+#: woocommerce/notices/error.php:32
 msgid "Error:"
 msgstr "Errore:"
 
@@ -1252,3 +1244,7 @@ msgstr "Informazione:"
 #: woocommerce/notices/success.php:28
 msgid "Success:"
 msgstr "Fatto:"
+
+#: inc/hooks/woocommerce/woocommerce-search.php:19
+msgid "Search products"
+msgstr "Cerca prodotti"
