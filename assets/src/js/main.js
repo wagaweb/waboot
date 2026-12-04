@@ -1,5 +1,9 @@
 import {initHeader} from './frontend/header';
 import "./frontend/slidein.js";
+import {prefersReducedMotion, onReducedMotionChange} from './utils/utils';
+
+jQuery.fx.off = prefersReducedMotion();
+onReducedMotionChange(() => { jQuery.fx.off = prefersReducedMotion(); });
 
 jQuery(document).ready(function($) {
     "use strict";
@@ -80,14 +84,14 @@ document.addEventListener('DOMContentLoaded', function () {
     prev.addEventListener('click', function () {
       scroller.scrollBy({
         left: -getScrollAmount(),
-        behavior: 'smooth',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       });
     });
 
     next.addEventListener('click', function () {
       scroller.scrollBy({
         left: getScrollAmount(),
-        behavior: 'smooth',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       });
     });
   });
